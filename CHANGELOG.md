@@ -1,6 +1,16 @@
 # 变更日志
 
-## 2026-12-14
+## 2026-12-14 (二)
+- **M1.5 数据管道全通**（commit dbb79b7）：五家抓取器对着真实官方页面调通
+  - DeepSeek（rowspan 状态机，off-peak/peak 分时价 + flash/v4-pro variants）
+  - Qwen（每模型独立页，International/Global 区域价 variants）
+  - Kimi（React SSR 打包文本解析，highspeed 2x variant）
+  - GLM（z.ai 静态表，GLM-5.4 旗舰）
+  - MiniMax（tab 双份价修复：Standard 折后价优先于 Priority 1.5x 价）
+  - pricing v2：{offPeak,peak} 分时 + variants 多档；突变 >50% flag 闸门；503/504 重试
+  - data/models 5 个 JSON 真实定价落盘；hub 页渲染分时价 + off-peak 定义 + context window
+
+## 2026-12-14 (一)
 - 项目立项：调研验证（需求/竞品/变现/政策）+ 30 页选题清单
 - 建立项目文档体系（PROJECT_PLAN / PROGRESS / HANDOVER / CODE_MAP / CHANGELOG）
 - 技术方案定型：Astro + JSON 数据 + GitHub Actions + Cloudflare Pages
