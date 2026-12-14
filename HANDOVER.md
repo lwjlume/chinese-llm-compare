@@ -4,11 +4,11 @@
 中国 AI 模型英文**选型决策站**（非价格表），半自动运营，目标月 $500–2000，12 个月周期。
 
 ## 当前状态（2026-12-14 会话结束）
-- **内部填充完成，全站 14 页（99a4520）**：4 对比页 + /models/ 索引 + 首篇指南（getting-started）+ /compare/ /guides/ 索引 + sitemap/robots
-- M1.5 数据管道全通（dbb79b7）；CI 双 workflow 就位（daily-pricing 定时抓取 / build 构建检查）
-- 数据层：5 模型 JSON（全部真实定价+ctx）+ 5 providers JSON（注册/endpoint/计费模式）
-- Qwen cache 价已补（implicit 20% 规则计算）；GLM 1M ctx/128K out；MiniMax M4 = 2.74T 开源权重
-- **下一步（按序）**：① 部署 pages.dev（push 即部署）→ ② scorecard 实测机制（M1.5）→ ③ suggest-diff 下拉词监控 → ④ 其余 P1 页
+- **全站 18 页（8b2035d），等待部署**：P0 四对比页全上线 + P1 五篇（API指南/性价比榜/coding agents/直连vsOR/长上下文）+ 全部索引页
+- M1.5 工程底座就绪：scorecard 跑分器（3 任务集，缺轮询池配置）、suggest-diff（周 CI 已挂，首跑 299 词快照）
+- CI 三件套：daily-pricing（每日抓价）/ build（构建+死链+孤儿页检查）/ weekly-suggest（下拉词快照）
+- **下一步：用户拍板 GitHub 建仓（public/private+仓库名）→ push → Cloudflare Pages 连仓库 → GSC**
+- scorecard 首跑需配 llm-config.json（模板已备）或环境变量 SCORECARD_BASE_URL/API_KEY/MODELS
 
 ## 工程要点（踩坑记录，必读）
 - 中文项目路径：构建期文件定位**必须** `fileURLToPath(new URL('../../data', import.meta.url))`，禁用相对 path.resolve（相对 cwd 会炸）

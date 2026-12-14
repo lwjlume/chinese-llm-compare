@@ -1,5 +1,15 @@
 # 变更日志
 
+## 2026-12-14 (五)
+- **P1 增补 + M1.5 底座 + CI 强化**（72cef0e / 1c64469 / 2af11a6 / 8b2035d）：
+  - P1 三篇：/cheapest-llm-api/（JSON 排序驱动+两个隐藏折扣）· coding agents 选型（全5家+月成本）· 直连 vs OpenRouter（只讲结构事实）
+  - P1 第四篇：长上下文选型（1M 俱乐部 cache 经济学，按工作负载形态给结论）
+  - scripts/run-scorecard.mjs + 3 任务集（bugfix/feature/refactor，pytest 机器判定，3 轮取中位）
+  - scripts/suggest-diff.mjs（谷歌下拉词周监控，33 种子首跑 299 词）+ weekly-suggest CI
+  - DeepSeek hub off-peak 时区换算表（来自下拉词金矿：IST/WIB/EST 查询需求）
+  - check-orphan-pages.mjs 进构建（18 页零孤儿）；npm run build = build+死链+孤儿三合一
+  - 内容计数：正文 9 篇（4 对比 + 5 指南/榜），30 页清单 9/30
+
 ## 2026-12-14 (四)
 - **内部填充三轮**（fb217f7 / a9d87ad / 99a4520）：
   - GitHub Actions 双 workflow：daily-pricing（每日 08:30 北京时间抓取，有变才提交）+ build（push/PR 构建检查）
