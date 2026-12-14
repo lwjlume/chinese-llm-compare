@@ -7,8 +7,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   output: 'static',
 
-  // TODO M3: 换成正式域名
-  site: 'https://example.com',
+  // pages.dev 阶段域名；买正式域名后同步改这里 + robots.txt（TODO M3）
+  site: 'https://chinese-llm-compare.pages.dev',
 
   integrations: [sitemap()]
 });

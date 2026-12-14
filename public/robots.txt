@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 换正式域名时同步更新（TODO M3）
-Sitemap: https://example.com/sitemap-index.xml
+Sitemap: https://chinese-llm-compare.pages.dev/sitemap-index.xml
