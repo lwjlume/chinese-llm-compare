@@ -1,0 +1,39 @@
+{
+  "$schema": "./model-schema.md",
+  "id": "deepseek-v4",
+  "provider": "deepseek",
+  "family": "DeepSeek",
+  "displayName": "DeepSeek V4",
+  "releaseDate": null,
+  "status": "active",
+  "api": {
+    "endpoint": "https://api.deepseek.com/v1",
+    "openaiCompatible": true,
+    "contextWindow": null,
+    "maxOutput": null
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit": "1M tokens",
+    "input": null,
+    "inputCached": null,
+    "output": null,
+    "lastChecked": null,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing"
+  },
+  "capabilities": {
+    "modalities": ["text"],
+    "vision": false,
+    "functionCalling": true,
+    "openWeights": false,
+    "license": null
+  },
+  "benchmarks": {
+    "note": "official numbers only; own test results live in data/benchmarks/",
+    "swe": null,
+    "aime": null,
+    "lmaoArena": null
+  },
+  "aliases": ["deepseek v4", "deepseek-v4", "deepseek chat"],
+  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+}

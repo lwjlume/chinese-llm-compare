@@ -1,0 +1,16 @@
+{
+  "name": "chinese-llm-compare",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch": "node scripts/fetch-pricing.mjs",
+    "gen": "node scripts/generate-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

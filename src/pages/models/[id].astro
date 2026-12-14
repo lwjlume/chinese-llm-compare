@@ -1,0 +1,57 @@
+---
+// 模型 hub 页：/models/[id]/ — 数据全部来自 data/models/*.json（管道维护）
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  // 锚定项目根：fileURLToPath 处理中文路径的 URL 编码问题
+  const modelsDir = fileURLToPath(new URL('../../../data/models', import.meta.url));
+  const files = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));
+  const models = await Promise.all(
+    files.map(async f => ({ file: f, data: JSON.parse(await readFile(path.join(modelsDir, f), 'utf-8')) }))
+  );
+  return models.map(({ file, data }) => ({
+    params: { id: file.replace('.json', '') },
+    props: { model: data },
+  }));
+}
+
+const { model } = Astro.props;
+const fmt = n => (n == null ? '—' : `$${n}`);
+const priceAge = model.pricing?.lastChecked
+  ? Math.round((Date.now() - new Date(model.pricing.lastChecked)) / 86400000)
+  : null;
+---
+<Base
+  title={`${model.displayName} — API Pricing, Context Window & Specs`}
+  description={`${model.displayName} API pricing per 1M tokens, context window, capabilities and how it compares. Checked ${priceAge == null ? 'manually' : `${priceAge} day(s) ago`} against official sources.`}
+>
+  <h1>{model.displayName}</h1>
+  <p class="lede">
+    {model.family} flagship. {model.capabilities?.openWeights ? 'Open weights.' : 'Closed weights.'}
+    {model.capabilities?.vision ? ' Vision-capable.' : ''}
+  </p>
+
+  <h2>API pricing <small>(per 1M tokens, official)</small></h2>
+  <table>
+    <tr><th>Input</th><th>Cached input</th><th>Output</th></tr>
+    <tr>
+      <td>{fmt(model.pricing?.input)}</td>
+      <td>{fmt(model.pricing?.inputCached)}</td>
+      <td>{fmt(model.pricing?.output)}</td>
+    </tr>
+  </table>
+  {priceAge != null && <p class="freshness">Checked {priceAge} day(s) ago · <a href={model.pricing?.source} rel="nofollow">official source</a></p>}
+
+  <h2>Specs</h2>
+  <ul>
+    <li>Context window: {model.api?.contextWindow ?? '—'}</li>
+    <li>OpenAI-compatible endpoint: {model.api?.openaiCompatible ? 'yes' : 'no'}</li>
+  </ul>
+
+  <h2>When to pick {model.displayName}</h2>
+  <!-- 结论段由人工签发（场景页管线），M2 先放占位 -->
+  <p><em>Editor's pick notes coming with first test round.</em></p>
+</Base>

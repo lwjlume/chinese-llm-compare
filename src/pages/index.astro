@@ -1,0 +1,40 @@
+---
+// 首页：选型入口（决策站定位——不是价格表，是"帮你选"）
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+
+// 构建时读取所有模型数据（管道输出的 data/models/*.json）
+// 锚定项目根：fileURLToPath 处理中文路径的 URL 编码问题
+import { readdir, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const modelsDir = fileURLToPath(new URL('../../data/models', import.meta.url));
+const modelFiles = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));
+const models = await Promise.all(
+  modelFiles.map(async f => JSON.parse(await readFile(path.join(modelsDir, f), 'utf-8')))
+);
+---
+<Base
+  title="Chinese LLM Comparison — Which Model Should You Actually Use?"
+  description="Independent, tested comparisons of DeepSeek, Qwen, Kimi, GLM and MiniMax. Pricing, coding performance and setup guides — updated daily."
+>
+  <h1>Stop guessing which Chinese LLM to use.</h1>
+  <p>
+    DeepSeek, Qwen, Kimi, GLM, MiniMax — compared on real tasks, not just
+    benchmark cherry-picks. Every page ends with a concrete recommendation.
+  </p>
+
+  <h2>Head-to-head comparisons</h2>
+  <ul>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek — flagship showdown</a></li>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek-coding/">Qwen vs Kimi vs DeepSeek for coding</a></li>
+    <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax — the second tier</a></li>
+  </ul>
+
+  <h2>Model hub</h2>
+  <ul>
+    {models.map(m => (
+      <li><a href={`/models/${m.id}/`}>{m.displayName}</a> — pricing & specs</li>
+    ))}
+  </ul>
+</Base>
