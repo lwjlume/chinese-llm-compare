@@ -1,0 +1,19 @@
+---
+// TL;DR 结论盒：对比页首屏——搜 "X vs Y" 的人要的是答案，不是铺垫
+// 结构化结论（场景 → 推荐 + 一句理由），也是 AI Overviews 易引用的形态
+interface Props {
+  picks: { scenario: string; model: string; because: string }[];
+}
+const { picks } = Astro.props;
+---
+<aside class="verdict">
+  <h2>TL;DR — which one should you pick?</h2>
+  <ul>
+    {picks.map(p => (
+      <li>
+        <strong>{p.scenario}:</strong> {p.model} — {p.because}
+      </li>
+    ))}
+  </ul>
+  <p class="verdict-note"><em>See scenario breakdown below for the reasoning.</em></p>
+</aside>

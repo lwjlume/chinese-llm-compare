@@ -16,6 +16,61 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <style>
+      /* 开发者工具风：黑白灰 + 一个强调色，表格优先 */
+      :root {
+        --fg: #1a1a2e;
+        --muted: #55556e;
+        --accent: #0f62fe;
+        --border: #d8d8e4;
+        --bg-soft: #f6f6fa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--fg);
+        line-height: 1.6;
+      }
+      header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+      header { border-bottom: 1px solid var(--border); }
+      header nav { display: flex; gap: 1.25rem; align-items: center; padding: 0.9rem 0; font-size: 0.95rem; }
+      header nav a { color: var(--fg); text-decoration: none; font-weight: 600; }
+      header nav a:hover { color: var(--accent); }
+      main { padding-top: 1.5rem; padding-bottom: 3rem; }
+      footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; padding: 1.25rem 0 2rem; }
+      h1 { font-size: 1.9rem; line-height: 1.25; letter-spacing: -0.02em; }
+      h2 { font-size: 1.3rem; margin-top: 2.2rem; letter-spacing: -0.01em; }
+      h2 small { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+      h3 { font-size: 1.05rem; margin-top: 1.6rem; }
+      a { color: var(--accent); }
+      code { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 4px; padding: 0.05rem 0.35rem; font-size: 0.9em; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+      th, td { border: 1px solid var(--border); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
+      thead th { background: var(--bg-soft); }
+      tbody th[scope='row'] { background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+      .table-wrap { overflow-x: auto; }
+      table.compare td:not(:first-child) { font-variant-numeric: tabular-nums; }
+      .lede { font-size: 1.08rem; color: var(--muted); }
+      .note, .freshness { color: var(--muted); font-size: 0.85rem; }
+      .price-range { white-space: nowrap; }
+      /* TL;DR 结论盒：首屏视觉锚点 */
+      .verdict {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 0.4rem 1.1rem 0.6rem;
+        margin: 1.5rem 0;
+      }
+      .verdict h2 { margin-top: 0.9rem; font-size: 1.05rem; }
+      .verdict ul { padding-left: 1.1rem; margin: 0.6rem 0; }
+      .verdict li { margin: 0.35rem 0; }
+      .verdict-note { color: var(--muted); font-size: 0.85rem; margin: 0.4rem 0 0.7rem; }
+      /* FAQ：dl 结构对 AI 引擎友好 */
+      .faq dt { font-weight: 600; margin-top: 1rem; }
+      .faq dd { margin: 0.25rem 0 0; color: var(--fg); }
+    </style>
   </head>
   <body>
     <header>

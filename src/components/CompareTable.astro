@@ -1,0 +1,70 @@
+---
+// 对比表格：从 data/models/*.json 自动渲染核心规格行
+// 数据永远来自管道输出 → 页面"持续更新"的底气就在这（打泛博客的静态内容）
+import PriceCell from './PriceCell.astro';
+
+interface ModelRow {
+  id: string;
+  displayName: string;
+  pricing: {
+    input: any;
+    inputCached: any;
+    output: any;
+    lastChecked?: string | null;
+  };
+  api: { contextWindow?: number | null };
+  capabilities: { vision?: boolean; functionCalling?: boolean };
+}
+
+interface Props {
+  models: ModelRow[];
+}
+const { models } = Astro.props;
+
+const fmtCtx = (n?: number | null) => (n == null ? '—' : n >= 1000 ? `${Math.round(n / 1024)}K` : String(n));
+const hasTiers = models.some(m => m.pricing?.input != null && typeof m.pricing.input === 'object');
+const latest = models
+  .map(m => m.pricing?.lastChecked)
+  .filter(Boolean)
+  .sort()
+  .at(-1);
+const checkedAge = latest ? Math.round((Date.now() - new Date(latest).getTime()) / 86400000) : null;
+---
+<div class="table-wrap">
+<table class="compare">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      {models.map(m => <th scope="col">{m.displayName}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Input ($/1M)</th>
+      {models.map(m => <td><PriceCell value={m.pricing?.input} /></td>)}
+    </tr>
+    <tr>
+      <th scope="row">Cached input ($/1M)</th>
+      {models.map(m => <td><PriceCell value={m.pricing?.inputCached} /></td>)}
+    </tr>
+    <tr>
+      <th scope="row">Output ($/1M)</th>
+      {models.map(m => <td><PriceCell value={m.pricing?.output} /></td>)}
+    </tr>
+    <tr>
+      <th scope="row">Context window</th>
+      {models.map(m => <td>{fmtCtx(m.api?.contextWindow)}</td>)}
+    </tr>
+    <tr>
+      <th scope="row">Vision</th>
+      {models.map(m => <td>{m.capabilities?.vision ? '✓' : '—'}</td>)}
+    </tr>
+    <tr>
+      <th scope="row">Function calling</th>
+      {models.map(m => <td>{m.capabilities?.functionCalling ? '✓' : '—'}</td>)}
+    </tr>
+  </tbody>
+</table>
+</div>
+{hasTiers && <p class="note">Price ranges show off-peak – peak. Peak hours (DeepSeek): 01:00–04:00 &amp; 06:00–10:00 UTC, Mon–Fri.</p>}
+{checkedAge != null && <p class="freshness">Pricing checked {checkedAge == 0 ? 'today' : `${checkedAge} day(s) ago`} against official sources.</p>}
