@@ -1,0 +1,69 @@
+---
+/**
+ * 实测节组件：读 data/benchmarks/ 最新一轮结果，渲染我们的第一手数据。
+ * 数据来源：轮询池跑标准化任务集（scripts/run-scorecard.mjs），pytest 机器判定。
+ * 免责注记：任务集还小（3 任务×3 轮），页面如实标注规模——诚实是护城河的一部分。
+ */
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const benchDir = fileURLToPath(new URL('../../data/benchmarks', import.meta.url));
+const files = (await readdir(benchDir)).filter(f => /^\d{4}-\d{2}-\d{2}-.+\.json$/.test(f));
+
+// 每模型取最新 runId 的结果
+const byModel = new Map();
+for (const f of files) {
+  const d = JSON.parse(await readFile(path.join(benchDir, f), 'utf-8'));
+  const prev = byModel.get(d.model);
+  if (!prev || d.runId > prev.runId) byModel.set(d.model, d);
+}
+const results = [...byModel.values()].sort((a, b) => (b.summary?.passRate ?? 0) - (a.summary?.passRate ?? 0));
+
+// 模型显示名映射（池内 id → 站内名称）
+const NAME = {
+  'z-ai/glm-5.3-flash': 'GLM-5.3-Flash',
+  'minimaxai/minimax-m3.1-flash': 'MiniMax M3.1-Flash',
+};
+const runId = results[0]?.runId ?? null;
+const taskCount = results[0]?.tasks.length ?? 0;
+---
+{results.length > 0 && (
+<section class="scorecard">
+  <h2>Our own test round <small>(standardized tasks, machine-verified)</small></h2>
+  <p class="lede">
+    We run the same {taskCount} coding tasks (bug fix, feature implementation,
+    async refactor — all verified by automated tests, no eyeballing) against
+    models available on our test pool, 3 rounds each. This is first-party data
+    you won't find on benchmark aggregators.
+  </p>
+
+  <div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Pass rate</th>
+        <th scope="col">Median time</th>
+        <th scope="col">Cost / {taskCount * 3} runs</th>
+      </tr>
+    </thead>
+    <tbody>
+      {results.map(r => (
+        <tr>
+          <td>{NAME[r.model] ?? r.model}</td>
+          <td><strong>{Math.round((r.summary?.passRate ?? 0) * 100)}%</strong> ({taskCount} tasks × 3)</td>
+          <td>{r.summary?.medianSeconds ?? '—'}s</td>
+          <td>{r.summary?.costUsd != null ? `$${r.summary.costUsd}` : '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">
+    Run {runId} · tasks are small-to-medium snippets (not repo-scale) · both
+    models are flash-tier. Treat this as a sanity check, not a leaderboard —
+    we publish exactly what we measured, at this scale.
+  </p>
+</section>
+)}

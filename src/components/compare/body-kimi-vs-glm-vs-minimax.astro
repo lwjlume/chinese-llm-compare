@@ -3,6 +3,7 @@
 // 定位：旗舰三巨头之外的实用主义选择——这三家各有"非价格"卖点：
 //   Kimi = agent 强者 / GLM = 包月订阅 / MiniMax = 速度与极低价（M3 永久五折、M3.1-Flash）
 import CompareTable from '../CompareTable.astro';
+import Scorecard from '../Scorecard.astro';
 import Verdict from '../Verdict.astro';
 
 interface Props {
@@ -29,6 +30,8 @@ const [kimi, glm, minimax] = models;
 
 <h2>Specs &amp; pricing side by side</h2>
 <CompareTable models={models} />
+
+<Scorecard />
 
 <h2>The case for each</h2>
 
