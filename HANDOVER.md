@@ -3,12 +3,14 @@
 ## 项目一句话
 中国 AI 模型英文**选型决策站**（非价格表），半自动运营，目标月 $500–2000，12 个月周期。
 
-## 当前状态（2026-12-14 会话结束）
-- **全站 18 页（8b2035d），等待部署**：P0 四对比页全上线 + P1 五篇（API指南/性价比榜/coding agents/直连vsOR/长上下文）+ 全部索引页
-- M1.5 工程底座就绪：scorecard 跑分器（3 任务集，缺轮询池配置）、suggest-diff（周 CI 已挂，首跑 299 词快照）
-- CI 三件套：daily-pricing（每日抓价）/ build（构建+死链+孤儿页检查）/ weekly-suggest（下拉词快照）
-- **下一步：用户拍板 GitHub 建仓（public/private+仓库名）→ push → Cloudflare Pages 连仓库 → GSC**
-- scorecard 首跑需配 llm-config.json（模板已备）或环境变量 SCORECARD_BASE_URL/API_KEY/MODELS
+## 当前状态（2026-12-14 会话结束·上线日）
+- **正式上线 https://chinese-llm-compare.pages.dev**（18 页全 200，GitHub + Cloudflare Pages + CI 全链路通）
+- 基础设施终态：daily-pricing（每日抓价）/ build（死链+孤儿门禁）/ weekly-suggest（下拉词快照+**Gmail 邮件通知已实测**）
+- scorecard 首跑完成（c0c8dac）：GLM-5.3-flash & MiniMax-M3.1-flash 双 100%（3 任务×3 轮）
+- 轮询池已接入：http://38.76.185.214:18082/v1（llm-config.json 本地，gitignore）；主力 glm/minimax flash，kimi-k3.1-pro 备用
+- GSC 验证标签已上线，等用户点验证 + 提交 sitemap-index.xml
+- **下次会话第一件事（用户已点破）：scorecard 升级——kimi 旗舰入池跑分 + 任务集上 repo 级难度 + 区分度设计（全满分=无效任务）。当前 flash 小任务全满分的数据没有叙事价值，扩容前别拿它当卖点写页**
+- 二线 11 页继续缓发，等任务集升级后的真实区分度数据
 
 ## 工程要点（踩坑记录，必读）
 - 中文项目路径：构建期文件定位**必须** `fileURLToPath(new URL('../../data', import.meta.url))`，禁用相对 path.resolve（相对 cwd 会炸）
