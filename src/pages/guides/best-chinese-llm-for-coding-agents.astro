@@ -1,0 +1,161 @@
+---
+// Best Chinese LLM for Coding Agents —— P1 决策页 #17（选题清单第四节）
+// 差异化：覆盖全部 5 家（P0 对比页是 3-4 家），决策树形态 + 计费形态三分法
+// （按量 / 包月 / 高速档）。scorecard 到位后加实测节。
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+import PriceCell from '../../components/PriceCell.astro';
+
+const modelsDir = fileURLToPath(new URL('../../../data/models', import.meta.url));
+const files = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));
+const models = await Promise.all(
+  files.map(async f => JSON.parse(await readFile(path.join(modelsDir, f), 'utf-8'))),
+);
+const byId = Object.fromEntries(models.map(m => [m.id, m]));
+const pick = ids => ids.map(id => byId[id]).filter(Boolean);
+const fmtCtx = n => (n == null ? '—' : `${Math.round(n / 1024)}K`);
+const latest = models.map(m => m.pricing?.lastChecked).filter(Boolean).sort().at(-1);
+const checkedAge = latest ? Math.round((Date.now() - new Date(latest).getTime()) / 86400000) : null;
+---
+<Base
+  title="Best Chinese LLM for Coding Agents (2026): Kimi, DeepSeek, GLM, Qwen or MiniMax?"
+  description="Which Chinese model to run inside coding agents (Claude Code, Cline, OpenCode): agentic reliability, Anthropic-API compatibility, context, cache economics and cost per completed task."
+>
+  <h1>The best Chinese LLM for coding agents</h1>
+  <p class="lede">
+    Five viable options, three billing shapes, one decision. This guide ranks
+    the current Chinese flagships specifically as coding-agent engines — the
+    model you point Claude Code, Cline or OpenCode at and let loose on repos.
+  </p>
+
+  <h2>TL;DR — pick by how you run agents</h2>
+  <ul>
+    <li>
+      <strong>Hardest autonomous runs, budget secondary</strong> → Kimi K3.1
+      Pro: the strongest long-horizon tool user, 1M context.
+    </li>
+    <li>
+      <strong>Cheapest per token at volume</strong> → DeepSeek V4 Pro
+      (schedule off-peak; flash variant for routine edits).
+    </li>
+    <li>
+      <strong>Flat monthly bill for coding tools</strong> → GLM-5.4 via Z.ai's
+      coding plan (from $18/mo) — the only subscription in the market.
+    </li>
+    <li>
+      <strong>OpenAI-format simplicity + vision</strong> → Qwen4 Max
+      (per-request reasoning_effort dial).
+    </li>
+    <li>
+      <strong>Open weights / self-host route</strong> → MiniMax M4 (2.74T
+      open-weights flagship).
+    </li>
+  </ul>
+
+  <h2>The contenders</h2>
+  <div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Input /1M</th>
+        <th scope="col">Output /1M</th>
+        <th scope="col">Context</th>
+        <th scope="col">Agent-friendly bits</th>
+      </tr>
+    </thead>
+    <tbody>
+      {pick(['kimi-k3.1-pro', 'deepseek-v4', 'glm-5.4', 'qwen4-max', 'minimax-m4']).map(m => (
+        <tr>
+          <td><a href={`/models/${m.id}/`}>{m.displayName}</a></td>
+          <td><PriceCell value={m.pricing?.input} /></td>
+          <td><PriceCell value={m.pricing?.output} /></td>
+          <td>{fmtCtx(m.api?.contextWindow)}</td>
+          <td>
+            {m.id === 'deepseek-v4' && 'Native Anthropic endpoint · off-peak half price · cheapest cache'}
+            {m.id === 'kimi-k3.1-pro' && '1M ctx · auto-refresh cache TTL · highspeed tier'}
+            {m.id === 'glm-5.4' && 'Coding-plan subscription · Anthropic-compatible via plan'}
+            {m.id === 'qwen4-max' && 'reasoning_effort dial · parallel tool calls · vision'}
+            {m.id === 'minimax-m4' && 'Open weights (self-host) · highspeed tier · vision'}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  {checkedAge != null && <p class="freshness">Checked {checkedAge == 0 ? 'today' : `${checkedAge} day(s) ago`} against official sources.</p>}
+
+  <h2>1. Kimi K3.1 Pro — the agent specialist</h2>
+  <p>
+    Long-horizon tool use is Kimi's home turf: consistent multi-step function
+    calling, a 1M-token window that holds whole repos, and cached reads at
+    $0.20/M with an auto-refreshing TTL — an active agent session keeps its
+    discount. The highspeed variant (2×) buys latency for interactive loops.
+    Cost is the knock: $2/$10 per million adds up on chatty agents.
+  </p>
+
+  <h2>2. DeepSeek V4 Pro — the price-performance engine</h2>
+  <p>
+    The cheapest flagship tokens here, with three agent-specific perks: a
+    native Anthropic Messages endpoint (Claude Code works with a base-URL
+    swap), order-of-magnitude cheaper cache ($0.003–0.044/M), and off-peak
+    scheduling that halves the bill for overnight runs. Thinking mode is on by
+    default — good for hard bugs, toggle it for routine edits, or drop to the
+    flash variant ($0.15–0.3 in) for high-volume grunt work.
+  </p>
+
+  <h2>3. GLM-5.4 — the subscription play</h2>
+  <p>
+    Z.ai's coding plan wraps GLM-5.4 (and siblings) in a flat monthly fee for
+    AI-coding tools — Claude Code, Kilo Code, Cline, OpenCode — with
+    Anthropic-compatible wiring. If your agent spend is unpredictable and you
+    hate metered anxiety, $18/mo changes the calculus entirely. Pay-as-you-go
+    ($1.4/$4.4) remains competitive for API-first teams.
+  </p>
+
+  <h2>4. Qwen4 Max — the tuner</h2>
+  <p>
+    Qwen4 Max brings a per-request <code>reasoning_effort</code> dial
+    (low/medium/high/xhigh) — rare and useful when one agent mixes trivial
+    refactors with gnarly debugging. Parallel tool calls are supported, vision
+    is built in (UI-bug screenshots in the same conversation), and implicit
+    cache reads run at 20% of input. No Anthropic-format endpoint, so
+    Anthropic-native tools go through adapters.
+  </p>
+
+  <h2>5. MiniMax M4 — the open-weights wildcard</h2>
+  <p>
+    M4 is the only one here you can self-host (2.74T open weights) — zero
+    per-token cost if you have GPUs and patience. On the API it's priced for
+    volume ($0.8/$3.1, cached reads $0.05/M), with a highspeed tier and vision
+    included. Agentic reliability on very long runs trails Kimi's; a common
+    pattern is MiniMax for routine loops with escalation to Kimi.
+  </p>
+
+  <h2>What a month costs (solo dev, daily agent use)</h2>
+  <p>
+    Rough order-of-magnitude for ~60M input (80% cache-hit) + ~3M output
+    tokens: <strong>DeepSeek ~$18–25</strong> (off-peak-leaning),
+    <strong>MiniMax ~$50</strong>, <strong>Qwen ~$72</strong>,
+    <strong>Kimi ~$100</strong>, <strong>GLM $18 flat</strong> on the coding
+    plan (quota-dependent). Your cache-hit ratio and schedule move these a lot
+    — DeepSeek's off-peak lever alone cuts 40–50%.
+  </p>
+
+  <h2>Decision shortcuts</h2>
+  <ul>
+    <li>Claude Code specifically → <a href="/models/deepseek-v4/">DeepSeek V4 Pro</a> (native endpoint) or GLM coding plan</li>
+    <li>Biggest repos, hardest tasks → <a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro</a></li>
+    <li>Cost floor, batch-friendly → <a href="/models/deepseek-v4/">DeepSeek</a> off-peak</li>
+    <li>No vendor lock-in → <a href="/models/minimax-m4/">MiniMax M4</a> open weights</li>
+  </ul>
+
+  <h2>Related pages</h2>
+  <ul>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek-coding/">Qwen vs Kimi vs DeepSeek for coding</a> — the head-to-head</li>
+    <li><a href="/cheapest-llm-api/">Cheapest Chinese LLM APIs, ranked</a></li>
+    <li><a href="/guides/getting-started/">Getting started with Chinese LLM APIs</a></li>
+  </ul>
+</Base>

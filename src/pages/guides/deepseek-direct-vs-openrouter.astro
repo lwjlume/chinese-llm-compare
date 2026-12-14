@@ -1,0 +1,98 @@
+---
+// DeepSeek 直连 vs OpenRouter 转发 —— P1 决策页 #20（选题清单第四节）
+// 结论骨架：直连 = 便宜+全功能；OpenRouter = 一把 key 全模型+聚合账单。
+// 价格事实：OpenRouter 转发通常加价 5-20%（per-model 浮动），直连永远官价。
+//   OpenRouter 具体价每日浮动 → 本页只讲结构差异+指向模型页官价，不做快照表（避免过期数据）
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="DeepSeek Direct vs OpenRouter: Price, Features & When to Use Each (2026)"
+  description="DeepSeek direct API vs OpenRouter relay: markup, features (cache, off-peak pricing, Anthropic endpoint), billing, and when the convenience premium is worth it."
+>
+  <h1>DeepSeek direct vs OpenRouter: which route should you use?</h1>
+  <p class="lede">
+    You can call DeepSeek's models two ways: straight from the official API at
+    list price, or through OpenRouter's relay with one key for dozens of
+    models. Here's the honest trade-off — price, features and failure modes.
+  </p>
+
+  <h2>The short answer</h2>
+  <p>
+    <strong>Running one model at volume → go direct.</strong> Direct is always
+    cheaper (OpenRouter adds a per-model markup), and only the direct API gives
+    you DeepSeek's full feature set. <strong>Trying many models, or one
+    key for a whole stack → OpenRouter earns its premium.</strong>
+  </p>
+
+  <h2>Price: direct wins, structurally</h2>
+  <p>
+    OpenRouter resells DeepSeek with a markup that varies by model and floats
+    over time — historically in the 5–20% range. Direct is the official list
+    price, period. On top of that, two direct-only discounts are invisible
+    through a relay in most cases:
+  </p>
+  <ul>
+    <li>
+      <strong>Off-peak pricing</strong> — nights, weekends and CN holidays are
+      exactly half price on the direct API. Whether (and how) relays pass this
+      through is their own pricing decision.
+    </li>
+    <li>
+      <strong>Cache economics</strong> — DeepSeek's cached input runs
+      $0.003–0.044/M (off-peak to peak). Cache-heavy agent/RAG workloads see
+      the biggest direct-vs-relay gap.
+    </li>
+  </ul>
+  <p>
+    Current direct prices live on the <a href="/models/deepseek-v4/">DeepSeek V4 model page</a>;
+    compare against OpenRouter's model page before committing either way.
+  </p>
+
+  <h2>Features: what only the direct API has</h2>
+  <ul>
+    <li>
+      <strong>Anthropic-format endpoint</strong> (<code>/anthropic</code>) —
+      Claude Code and other Anthropic-native tools connect with a base-URL
+      swap. Relay access usually means OpenAI-format only.
+    </li>
+    <li><strong>Thinking-mode control</strong> and the flash variant tier.</li>
+    <li><strong>Official rate limits</strong> without a middleman's queue.</li>
+  </ul>
+
+  <h2>What OpenRouter does better</h2>
+  <ul>
+    <li><strong>One key, one bill</strong> for DeepSeek, Kimi, GLM, MiniMax, Qwen and Western models alike — no five vendor accounts.</li>
+    <li><strong>Instant switching</strong> when a provider has an outage or you want to A/B models mid-project.</li>
+    <li><strong>No separate KYC/top-up</strong> per vendor; useful where card payments to Chinese merchants fail.</li>
+    <li><strong>Usage analytics</strong> across models in one dashboard.</li>
+  </ul>
+
+  <h2>Failure modes to know</h2>
+  <ul>
+    <li>
+      <strong>Direct:</strong> you manage accounts and payment per vendor; a
+      single-vendor outage is on you to route around (keep a relay key as
+      break-glass).
+    </li>
+    <li>
+      <strong>OpenRouter:</strong> markup on every token; relay-side rate
+      limits and queuing during peak demand; occasional provider-version drift
+      behind shared model slugs.
+    </li>
+  </ul>
+
+  <h2>A pragmatic setup</h2>
+  <p>
+    Teams that settle here: <strong>direct accounts for the one or two models
+    you run hard</strong> (cheapest at volume, full features), plus
+    <strong>an OpenRouter key for experiments and fallback</strong>. The
+    OpenAI-compatible APIs mean swapping is a base-URL change — no code rewrite.
+  </p>
+
+  <h2>Related pages</h2>
+  <ul>
+    <li><a href="/models/deepseek-v4/">DeepSeek V4 — pricing &amp; specs</a></li>
+    <li><a href="/cheapest-llm-api/">Cheapest Chinese LLM APIs, ranked</a></li>
+    <li><a href="/guides/getting-started/">Getting started with Chinese LLM APIs</a></li>
+  </ul>
+</Base>
