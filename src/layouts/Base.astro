@@ -70,6 +70,15 @@ const { title, description } = Astro.props;
       /* FAQ：dl 结构对 AI 引擎友好 */
       .faq dt { font-weight: 600; margin-top: 1rem; }
       .faq dd { margin: 0.25rem 0 0; color: var(--fg); }
+      /* 索引页卡片 */
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.2rem 1.1rem 0.5rem;
+        margin: 1rem 0;
+      }
+      .card h2 { margin-top: 1rem; font-size: 1.15rem; }
+      .planned { color: var(--muted); }
     </style>
   </head>
   <body>
@@ -77,7 +86,7 @@ const { title, description } = Astro.props;
       <nav>
         <a href="/">ChineseLLM.watch</a> <!-- TODO M3: 站名随域名定 -->
         <a href="/models/">Models</a>
-        <a href="/compare/qwen-vs-kimi-vs-deepseek/">Compare</a>
+        <a href="/compare/">Compare</a>
         <!-- TODO M3+: Guides 区块等首批指南页落地后恢复导航 -->
       </nav>
     </header>

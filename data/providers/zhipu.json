@@ -1,0 +1,26 @@
+{
+  "id": "zhipu",
+  "name": "Z.ai (Zhipu)",
+  "company": "Zhipu AI (智谱)",
+  "models": ["glm-5.4"],
+  "signup": {
+    "url": "https://z.ai/",
+    "emailOnly": true,
+    "notes": "国际站 z.ai；国内 bigmodel.cn 账号独立"
+  },
+  "api": {
+    "endpoint": "https://api.z.ai/api/paas/v4",
+    "openaiCompatible": true,
+    "anthropicCompatible": true,
+    "anthropicEndpoint": "coding-plan 内置 Anthropic 兼容端点（Claude Code 直连）",
+    "docs": "https://docs.z.ai/"
+  },
+  "billing": {
+    "model": "pay-as-you-go + coding-plan 订阅",
+    "topUpMinimum": null,
+    "paymentMethods": ["card"],
+    "confirmed": false,
+    "notes": "独有 coding-plan 订阅（$18/月起）：GLM 系列在 Claude Code/Kilo Code/Cline/OpenCode 等工具中包月使用，是四家中唯一订阅制"
+  },
+  "freeTier": "GLM-5.3-Flash 等 flash 模型限时免费；GLM-4.7-Flash 免费"
+}

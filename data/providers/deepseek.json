@@ -1,0 +1,26 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "company": "DeepSeek AI (杭州深度求索)",
+  "models": ["deepseek-v4"],
+  "signup": {
+    "url": "https://platform.deepseek.com/",
+    "emailOnly": true,
+    "notes": "邮箱或手机号注册即可拿 API key，无需企业认证"
+  },
+  "api": {
+    "endpoint": "https://api.deepseek.com",
+    "openaiCompatible": true,
+    "anthropicCompatible": true,
+    "anthropicEndpoint": "https://api.deepseek.com/anthropic",
+    "docs": "https://api-docs.deepseek.com/"
+  },
+  "billing": {
+    "model": "pay-as-you-go",
+    "topUpMinimum": null,
+    "paymentMethods": ["card (Stripe)", "wire"],
+    "confirmed": false,
+    "notes": "具体支付渠道以充值页为准；社区反馈国际卡可用"
+  },
+  "freeTier": null
+}

@@ -1,0 +1,30 @@
+{
+  "id": "minimax",
+  "name": "MiniMax",
+  "company": "MiniMax (稀宇科技)",
+  "models": ["minimax-m4"],
+  "signup": {
+    "url": "https://platform.minimax.io/",
+    "emailOnly": true,
+    "notes": "国际平台 platform.minimax.io；国内 platform.minimaxi.com 独立"
+  },
+  "api": {
+    "endpoint": "https://api.minimax.io/v1",
+    "openaiCompatible": true,
+    "anthropicCompatible": true,
+    "anthropicEndpoint": "https://api.minimax.io/anthropic（docs: text-chat-anthropic）",
+    "docs": "https://platform.minimax.io/docs"
+  },
+  "billing": {
+    "model": "pay-as-you-go + audio packages",
+    "topUpMinimum": null,
+    "paymentMethods": ["card", "PayPal (待确认)"],
+    "confirmed": false,
+    "notes": "充值中心在 platform.minimax.io/center/payment/balance（需登录查看渠道）；有 points 打包计费"
+  },
+  "freeTier": null,
+  "openWeights": {
+    "available": true,
+    "note": "M4 2.74T 开源权重可自部署，官方提供 local-deploy 指南（vllm 等）"
+  }
+}

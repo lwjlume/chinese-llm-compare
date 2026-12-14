@@ -1,0 +1,58 @@
+---
+// 对比索引页：/compare/ —— 全部对比页目录（含 P1 待发占位，攒内链权重）
+import Base from '../../layouts/Base.astro';
+
+// 已上线页面（与 [slug].astro 的 PAGES 保持同步——TODO M2: 抽成共享 data 文件）
+const LIVE = [
+  {
+    slug: 'qwen-vs-kimi-vs-deepseek',
+    title: 'Qwen vs Kimi vs DeepSeek',
+    blurb: 'The flagship showdown: pricing, context, vision and per-scenario picks across the three most-shortlisted Chinese models.',
+  },
+  {
+    slug: 'qwen-vs-kimi-vs-deepseek-coding',
+    title: 'Qwen vs Kimi vs DeepSeek for Coding',
+    blurb: 'Agentic tool use, codebase-scale context, Claude Code compatibility and real monthly cost estimates.',
+  },
+  {
+    slug: 'qwen-vs-kimi-vs-deepseek-vs-glm',
+    title: 'Qwen vs Kimi vs DeepSeek vs GLM',
+    blurb: 'The four-way comparison — including GLM\'s unique coding-plan subscription.',
+  },
+  {
+    slug: 'kimi-vs-glm-vs-minimax',
+    title: 'Kimi vs GLM vs MiniMax',
+    blurb: 'Beyond the big three: agent specialist vs subscription play vs value disruptor (open weights).',
+  },
+];
+
+// P1 待发（只占位不给链接——发了再挂，避免死链）
+const PLANNED = [
+  'MiniMax M4 vs GLM-5.4',
+  'MiniMax M4 vs Kimi K3.1 Pro',
+  'DeepSeek direct vs OpenRouter',
+  'Cheapest LLM API ranking',
+];
+---
+<Base
+  title="All Chinese LLM Comparisons (2026) — Head-to-Head Index"
+  description="Every comparison of Chinese LLMs on one page: DeepSeek vs Qwen vs Kimi vs GLM vs MiniMax, flagship showdowns, coding-specific and budget rankings. Data updated daily."
+>
+  <h1>Comparisons</h1>
+  <p class="lede">
+    Every head-to-head we run, powered by daily-refreshed official pricing and
+    — where it exists — our own test data. Each page ends with concrete picks.
+  </p>
+
+  {LIVE.map(p => (
+    <section class="card">
+      <h2><a href={`/compare/${p.slug}/`}>{p.title}</a></h2>
+      <p>{p.blurb}</p>
+    </section>
+  ))}
+
+  <h2>Coming next</h2>
+  <ul class="planned">
+    {PLANNED.map(t => <li><em>{t}</em></li>)}
+  </ul>
+</Base>

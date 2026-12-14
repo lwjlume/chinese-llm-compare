@@ -1,0 +1,25 @@
+{
+  "id": "alibaba",
+  "name": "Alibaba Model Studio (DashScope)",
+  "company": "Alibaba Cloud (阿里云)",
+  "models": ["qwen4-max"],
+  "signup": {
+    "url": "https://www.alibabacloud.com/product/modelstudio",
+    "emailOnly": true,
+    "notes": "国际站 Alibaba Cloud 账号；新用户送各模型免费 quota（qwen4-max 100 万 tokens/90 天有效）"
+  },
+  "api": {
+    "endpoint": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "openaiCompatible": true,
+    "anthropicCompatible": false,
+    "docs": "https://www.alibabacloud.com/help/en/model-studio/"
+  },
+  "billing": {
+    "model": "pay-as-you-go",
+    "topUpMinimum": null,
+    "paymentMethods": ["card", "PayPal (国际站部分区域)"],
+    "confirmed": false,
+    "notes": "国际站计费与国内百炼独立；International 部署比 Global 贵约 6%"
+  },
+  "freeTier": "每模型免费 quota（如 qwen4-max 1M tokens，激活后 90 天内有效）"
+}

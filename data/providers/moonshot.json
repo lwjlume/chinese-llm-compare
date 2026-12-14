@@ -1,0 +1,25 @@
+{
+  "id": "moonshot",
+  "name": "Moonshot AI (Kimi)",
+  "company": "Moonshot AI (月之暗面)",
+  "models": ["kimi-k3.1-pro"],
+  "signup": {
+    "url": "https://platform.kimi.ai/",
+    "emailOnly": true,
+    "notes": "邮箱注册；国际平台 platform.kimi.ai 与国内 platform.moonshot.cn 账号体系独立"
+  },
+  "api": {
+    "endpoint": "https://api.moonshot.ai/v1",
+    "openaiCompatible": true,
+    "anthropicCompatible": false,
+    "docs": "https://platform.kimi.ai/docs"
+  },
+  "billing": {
+    "model": "pay-as-you-go",
+    "topUpMinimum": null,
+    "paymentMethods": ["card"],
+    "confirmed": false,
+    "notes": "具体渠道以充值页为准"
+  },
+  "freeTier": null
+}
