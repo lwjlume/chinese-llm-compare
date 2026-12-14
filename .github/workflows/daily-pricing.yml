@@ -1,0 +1,63 @@
+# 每日定价抓取管道：官方页 → data/models/*.json → 有变化则提交
+# 计划：UTC 00:30 跑（北京 08:30，赶在 DeepSeek off-peak 尾巴 + 各家页面当日已更新）
+# 设计：
+#   1. 抓取失败（exit 1）→ workflow 红 → GitHub 邮件告警（免费告警通道）
+#   2. 价格突变 >50% 时脚本不落盘、也报失败（fetch-pricing 内置闸门）
+#   3. 数据无变化 → git commit --dry 检测 → 跳过后续步骤（省 Actions 时长）
+#   4. M1 阶段：抓取和构建分离（本 workflow 只管数据）；部署由 Cloudflare Pages
+#      的 git 集成自动触发（push 后自动构建，无需在此 build）
+name: daily-pricing
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # UTC 00:30 = 北京 08:30
+  workflow_dispatch: {} # 手动触发按钮（调试用）
+
+permissions:
+  contents: write # 允许 push 数据提交
+
+concurrency:
+  group: daily-pricing
+  cancel-in-progress: false # 定时任务排队跑，不打断
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 完整历史：git diff 检测 + push 需要
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch official pricing
+        run: node scripts/fetch-pricing.mjs
+        env:
+          # 无代理直连（Actions 机房在海外，官方页面可达）
+          NODE_USE_ENV_PROXY: '0'
+
+      - name: Commit data changes (if any)
+        id: commit
+        run: |
+          git config user.name "pricing-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet data/models/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "数据无变化，跳过提交"
+          else
+            git add data/models/
+            git commit -m "pricing: daily fetch $(date -u +%F)" --author="pricing-bot <actions@users.noreply.github.com>"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push
+        if: steps.commit.outputs.changed == 'true'
+        run: git push
+
+      # 数据更新后可选触发 Cloudflare Pages 构建（M2 部署后启用，需要 CF API token）
+      # - name: Trigger Cloudflare Pages build
+      #   if: steps.commit.outputs.changed == 'true'
+      #   run: curl -X POST "https://api.cloudflare.com/client/v4/pages/projects/${{ secrets.CF_PROJECT }}/deployments" -H "Authorization: Bearer ${{ secrets.CF_API_TOKEN }}"

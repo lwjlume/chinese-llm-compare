@@ -61,9 +61,11 @@ const [qwen, kimi, deepseek, glm] = models;
 
 <h3>Long context</h3>
 <p>
-  Kimi and DeepSeek publish 1M-token windows. Qwen4 Max's pricing page tiers
-  input up to the 1M band. GLM-5.4's context window isn't published on its
-  pricing page — check the model docs before committing to repo-scale prompts.
+  All four reach the 1M-token class: Kimi and DeepSeek publish 1,048,576-token
+  windows, Qwen4 Max's pricing page tiers input up to the 1M band, and
+  GLM-5.4's model page lists a 1M context with 128K maximum output. At this
+  size the differentiator is cache pricing, not capacity — see the table above
+  and the scenario picks below.
 </p>
 
 <h3>Budget</h3>

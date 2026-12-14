@@ -9,8 +9,8 @@
   "api": {
     "endpoint": "https://api.z.ai/api/paas/v4",
     "openaiCompatible": true,
-    "contextWindow": null,
-    "maxOutput": null
+    "contextWindow": 1048576,
+    "maxOutput": 131072
   },
   "pricing": {
     "currency": "USD",
@@ -18,7 +18,7 @@
     "input": 1.4,
     "inputCached": 0.26,
     "output": 4.4,
-    "lastChecked": "2026-12-14T11:30:57.939Z",
+    "lastChecked": "2026-12-14T12:01:57.912Z",
     "source": "https://docs.z.ai/guides/overview/pricing"
   },
   "capabilities": {
@@ -42,5 +42,5 @@
     "glm5",
     "zhipu glm"
   ],
-  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+  "notes": "官方 GLM-5.4 页（2026-12-14）：context 1M、max output 128K。cache 计费：cached input $0.26/M；cache 存储 Limited-time Free（限时免费）。z.ai 独有 coding-plan 订阅（$18/mo 起，Claude Code 等工具可用）。fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
 }

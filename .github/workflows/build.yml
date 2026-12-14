@@ -1,0 +1,32 @@
+# PR / push 构建检查：Astro 构建 + 死链检查（死链不让上线）
+# 部署不在本 workflow：Cloudflare Pages 直接连 git 仓库自动构建部署
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # build 脚本 = astro build + check-links（死链即失败）
+      - run: npm run build

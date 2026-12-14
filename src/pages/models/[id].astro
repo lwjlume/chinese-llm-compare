@@ -51,6 +51,27 @@ const hasTiers = [model.pricing?.input, model.pricing?.output].some(v => v != nu
     </tr>
   </table>
   {hasTiers && <p class="note">Prices shown as off-peak / peak. Peak hours: 01:00–04:00 & 06:00–10:00 UTC, Mon–Fri (excluding CN public holidays); all other hours, weekends and CN holidays are off-peak.</p>}
+
+  {model.pricing?.variants && Object.keys(model.pricing.variants).length > 1 && (
+    <div class="variants">
+      <h3>Other variants &amp; deployments <small>(same page, official)</small></h3>
+      <table>
+        <thead>
+          <tr><th scope="col">Variant</th><th scope="col">Input</th><th scope="col">Cached</th><th scope="col">Output</th></tr>
+        </thead>
+        <tbody>
+          {Object.entries(model.pricing.variants).map(([name, v]) => (
+            <tr>
+              <td>{name.replaceAll('|', ' · ')}</td>
+              <td>{fmt(v.input)}</td>
+              <td>{fmt(v.inputCached)}</td>
+              <td>{fmt(v.output)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
   {priceAge != null && <p class="freshness">Checked {priceAge} day(s) ago · <a href={model.pricing?.source} rel="nofollow">official source</a></p>}
 
   <h2>Specs</h2>
@@ -63,4 +84,12 @@ const hasTiers = [model.pricing?.input, model.pricing?.output].some(v => v != nu
   <h2>When to pick {model.displayName}</h2>
   <!-- 结论段由人工签发（场景页管线），M2 先放占位 -->
   <p><em>Editor's pick notes coming with first test round.</em></p>
+
+  <h2>How it compares</h2>
+  <ul>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek</a> — flagship three-way</li>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek-vs-glm/">Qwen vs Kimi vs DeepSeek vs GLM</a> — four-way</li>
+    <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax</a> — beyond the big three</li>
+    <li><a href="/models/">All models</a> — pricing at a glance</li>
+  </ul>
 </Base>

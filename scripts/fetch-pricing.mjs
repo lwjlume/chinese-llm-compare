@@ -126,8 +126,12 @@ function parseDeepSeek(html) {
  *   ['qwen4-max', 'Global',        '...',                             '0<Token≤1M', '$1.413', '$4.24', '']
  * 规则：取 International 部署行（国际用户默认价）；无则取首行。
  * 阶梯 token 档位（0<Token≤1M）若出现多档，取最低档（大多数请求落这档），阶梯存 variants。
- * cache 单价页面只有链接无数字 → inputCached 保持 null（由 cache 规则页换算，M1 先不做）。
+ * cache 价：定价页只有规则链接，倍率在 context-cache 页（实测 2026-12-14）：
+ *   显式缓存读 = 10% × input 价（写入 125%）；隐式缓存读 = 20% × input 价（写入 100%）
+ *   → inputCached 取"典型值"（implicit 20%，大多数用户默认 implicit，无需额外调用）
  */
+const QWEN_CACHE_READ_RATE = 0.2; // implicit cache read = 20% of input（显式 10%，见 notes）
+
 function parseQwen(html) {
   const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map(m => m[0]);
   const priceTable = tables.find(t => /Input unit price/i.test(t));
@@ -140,11 +144,14 @@ function parseQwen(html) {
   const dataRows = rows.filter(cells => /^\$[\d.]+$/.test(cells[4]));
   if (!dataRows.length) throw new Error('定价表无价格行——页面结构可能变了');
 
-  const pick = (cells) => ({
-    input: parseFloat(cells[4].slice(1)),
-    inputCached: null, // 页面 cache 是计费规则链接，无直接数字（cache 页另算，M1 不做）
-    output: parseFloat(cells[5].slice(1)),
-  });
+  const pick = (cells) => {
+    const input = parseFloat(cells[4].slice(1));
+    return {
+      input,
+      inputCached: Math.round(input * QWEN_CACHE_READ_RATE * 1000) / 1000,
+      output: parseFloat(cells[5].slice(1)),
+    };
+  };
 
   // 全部档位存 variants（key = 部署范围|token档位）
   const variants = {};

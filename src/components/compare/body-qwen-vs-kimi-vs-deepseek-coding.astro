@@ -72,9 +72,10 @@ const { models } = Astro.props;
     UTC Mon–Fri.
   </li>
   <li>
-    <strong>Qwen4 Max</strong>: explicit cache pricing is documented separately
-    by Alibaba (5m/1h TTL writes at ~125%/200% of input price, reads per the
-    model pricing page) — model it before committing to a cache-heavy loop.
+    <strong>Qwen4 Max</strong>: implicit cache reads at 20% of input
+    ($0.30/M), explicit cache reads at 10% ($0.15/M) with a 25% write premium
+    and manual breakpoints (5m TTL default, 1h optional) — the explicit mode
+    pays off for stable, repeated long prompts.
   </li>
 </ul>
 
@@ -119,9 +120,10 @@ const { models } = Astro.props;
   </dd>
   <dt>Do these models handle whole-repo context?</dt>
   <dd>
-    All three reach ~1M-token windows, enough for most repos. Kimi and
-    DeepSeek's cache pricing makes repeated full-repo reads affordable;
-    verify Qwen's explicit-cache rates for your access pattern first.
+    All three reach ~1M-token windows, enough for most repos. DeepSeek's cache
+    is the cheapest for repeated reads ($0.022–0.044/M), Kimi's is the
+    simplest ($0.20/M, auto-refreshing TTL), and Qwen's explicit-cache mode
+    ($0.15/M reads) rewards stable prompt prefixes.
   </dd>
   <dt>How fresh are these numbers?</dt>
   <dd>

@@ -16,19 +16,19 @@
     "currency": "USD",
     "unit": "1M tokens",
     "input": 1.5,
-    "inputCached": null,
+    "inputCached": 0.3,
     "output": 4.5,
-    "lastChecked": "2026-12-14T11:31:00.902Z",
+    "lastChecked": "2026-12-14T12:02:02.563Z",
     "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
     "variants": {
       "International|0Token≤1M": {
         "input": 1.5,
-        "inputCached": null,
+        "inputCached": 0.3,
         "output": 4.5
       },
       "Global|0Token≤1M": {
         "input": 1.413,
-        "inputCached": null,
+        "inputCached": 0.283,
         "output": 4.24
       }
     }
@@ -56,5 +56,5 @@
     "qwen max",
     "qwen 4"
   ],
-  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+  "notes": "cache 计费（context-cache 页，2026-12-14 实测）：implicit 缓存读 = input 价 20%（写入 100%），explicit 缓存读 = input 价 10%（写入 125%，TTL 5m 默认/1h 可选，最低 1024 token）。inputCached 存的是 implicit 典型值（0.2 × input）。International 与 Global 部署差价约 6%。fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
 }

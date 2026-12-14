@@ -59,8 +59,10 @@ const [kimi, glm, minimax] = models;
   just $0.05/M, a highspeed variant at 2×, and a genuinely cheap escape hatch —
   M3.1-Flash at $0.15/$0.6. Legacy M3 is permanently 50% off ($0.30/$1.20 at
   ≤512k input), making it one of the cheapest frontier-class rates anywhere.
-  Vision comes standard on M4. The trade-off: agentic reliability on very long
-  runs is less proven than Kimi's.
+  Vision comes standard on M4, and it's the only model in this trio with
+  <strong>open weights</strong> (2.74T parameters, self-hostable) — if vendor
+  lock-in is a concern, that's a category win. The trade-off: agentic
+  reliability on very long runs is less proven than Kimi's.
 </p>
 
 <h2>Scenario breakdown</h2>
@@ -83,11 +85,14 @@ const [kimi, glm, minimax] = models;
   50% off list) into the comparison.
 </p>
 
-<h3>Multimodal</h3>
+<h3>Multimodal &amp; self-hosting</h3>
 <p>
   MiniMax M4 handles image input natively; Kimi K3.1 Pro and GLM-5.4 are
   text-only flagships (Z.ai sells separate vision models). If vision is a
-  must-have in this trio, MiniMax wins by default.
+  must-have in this trio, MiniMax wins by default. For self-hosting, MiniMax
+  M4's open weights (2.74T) are the only option here — Kimi and GLM flagships
+  are API-only; the do-it-yourself route trades infrastructure work for zero
+  per-token cost.
 </p>
 
 <h3>When the choice is forced</h3>
@@ -96,6 +101,7 @@ const [kimi, glm, minimax] = models;
   <li>Predictable monthly cost → <strong>GLM-5.4 Coding Plan</strong></li>
   <li>Lowest total bill → <strong>MiniMax M4</strong> (+ M3.1-Flash for bulk)</li>
   <li>Vision on a budget → <strong>MiniMax M4</strong></li>
+  <li>Self-hosting / no vendor lock-in → <strong>MiniMax M4</strong> (open weights)</li>
 </ul>
 
 <h2>FAQ</h2>
@@ -111,6 +117,11 @@ const [kimi, glm, minimax] = models;
     A flat monthly subscription (from $18/month) to use GLM models through
     AI-coding tools such as Claude Code, Kilo Code, Cline and OpenCode —
     instead of metered API billing. Check Z.ai's current plan tiers for quotas.
+  </dd>
+  <dt>Can I self-host any of these?</dt>
+  <dd>
+    MiniMax M4 — it ships open weights (2.74T parameters) with local-deploy
+    guides on MiniMax's docs. Kimi K3.1 Pro and GLM-5.4 are API-only.
   </dd>
   <dt>Which is cheapest per million tokens here?</dt>
   <dd>

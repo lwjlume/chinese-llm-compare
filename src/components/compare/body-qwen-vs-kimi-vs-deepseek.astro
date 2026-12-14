@@ -60,9 +60,9 @@ const { models } = Astro.props;
   is cache economics: Kimi bills cached reads at <strong>$0.20/M</strong>
   (10% of input), while DeepSeek's cached input runs <strong>$0.022–0.044/M</strong>
   off-peak to peak — far cheaper still, but with time-of-day variability.
-  Qwen4 Max's input tier shown here covers requests up to 1M tokens; explicit
-  cache pricing is documented separately by Alibaba and not yet included in
-  the table above.
+  Qwen4 Max's implicit cache charges <strong>20% of input</strong> ($0.30/M at
+  the International rate); its explicit cache mode drops reads to 10% ($0.15/M)
+  in exchange for a 25% write premium and manual cache breakpoints.
 </p>
 
 <h3>Budget &amp; high-volume work</h3>
@@ -92,9 +92,10 @@ const { models } = Astro.props;
   </dd>
   <dt>Which of the three has the largest context window?</dt>
   <dd>
-    Kimi K3.1 Pro and DeepSeek V4 Pro both offer 1M tokens. Qwen4 Max's
-    published tiers on its pricing page top out at the 1M-token input band as
-    well, but verify per-deployment when you sign up.
+    All three reach the 1M-token class: Kimi K3.1 Pro and DeepSeek V4 Pro
+    publish 1,048,576-token windows, and Qwen4 Max's pricing tiers cover input
+    up to the 1M band. Cache pricing (see the long-context section) matters
+    more than the raw window for most workloads.
   </dd>
   <dt>Can I use these models through OpenAI-compatible SDKs?</dt>
   <dd>
