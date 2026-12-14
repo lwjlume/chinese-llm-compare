@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 *.local
+
+# LLM 上行配置（含 key，不入库）
+llm-config.json
+.env*

@@ -8,7 +8,9 @@
     "build": "astro build && node scripts/check-links.mjs",
     "preview": "astro preview",
     "fetch": "node scripts/fetch-pricing.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "suggest": "node scripts/suggest-diff.mjs",
+    "scorecard": "node scripts/run-scorecard.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

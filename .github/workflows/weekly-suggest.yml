@@ -1,0 +1,43 @@
+# 每周下拉词监控：谷歌 suggest 种子词批量拉取 → 快照 diff → 新词进 Actions 日志
+# 周跑（UTC 周一 02:00 = 北京周一 10:00）；快照提交进仓库 = 选题历史可追溯
+name: weekly-suggest
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # UTC 周一 02:00
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-suggest
+  cancel-in-progress: false
+
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Pull suggestions & diff
+        run: node scripts/suggest-diff.mjs
+
+      - name: Commit snapshot (if changed)
+        run: |
+          git config user.name "suggest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet data/suggest/; then
+            echo "快照无变化"
+          else
+            git add data/suggest/
+            git commit -m "suggest: weekly snapshot $(date -u +%F)"
+            git push
+          fi

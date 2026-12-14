@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+/**
+ * run-scorecard.mjs — 实测跑分器（M1.5 护城河的执行端）
+ *
+ * 流程：data/benchmarks/tasks/*.json → 逐模型逐任务跑 → 验收脚本判 pass
+ *       → data/benchmarks/{runId}-{model}.json
+ *
+ * LLM 上行：OpenAI 兼容接口，可配置（方案第五节工程约束——轮询池是免费上行，
+ * 失效可切官方 API，不单点依赖）。
+ * 配置来源（优先级）：环境变量 > config.json（gitignore）
+ *   SCORECARD_BASE_URL  e.g. 轮询池地址 或 https://api.deepseek.com/v1
+ *   SCORECARD_API_KEY
+ *   SCORECARD_MODELS    逗号分隔 model id（对应池内模型名）
+ *
+ * 运行：node scripts/run-scorecard.mjs [--models a,b] [--tasks tier]
+ */
+import { readdir, readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+
+const execFileP = promisify(execFile);
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const TASKS_DIR = path.join(ROOT, 'data', 'benchmarks', 'tasks');
+
+const BASE_URL = process.env.SCORECARD_BASE_URL;
+const API_KEY = process.env.SCORECARD_API_KEY;
+const MODELS = (process.env.SCORECARD_MODELS || '').split(',').map(s => s.trim()).filter(Boolean);
+const ROUNDS = 3; // 每模型每任务 3 次取中位
+
+if (!BASE_URL || !API_KEY || !MODELS.length) {
+  console.error('缺配置：SCORECARD_BASE_URL / SCORECARD_API_KEY / SCORECARD_MODELS（逗号分隔）');
+  console.error('示例：SCORECARD_BASE_URL=https://pool.example/v1 SCORECARD_API_KEY=xx SCORECARD_MODELS=minimax-m3.1-flash,glm-5.3-flash node scripts/run-scorecard.mjs');
+  process.exitCode = 1;
+}
+
+/** OpenAI 兼容 chat 调用（上行地址来自环境变量配置，非用户输入） */
+async function chat(model, messages) {
+  const res = await fetch(`${BASE_URL}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
+    body: JSON.stringify({ model, messages, temperature: 0.2 }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const data = await res.json();
+  return {
+    content: data.choices?.[0]?.message?.content ?? '',
+    usage: data.usage ?? { prompt_tokens: 0, completion_tokens: 0 },
+  };
+}
+
+/** 从模型输出中提取代码块（裸代码也接受） */
+function extractCode(text) {
+  const fence = text.match(/```[\w]*\n([\s\S]*?)```/);
+  return (fence ? fence[1] : text).trim() + '\n';
+}
+
+/** 在临时目录跑验收：写文件 → pytest */
+async function verify(task, code) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'scorecard-'));
+  try {
+    for (const [name, content] of Object.entries(task.setup.files)) {
+      await writeFile(path.join(dir, name), content, 'utf-8');
+    }
+    // 目标文件：从 prompt 约定取（如 lru.py）——任务 JSON 里 verify 对应的产出文件
+    const outFile = task.verify.match(/python -m pytest (\S+)/)?.[1]?.replace('test_', '').replace('.py', '') + '.py';
+    if (!outFile) throw new Error('无法从 verify 推断输出文件名');
+    await writeFile(path.join(dir, outFile), code, 'utf-8');
+    const { stdout } = await execFileP('python', ['-m', 'pytest', path.basename(task.verify.split(' ').pop()), '-q'], {
+      cwd: dir, timeout: 30000,
+    });
+    return { pass: !stdout.includes('failed'), log: stdout.slice(-400) };
+  } catch (err) {
+    // pytest 非零退出 = fail
+    return { pass: false, log: (err.stdout || err.message).slice(-400) };
+  }
+}
+
+async function main() {
+  const taskFiles = (await readdir(TASKS_DIR)).filter(f => f.endsWith('.json'));
+  const tasks = await Promise.all(taskFiles.map(f => readFile(path.join(TASKS_DIR, f), 'utf-8').then(JSON.parse)));
+  const runId = new Date().toISOString().slice(0, 10);
+
+  for (const model of MODELS) {
+    const out = { runId, model, tasks: [], summary: {} };
+    for (const task of tasks) {
+      const attempts = [];
+      for (let i = 0; i < ROUNDS; i++) {
+        const t0 = Date.now();
+        try {
+          const { content, usage } = await chat(model, [
+            { role: 'user', content: `${task.prompt}\n\nFiles:\n${Object.entries(task.setup.files).map(([n, c]) => `--- ${n} ---\n${c}`).join('\n')}` },
+          ]);
+          const v = await verify(task, extractCode(content));
+          attempts.push({
+            pass: v.pass, seconds: Math.round((Date.now() - t0) / 1000),
+            tokens: { in: usage.prompt_tokens, out: usage.completion_tokens }, log: v.log,
+          });
+        } catch (err) {
+          attempts.push({ pass: false, error: err.message.slice(0, 200), seconds: Math.round((Date.now() - t0) / 1000) });
+        }
+      }
+      const passes = attempts.filter(a => a.pass).length;
+      out.tasks.push({ taskId: task.taskId, tier: task.tier, passRate: passes / ROUNDS, attempts });
+      console.log(`  ${model} / ${task.taskId}: ${passes}/${ROUNDS} pass`);
+    }
+    out.summary = {
+      passRate: out.tasks.reduce((s, t) => s + t.passRate, 0) / out.tasks.length,
+      medianSeconds: median(out.tasks.flatMap(t => t.attempts.filter(a => a.pass).map(a => a.seconds))),
+      costUsd: null, // 汇总时按各家单价算（单价来自 data/models，跑完接）
+    };
+    await mkdir(path.join(ROOT, 'data', 'benchmarks'), { recursive: true });
+    const file = path.join(ROOT, 'data', 'benchmarks', `${runId}-${model.replace(/[^\w.-]/g, '_')}.json`);
+    await writeFile(file, JSON.stringify(out, null, 2) + '\n');
+    console.log(`✓ ${file}`);
+  }
+}
+
+const median = arr => arr.length ? arr.sort((a, b) => a - b)[Math.floor(arr.length / 2)] : null;
+
+main();

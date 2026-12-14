@@ -1,0 +1,6 @@
+{
+  "_comment": "LLM 调用层配置模板——复制为 llm-config.json（已 gitignore）。upstream 是 OpenAI 兼容地址；轮询池失效时把 upstream 换成 https://api.deepseek.com/v1 即切换，脚本无感",
+  "upstream": "https://你的轮询池地址/v1",
+  "apiKey": "填这里",
+  "models": ["minimax-m3.1-flash", "glm-5.3-flash"]
+}

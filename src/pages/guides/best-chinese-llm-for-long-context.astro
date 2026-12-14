@@ -1,0 +1,116 @@
+---
+// Best Chinese LLM for Long-Context Work —— P1 决策页 #18（选题清单第四节）
+// 硬数据：三家 1M ctx + cache 经济学（DeepSeek $0.003–0.044 / Kimi $0.20 / Qwen 20% input）
+// 场景分三档：RAG 批量读 / agent 长会话 / 一次性大文档
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+import PriceCell from '../../components/PriceCell.astro';
+
+const modelsDir = fileURLToPath(new URL('../../../data/models', import.meta.url));
+const files = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));
+const models = await Promise.all(
+  files.map(async f => JSON.parse(await readFile(path.join(modelsDir, f), 'utf-8'))),
+);
+const byId = Object.fromEntries(models.map(m => [m.id, m]));
+const pick = ids => ids.map(id => byId[id]).filter(Boolean);
+const fmtCtx = n => (n == null ? '—' : `${Math.round(n / 1024)}K`);
+const latest = models.map(m => m.pricing?.lastChecked).filter(Boolean).sort().at(-1);
+const checkedAge = latest ? Math.round((Date.now() - new Date(latest).getTime()) / 86400000) : null;
+---
+<Base
+  title="Best Chinese LLM for Long Context (2026): 1M-Token Windows & Cache Economics"
+  description="Which Chinese model handles 1M-token workloads best: Kimi K3.1 Pro, DeepSeek V4 Pro and Qwen4 Max compared on context window, cache pricing and per-scenario picks for RAG, agents and document analysis."
+>
+  <h1>The best Chinese LLM for long-context work</h1>
+  <p class="lede">
+    Three Chinese models reach the 1M-token class — and at that scale the raw
+    window stops being the differentiator. What decides your bill (and your
+    sanity) is <strong>cache economics</strong>: what re-reading the same
+    long context costs, request after request.
+  </p>
+
+  <h2>The 1M-token club</h2>
+  <div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Context</th>
+        <th scope="col">Input /1M</th>
+        <th scope="col">Cached read /1M</th>
+        <th scope="col">Cache discount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {pick(['kimi-k3.1-pro', 'deepseek-v4', 'qwen4-max', 'glm-5.4', 'minimax-m4']).map(m => (
+        <tr>
+          <td><a href={`/models/${m.id}/`}>{m.displayName}</a></td>
+          <td>{fmtCtx(m.api?.contextWindow)}</td>
+          <td><PriceCell value={m.pricing?.input} /></td>
+          <td><PriceCell value={m.pricing?.inputCached} /></td>
+          <td>
+            {m.id === 'deepseek-v4' && '97% (and off-peak half again)'}
+            {m.id === 'kimi-k3.1-pro' && '90%'}
+            {m.id === 'qwen4-max' && '80% implicit / 90% explicit'}
+            {m.id === 'glm-5.4' && '~81% ($0.26 flat)'}
+            {m.id === 'minimax-m4' && '94% ($0.05 flat)'}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  {checkedAge != null && <p class="freshness">Checked {checkedAge == 0 ? 'today' : `${checkedAge} day(s) ago`} against official sources.</p>}
+
+  <h2>Pick by workload shape</h2>
+
+  <h3>RAG / repeated retrieval over the same corpus</h3>
+  <p>
+    <strong>DeepSeek V4 Pro</strong> wins outright: cached reads at
+    $0.022–0.044/M are roughly an order of magnitude cheaper than the others,
+    and off-peak scheduling halves it again. The one caveat — cache entries
+    are time-sensitive (peak hours bill differently), so very intermittent
+    access patterns may land on cache-miss pricing more often.
+  </p>
+
+  <h3>Agents holding a long session (codebase chat, long analysis)</h3>
+  <p>
+    <strong>Kimi K3.1 Pro</strong>: every cache hit refreshes the TTL, so an
+    active session keeps the $0.20/M discount indefinitely — no expiry
+    bookkeeping to think about. Simplest mental model, at a premium price.
+  </p>
+
+  <h3>Stable prefix, repeated queries (system prompt + docs)</h3>
+  <p>
+    <strong>Qwen4 Max explicit cache</strong>: manual breakpoints with a 5m
+    (default) or 1h TTL, reads at 10% of input ($0.15/M) for a 25% write
+    premium. Best when the same long prefix is reused dozens of times within
+    the TTL window; otherwise implicit mode (20% reads, no setup) is simpler.
+  </p>
+
+  <h3>One-shot giant documents (no reuse)</h3>
+  <p>
+    No cache helps on a single pass — go by raw input price:
+    <strong>DeepSeek off-peak ($0.66/M)</strong> &lt; GLM-5.4 ($1.4) &lt;
+    Qwen International ($1.5) &lt; Kimi ($2). MiniMax M4 ($0.8) undercuts all
+    the 1M-club flagships if its smaller tier fits your document.
+  </p>
+
+  <h2>Does the window actually reach 1M?</h2>
+  <p>
+    Kimi and DeepSeek publish 1,048,576-token windows. Qwen4 Max's pricing
+    tiers top out at the 1M input band. GLM-5.4 lists 1M on its model page
+    (128K max output). Verify per-deployment when you sign up — published
+    windows are ceiling values, and effective limits can be lower with
+    thinking mode on.
+  </p>
+
+  <h2>Related pages</h2>
+  <ul>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek</a> — the flagship three-way</li>
+    <li><a href="/cheapest-llm-api/">Cheapest Chinese LLM APIs, ranked</a></li>
+    <li><a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro</a> · <a href="/models/deepseek-v4/">DeepSeek V4 Pro</a> · <a href="/models/qwen4-max/">Qwen4 Max</a></li>
+  </ul>
+</Base>
