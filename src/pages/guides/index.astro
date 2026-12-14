@@ -1,0 +1,41 @@
+---
+// 指南索引页：/guides/ —— P1 选型决策页入口
+import Base from '../../layouts/Base.astro';
+
+const GUIDES = [
+  {
+    slug: 'getting-started',
+    title: 'Chinese LLM APIs: Getting Started Guide',
+    blurb: 'Sign up, get an API key, make your first call — DeepSeek, Qwen, Kimi, GLM and MiniMax, with the endpoints and gotchas that actually trip people up.',
+  },
+];
+const PLANNED = [
+  'Paying for Chinese LLM APIs from abroad',
+  'DeepSeek direct vs OpenRouter relay',
+  'Best Chinese LLM for coding agents',
+  'Best Chinese LLM for long-context work',
+  'Cheapest LLM API ranking',
+];
+---
+<Base
+  title="Chinese LLM Guides — Setup, Payments & Model Selection"
+  description="Practical guides for using Chinese LLM APIs: account setup, API endpoints, international payments, and which model to pick per workload. Verified against official docs."
+>
+  <h1>Guides</h1>
+  <p class="lede">
+    Setup and selection guides, verified against official documentation. No
+    fluff — endpoints, gotchas and concrete steps.
+  </p>
+
+  {GUIDES.map(g => (
+    <section class="card">
+      <h2><a href={`/guides/${g.slug}/`}>{g.title}</a></h2>
+      <p>{g.blurb}</p>
+    </section>
+  ))}
+
+  <h2>Coming next</h2>
+  <ul class="planned">
+    {PLANNED.map(t => <li><em>{t}</em></li>)}
+  </ul>
+</Base>

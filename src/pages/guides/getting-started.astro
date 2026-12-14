@@ -1,0 +1,124 @@
+---
+// 指南页：中国模型 API 入门（P1 决策页 #16 的核心篇）
+// 数据来源：data/providers/*.json（注册入口/endpoint 均官方核实）
+// 支付细节未核实的部分明确标注，不编造——这是站点的可信度底线
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+
+const providersDir = fileURLToPath(new URL('../../../data/providers', import.meta.url));
+const files = (await readdir(providersDir)).filter(f => f.endsWith('.json'));
+const providers = await Promise.all(
+  files.map(async f => JSON.parse(await readFile(path.join(providersDir, f), 'utf-8'))),
+);
+---
+<Base
+  title="How to Use Chinese LLM APIs: Setup Guide for DeepSeek, Qwen, Kimi, GLM & MiniMax"
+  description="Step-by-step: create accounts, get API keys, and make your first call to DeepSeek, Qwen (Model Studio), Kimi, GLM (Z.ai) and MiniMax — with official endpoints and common gotchas."
+>
+  <h1>Getting started with Chinese LLM APIs</h1>
+  <p class="lede">
+    All five major Chinese model vendors sell API access directly to
+    international users — no Chinese phone number or business license needed.
+    This guide walks through account setup, keys, and first calls, with the
+    official endpoints and the gotchas that actually trip people up.
+  </p>
+
+  <h2>The 60-second version</h2>
+  <ol>
+    <li>Create an account on the vendor's <strong>international platform</strong> (links below)</li>
+    <li>Grab an API key from the dashboard</li>
+    <li>Point an OpenAI-compatible client at the vendor's endpoint</li>
+    <li>Top up credits (card payment on all international platforms)</li>
+  </ol>
+
+  <h2>Account &amp; endpoint cheat sheet</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Vendor</th>
+        <th scope="col">Sign up</th>
+        <th scope="col">API endpoint (OpenAI-compatible)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {providers.map(p => (
+        <tr>
+          <td><strong>{p.name}</strong></td>
+          <td><a href={p.signup.url} rel="nofollow">{p.signup.url.replace('https://', '').replace(/\/$/, '')}</a></td>
+          <td><code>{p.api.endpoint}</code></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">
+    Endpoints above are the international ones. Chinese domestic platforms
+    (e.g. moonshot.cn, bigmodel.cn, dashscope.aliyuncs.com) use different URLs
+    and accounts — don't mix them up, keys are not portable between the two.
+  </p>
+
+  <h2>Per-vendor notes</h2>
+
+  {providers.map(p => (
+    <section>
+      <h3>{p.name}</h3>
+      <p>
+        {p.signup.notes} {p.billing?.model ? <>Billing: <strong>{p.billing.model}</strong>.</> : null}
+        {p.freeTier ? <> Free tier: {p.freeTier}.</> : null}
+      </p>
+      {p.api?.anthropicCompatible && (
+        <p>
+          Also speaks the <strong>Anthropic Messages format</strong> —
+          Claude-style clients work with a base-URL change.
+        </p>
+      )}
+    </section>
+  ))}
+
+  <h2>Gotchas worth knowing up front</h2>
+  <ul>
+    <li>
+      <strong>DeepSeek peak/off-peak pricing</strong> — the same model costs
+      roughly half outside peak hours (01:00–04:00 and 06:00–10:00 UTC,
+      Mon–Fri). Batch jobs at night or on weekends.
+    </li>
+    <li>
+      <strong>Qwen deployment tiers</strong> — the international endpoint has
+      International and Global deployments with ~6% price difference. Most
+      users want the default (International).
+    </li>
+    <li>
+      <strong>Kimi thinking mode</strong> — K3.1 Pro defaults to thinking-on,
+      which spends tokens before answering. Switch it off for trivial calls if
+      latency and cost matter.
+    </li>
+    <li>
+      <strong>GLM coding plan vs API</strong> — Z.ai's flat monthly coding
+      plan is for AI coding tools only; API usage bills separately
+      pay-as-you-go.
+    </li>
+    <li>
+      <strong>MiniMax points</strong> — audio features can use pre-purchased
+      packages; text models bill per token as usual.
+    </li>
+  </ul>
+
+  <h2>Payment methods</h2>
+  <p>
+    All five international platforms accept card payments at top-up. The exact
+    list of supported cards and regional wallets changes per vendor and region —
+    check each platform's recharge page for the current state. If your card is
+    declined, the community-standard fallback is an OpenRouter relay
+    (<a href="/compare/qwen-vs-kimi-vs-deepseek-vs-glm/">see the four-way comparison</a>
+    for how relay pricing stacks up).
+  </p>
+
+  <h2>Next steps</h2>
+  <ul>
+    <li>Compare models before committing: <a href="/compare/qwen-vs-kimi-vs-deepseek/">the flagship three-way</a></li>
+    <li>Pricing details per model: <a href="/models/">the models index</a></li>
+  </ul>
+</Base>
