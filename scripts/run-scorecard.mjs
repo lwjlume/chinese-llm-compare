@@ -45,8 +45,15 @@ async function chat(model, messages) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
+  const msg = data.choices?.[0]?.message ?? {};
+  // 思考型模型（glm/minimax）带 reasoning_content——content 才是正式答案
+  const content = msg.content || '';
+  if (!content && msg.reasoning_content) {
+    console.warn(`  ⚠ ${model} 只返回了思考段没有正文（可能被截断），按失败计`);
+  }
   return {
-    content: data.choices?.[0]?.message?.content ?? '',
+    content,
+    reasoning: msg.reasoning_content || null,
     usage: data.usage ?? { prompt_tokens: 0, completion_tokens: 0 },
   };
 }
