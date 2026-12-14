@@ -1,7 +1,7 @@
 # 进度跟踪
 
 ## 当前状态
-**阶段：内部填充完成（14 页）✓ — 下一步部署 pages.dev + scorecard 实测机制**
+**阶段：P0 全上线 + P1 三篇决策页（17 页）✓ — 下一步部署 pages.dev + scorecard 实测机制**
 
 ## 已完成
 - [x] 2026-12-14 调研与验证（需求/竞品/变现/政策四路验证，结论见 PROJECT_PLAN.md 第二节）
@@ -15,15 +15,23 @@
 - [x] 2026-12-14 内部填充 I：GitHub Actions 双 workflow（daily-pricing/build）+ Qwen cache 价 + GLM/MiniMax ctx + hub 页 variants 表，commit fb217f7
 - [x] 2026-12-14 内部填充 II：providers 数据层（5 家）+ /compare/ 索引 + sitemap/robots，commit a9d87ad
 - [x] 2026-12-14 内部填充 III：首篇指南 /guides/getting-started/ + /guides/ 索引，commit 99a4520
+- [x] 2026-12-14 P1 三篇：性价比榜（数据驱动排序）/ coding agents 选型（全 5 家+月成本）/ 直连 vs OpenRouter，commit 72cef0e
+
+## 内容完成度（对照 30 页选题清单）
+- P0（4 页）：✅ 4/4
+- P1 选型决策（7 页）：✅ 4/7（API 指南/coding agents/直连vsOR/性价比榜）
+- P1 二线对比（11 页）：⬜ 0/11（等 scorecard 实测数据填弹——发页不带实测是半成品）
+- P2 夺取型（8 页）：⬜ 0/8（部分主题已被现有页覆盖角度，M2 后重估）
+- **正文内容页合计 8 篇**（4 对比 + 4 指南/榜）
 
 ## 进行中
 （无——等下次会话继续）
 
 ## 待办（按优先级）
 1. 部署 pages.dev 验收（Cloudflare Pages 连 git 仓库，push 即部署）
-2. M1.5 scorecard 机制（轮询池跑标准化编程任务集 → data/benchmarks/ → 填入对比页实测节）
+2. M1.5 scorecard 机制（轮询池跑标准化编程任务集 → data/benchmarks/ → 填入对比页实测节）——二线 11 页的前置条件
 3. 下拉词监控 suggest-diff.mjs（周跑）
-4. 其余 P1 页（支付指南/性价比榜/直连 vs OpenRouter 等——providers 数据已备）
+4. 剩余 P1：长上下文选型页 / leaderboard 聚合 / 海外支付指南（支付渠道需登录核实，暂缓）
 5. 域名选定（上线前买）
 
 ## 遇到的问题（已解决）
