@@ -1,0 +1,118 @@
+---
+// P0-1 正文：Qwen vs Kimi vs DeepSeek 总对比（样板页，文案已签发）
+// 数据表组件化（CompareTable），正文这里只放人工签发的场景结论
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+---
+<h1>Qwen vs Kimi vs DeepSeek: the 2026 flagship showdown</h1>
+<p class="lede">
+  The three flagship Chinese models most teams shortlist — Qwen4 Max (Alibaba),
+  Kimi K3.1 Pro (Moonshot) and DeepSeek V4 Pro — compared on what actually
+  matters when you're wiring them to an API: price per million tokens, context
+  window, and which scenarios each one wins.
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Best overall value', model: 'DeepSeek V4 Pro', because: 'cheapest flagship input & output, and off-peak pricing cuts the bill roughly in half if you can run batch jobs outside peak hours.' },
+    { scenario: 'Coding agents & tool use', model: 'Kimi K3.1 Pro', because: 'strongest agentic track record in this trio, with 1M context to hold whole codebases. Worth the 2× DeepSeek price when the task is hard.' },
+    { scenario: 'Multimodal / vision input', model: 'Qwen4 Max', because: 'the only one of the three that natively takes image and video input.' },
+    { scenario: 'Long-context work', model: 'Kimi K3.1 Pro or DeepSeek V4 Pro', because: 'both give you 1M tokens; Kimi\'s cache pricing ($0.20/M) makes repeated long-context reads cheaper than DeepSeek\'s.' },
+  ]}
+/>
+
+<h2>Specs &amp; pricing side by side</h2>
+<CompareTable models={models} />
+
+<h2>Scenario breakdown</h2>
+
+<h3>Coding &amp; agentic work</h3>
+<p>
+  <strong>Kimi K3.1 Pro</strong> is the default pick for coding agents in this
+  trio: it was built around long-horizon tool use, and the 1M-token window
+  lets an agent hold an entire repository without aggressive truncation. The
+  highspeed variant (2× price) exists for latency-sensitive loops.
+</p>
+<p>
+  <strong>DeepSeek V4 Pro</strong> is the price-performance play. It handles
+  mainstream coding tasks well and natively speaks the Anthropic Messages API
+  (<code>/anthropic</code> endpoint), so Claude Code-style tooling works with
+  a base-URL swap. If your agents run overnight batches, off-peak pricing
+  (01:00–04:00 and 06:00–10:00 UTC are peak; everything else, including
+  weekends and CN holidays, is off-peak) makes it dramatically cheaper to
+  experiment with.
+</p>
+<p>
+  <strong>Qwen4 Max</strong> holds its own on single-shot coding questions and
+  is the strongest of the three when the task also involves reading
+  screenshots, diagrams or video — it's the only one here with native vision.
+</p>
+<!-- TODO: scorecard 数据到位后，此处插入实测分数表（data/benchmarks/）——全网独一份的内容 -->
+
+<h3>Long-context tasks</h3>
+<p>
+  Kimi and DeepSeek both advertise 1,048,576-token windows. The differentiator
+  is cache economics: Kimi bills cached reads at <strong>$0.20/M</strong>
+  (10% of input), while DeepSeek's cached input runs <strong>$0.022–0.044/M</strong>
+  off-peak to peak — far cheaper still, but with time-of-day variability.
+  Qwen4 Max's input tier shown here covers requests up to 1M tokens; explicit
+  cache pricing is documented separately by Alibaba and not yet included in
+  the table above.
+</p>
+
+<h3>Budget &amp; high-volume work</h3>
+<p>
+  DeepSeek wins on sticker price and wins harder with scheduling: off-peak
+  rates are exactly half of peak. If you can queue non-urgent jobs, DeepSeek
+  V4 Pro's effective cost approaches its flash variant territory. Kimi is the
+  premium option here; Qwen sits in between, with a ~6% discount if you route
+  through the Global deployment instead of International.
+</p>
+
+<h3>When the choice is forced</h3>
+<ul>
+  <li>Need vision in the same model call → <strong>Qwen4 Max</strong> (or pair DeepSeek + a vision model)</li>
+  <li>Claude Code / Anthropic-format tooling → <strong>DeepSeek V4 Pro</strong> (native <code>/anthropic</code> endpoint)</li>
+  <li>Hardest agentic tasks, budget secondary → <strong>Kimi K3.1 Pro</strong></li>
+  <li>Cost floor matters most → <strong>DeepSeek V4 Pro</strong>, scheduled off-peak</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>Is DeepSeek still the cheapest Chinese flagship in 2026?</dt>
+  <dd>
+    Yes at list price: $0.66–1.32/M input and $1.98–3.96/M output versus
+    Qwen's $1.5/$4.5 and Kimi's $2/$10 — and off-peak scheduling roughly
+    halves that again.
+  </dd>
+  <dt>Which of the three has the largest context window?</dt>
+  <dd>
+    Kimi K3.1 Pro and DeepSeek V4 Pro both offer 1M tokens. Qwen4 Max's
+    published tiers on its pricing page top out at the 1M-token input band as
+    well, but verify per-deployment when you sign up.
+  </dd>
+  <dt>Can I use these models through OpenAI-compatible SDKs?</dt>
+  <dd>
+    All three expose OpenAI-compatible endpoints. DeepSeek additionally offers
+    a native Anthropic-format endpoint, and Qwen's international endpoint is
+    <code>dashscope-intl.aliyuncs.com/compatible-mode/v1</code>.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pricing above is pulled from each vendor's official pricing page by our
+    daily pipeline — see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related comparisons</h2>
+<ul>
+  <li><a href="/compare/qwen-vs-kimi-vs-deepseek-coding/">Qwen vs Kimi vs DeepSeek for coding — head-to-head on real tasks</a></li>
+  <li><a href="/models/deepseek-v4/">DeepSeek V4 Pro — full specs &amp; pricing</a></li>
+  <li><a href="/models/qwen4-max/">Qwen4 Max — full specs &amp; pricing</a></li>
+  <li><a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro — full specs &amp; pricing</a></li>
+</ul>

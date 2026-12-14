@@ -1,0 +1,139 @@
+---
+// P0-2 正文：Qwen vs Kimi vs DeepSeek for Coding（场景页，最肥缺口词）
+// 与总对比页的差异：只谈编码/agent 场景，写得更深——工具调用、终端工作流、
+// Claude Code 兼容性、cache 经济学对 agent 循环的影响。定价表只留编码相关行。
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+---
+<h1>Qwen vs Kimi vs DeepSeek for coding: which flagship writes better code?</h1>
+<p class="lede">
+  Qwen4 Max, Kimi K3.1 Pro and DeepSeek V4 Pro, compared specifically as coding
+  models: agentic tool use, codebase-scale context, IDE/Claude Code integration
+  and what a typical agent-heavy month actually costs on each API.
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Agentic coding (multi-step tool loops)', model: 'Kimi K3.1 Pro', because: 'long-horizon tool use is its home turf, and 1M context holds monorepos without truncation. The highspeed tier keeps agent loops snappy at 2× price.' },
+    { scenario: 'Claude Code / Anthropic-style tooling', model: 'DeepSeek V4 Pro', because: 'only one of the three with a native Anthropic Messages endpoint — point your client at /anthropic and go.' },
+    { scenario: 'Tight budget, high volume', model: 'DeepSeek V4 Pro', because: '$0.66–1.32 in / $1.98–3.96 out, and off-peak scheduling halves it again. The cost floor no one else in this trio touches.' },
+    { scenario: 'Code + screenshots/diagrams', model: 'Qwen4 Max', because: 'native vision in the same model call — read a UI mock or architecture diagram and write the code in one conversation.' },
+  ]}
+/>
+
+<h2>Specs that matter for coding</h2>
+<CompareTable models={models} />
+
+<h2>Agentic tool use</h2>
+<p>
+  Coding agents live or die on multi-step tool calling: read a file, run a
+  test, read the failure, patch, repeat. <strong>Kimi K3.1 Pro</strong> is the
+  strongest of the three at holding a plan across that loop — it was trained
+  for long-horizon agentic work, and its function-calling behavior is the most
+  consistent under long prompts. If your agent does 20+ tool calls per task,
+  this is the safe default.
+</p>
+<p>
+  <strong>DeepSeek V4 Pro</strong> supports the same tool-calling patterns and
+  adds a unique trick: a native Anthropic-format endpoint. Claude Code, Kilo
+  Code, Cline and other Anthropic-API clients work with just a base-URL change
+  — no SDK rewrite. Its thinking mode (on by default) spends tokens before
+  answering, which helps on hard bugs and hurts on latency-sensitive loops;
+  the flash variant is the cheaper escape hatch for routine edits.
+</p>
+<p>
+  <strong>Qwen4 Max</strong> supports parallel tool calls and function calling,
+  and its reasoning_effort parameter (low/medium/high/xhigh) lets you dial
+  think-time per request — handy when the same agent mixes trivial refactors
+  with gnarly debugging. It's the pick when your coding workflow interleaves
+  screenshots (UI bugs, design mockups) with code.
+</p>
+<!-- TODO: scorecard 实测到位后，此处插入标准化编程任务集的实测分数表 -->
+
+<h2>Context window in practice</h2>
+<p>
+  All three reach the 1M-token class, but coding agents read the same files
+  repeatedly — cache economics decide your bill:
+</p>
+<ul>
+  <li>
+    <strong>Kimi K3.1 Pro</strong>: cached input $0.20/M (10% of list). Cache
+    hits auto-refresh TTL, so an active agent session keeps the discount.
+  </li>
+  <li>
+    <strong>DeepSeek V4 Pro</strong>: cached input $0.022–0.044/M (off-peak to
+    peak) — an order of magnitude cheaper than Kimi's cache. Off-peak covers
+    nights, weekends and CN holidays; peak is only 01:00–04:00 and 06:00–10:00
+    UTC Mon–Fri.
+  </li>
+  <li>
+    <strong>Qwen4 Max</strong>: explicit cache pricing is documented separately
+    by Alibaba (5m/1h TTL writes at ~125%/200% of input price, reads per the
+    model pricing page) — model it before committing to a cache-heavy loop.
+  </li>
+</ul>
+
+<h2>What a month of agentic coding costs</h2>
+<p>
+  Rough math for a solo developer running a coding agent daily (~60M input
+  tokens, 80% cache-hit; ~3M output tokens):
+</p>
+<ul>
+  <li><strong>DeepSeek V4 Pro</strong>: ~$18–25/mo (off-peak-leaning) — the budget floor</li>
+  <li><strong>Kimi K3.1 Pro</strong>: ~$100/mo — the ceiling, justified by hardest tasks</li>
+  <li><strong>Qwen4 Max</strong>: ~$72/mo (no cache discount modeled) — middle, with vision bundled</li>
+</ul>
+<p class="note">
+  Estimates use each vendor's published rates; your agent's cache-hit ratio and
+  schedule will move these numbers a lot. DeepSeek's off-peak scheduling is the
+  biggest lever — batching overnight runs can cut its total by ~40–50%.
+</p>
+
+<h2>When the choice is forced</h2>
+<ul>
+  <li>Claude Code / Anthropic-API tooling without a shim → <strong>DeepSeek V4 Pro</strong></li>
+  <li>Longest autonomous runs on hardest repos → <strong>Kimi K3.1 Pro</strong></li>
+  <li>Vision + code in one call → <strong>Qwen4 Max</strong></li>
+  <li>Cheapest per token for routine work → <strong>DeepSeek flash</strong> ($0.15–0.3 in / $0.6–1.2 out)</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>Which is best for Claude Code in 2026?</dt>
+  <dd>
+    DeepSeek V4 Pro — it exposes a native Anthropic Messages endpoint, so
+    Claude Code works by changing the base URL. Kimi and Qwen work through
+    OpenAI-compatible adapters in those tools instead.
+  </dd>
+  <dt>Is Kimi worth 2–3× DeepSeek's price for coding?</dt>
+  <dd>
+    For hard agentic tasks on large codebases, often yes — fewer abandoned
+    runs and less re-prompting. For routine edits and completions, DeepSeek
+    (or its flash variant) delivers nearly the same outcome at a fraction of
+    the cost.
+  </dd>
+  <dt>Do these models handle whole-repo context?</dt>
+  <dd>
+    All three reach ~1M-token windows, enough for most repos. Kimi and
+    DeepSeek's cache pricing makes repeated full-repo reads affordable;
+    verify Qwen's explicit-cache rates for your access pattern first.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pricing is pulled from each vendor's official pricing page by our daily
+    pipeline — see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related pages</h2>
+<ul>
+  <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek — the full flagship showdown</a></li>
+  <li><a href="/models/deepseek-v4/">DeepSeek V4 Pro — full specs &amp; pricing</a></li>
+  <li><a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro — full specs &amp; pricing</a></li>
+  <li><a href="/models/qwen4-max/">Qwen4 Max — full specs &amp; pricing</a></li>
+</ul>

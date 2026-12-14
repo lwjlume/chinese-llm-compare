@@ -1,0 +1,63 @@
+---
+// 模型索引页：/models/ —— 5 旗舰一览表 + 单模型页入口
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+import PriceCell from '../../components/PriceCell.astro';
+
+// 注意：Astro 编译后 import.meta.url 指向 dist/ 里的产物位置。
+// models/index.astro 会被打平为 dist/pages/models.astro.mjs（2 层到根），不是源文件深度！
+const modelsDir = fileURLToPath(new URL('../../data/models', import.meta.url));
+const files = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));
+const models = await Promise.all(
+  files.map(async f => JSON.parse(await readFile(path.join(modelsDir, f), 'utf-8'))),
+);
+// 旗舰在前按名字排
+models.sort((a, b) => a.displayName.localeCompare(b.displayName));
+const fmtCtx = n => (n == null ? '—' : n >= 1000 ? `${Math.round(n / 1024)}K` : String(n));
+const latest = models.map(m => m.pricing?.lastChecked).filter(Boolean).sort().at(-1);
+const checkedAge = latest ? Math.round((Date.now() - new Date(latest).getTime()) / 86400000) : null;
+---
+<Base
+  title="Chinese LLM Models (2026): Pricing & Specs for All Flagships"
+  description="DeepSeek, Qwen, Kimi, GLM and MiniMax flagship models: API pricing per 1M tokens, context windows, vision and function calling — checked daily against official sources."
+>
+  <h1>Models</h1>
+  <p class="lede">
+    Every major Chinese LLM flagship, with API pricing pulled from official
+    sources by our daily pipeline. Full specs and scenario picks on each model page.
+  </p>
+
+  <table class="compare">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Input ($/1M)</th>
+        <th scope="col">Cached</th>
+        <th scope="col">Output ($/1M)</th>
+        <th scope="col">Context</th>
+        <th scope="col">Vision</th>
+      </tr>
+    </thead>
+    <tbody>
+      {models.map(m => (
+        <tr>
+          <td><a href={`/models/${m.id}/`}>{m.displayName}</a></td>
+          <td><PriceCell value={m.pricing?.input} /></td>
+          <td><PriceCell value={m.pricing?.inputCached} /></td>
+          <td><PriceCell value={m.pricing?.output} /></td>
+          <td>{fmtCtx(m.api?.contextWindow)}</td>
+          <td>{m.capabilities?.vision ? '✓' : '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {checkedAge != null && <p class="freshness">Pricing checked {checkedAge == 0 ? 'today' : `${checkedAge} day(s) ago`} against official sources.</p>}
+
+  <h2>Where to next</h2>
+  <ul>
+    <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek</a> — which flagship wins overall</li>
+    <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax</a> — beyond the big three</li>
+  </ul>
+</Base>

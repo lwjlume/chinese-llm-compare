@@ -1,0 +1,119 @@
+---
+// P0-3 正文：Qwen vs Kimi vs DeepSeek vs GLM（四方总对比）
+// 第四家 GLM-5.4（智谱 z.ai）入场：四方混比词 SERP 空白实锤（PROJECT_PLAN.md 第四节 P0-3）
+// 差异化：GLM 的 coding-plan 订阅模式（$18/mo 包月）是四家里独有的计费形态，必须讲
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+const [qwen, kimi, deepseek, glm] = models;
+---
+<h1>Qwen vs Kimi vs DeepSeek vs GLM: the four-way flagship comparison</h1>
+<p class="lede">
+  All four major Chinese flagship APIs in one table — Qwen4 Max, Kimi K3.1 Pro,
+  DeepSeek V4 Pro and GLM-5.4 — with per-scenario picks for coding, agents,
+  long context and budget work.
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Cheapest flagship', model: 'DeepSeek V4 Pro', because: 'lowest list price of the four, with off-peak rates roughly halving it further.' },
+    { scenario: 'Flat monthly bill', model: 'GLM-5.4 (Coding Plan)', because: 'Z.ai sells a coding-plan subscription from $18/month for Claude Code-compatible use — the only predictable bill among the four.' },
+    { scenario: 'Agentic coding', model: 'Kimi K3.1 Pro', because: 'long-horizon tool use plus 1M context; GLM-5.4 is the budget challenger in the same role.' },
+    { scenario: 'Vision input', model: 'Qwen4 Max', because: 'native image and video input — GLM has separate vision models, not in this flagship.' },
+  ]}
+/>
+
+<h2>Specs &amp; pricing side by side</h2>
+<CompareTable models={models} />
+
+<h2>Where GLM-5.4 changes the picture</h2>
+<p>
+  Adding GLM to the usual three-way comparison matters for one big reason:
+  <strong>Z.ai sells GLM differently</strong>. Alongside pay-as-you-go API
+  pricing ($1.4 in / $4.4 out per million), it offers a coding-plan
+  subscription — a flat monthly fee for AI-coding tools (Claude Code, Kilo
+  Code, Cline, OpenCode and more) with GLM-5.4 and friends. If you hate
+  metered bills, that's a form of pricing none of the other three offers.
+</p>
+<p>
+  On raw API economics, GLM-5.4 lands mid-pack: roughly Kimi's input price
+  class at a much lower output price, with cached input at $0.26/M. Its
+  GLM-5.3-Flash sibling ($0.15 in / $0.50 out) undercuts even DeepSeek's flash
+  variant on output — worth a look for high-volume, low-difficulty workloads.
+</p>
+
+<h2>Scenario breakdown</h2>
+
+<h3>Coding &amp; agents</h3>
+<p>
+  <strong>Kimi K3.1 Pro</strong> remains the default for heavy agentic loops.
+  <strong>GLM-5.4</strong> is the interesting challenger: through the coding
+  plan it behaves like a drop-in Anthropic-compatible coding model, and its
+  pay-as-you-go rate is ~30% cheaper than Kimi's on input and ~56% on output.
+  <strong>DeepSeek V4 Pro</strong> keeps the Anthropic-native endpoint and the
+  best cache economics. <strong>Qwen4 Max</strong> adds per-request
+  reasoning_effort control — useful when an agent mixes easy and hard tasks.
+</p>
+
+<h3>Long context</h3>
+<p>
+  Kimi and DeepSeek publish 1M-token windows. Qwen4 Max's pricing page tiers
+  input up to the 1M band. GLM-5.4's context window isn't published on its
+  pricing page — check the model docs before committing to repo-scale prompts.
+</p>
+
+<h3>Budget</h3>
+<p>
+  List-price ranking (input/output per 1M): DeepSeek $0.66–1.32/$1.98–3.96 &lt;
+  GLM $1.4/$4.4 &lt; Qwen $1.5/$4.5 &lt; Kimi $2/$10. DeepSeek's off-peak
+  scheduling and GLM's coding plan are the two levers that bend these curves
+  furthest — one by time-shifting, one by flattening the bill entirely.
+</p>
+
+<h3>When the choice is forced</h3>
+<ul>
+  <li>Predictable monthly cost for coding tools → <strong>GLM-5.4 Coding Plan</strong></li>
+  <li>Native Anthropic endpoint + cheapest cache → <strong>DeepSeek V4 Pro</strong></li>
+  <li>Hardest agentic tasks → <strong>Kimi K3.1 Pro</strong></li>
+  <li>Vision in the flagship call → <strong>Qwen4 Max</strong></li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>How does GLM-5.4 pricing compare to DeepSeek V4 Pro?</dt>
+  <dd>
+    GLM-5.4 costs about 2× DeepSeek's peak input rate ($1.4 vs $0.66–1.32) and
+    ~2.2× its peak output ($4.4 vs $1.98–3.96), but offers a flat coding-plan
+    subscription DeepSeek doesn't. Against DeepSeek's off-peak rates, GLM is
+    4×+ on both axes.
+  </dd>
+  <dt>Is there a Chinese model with a monthly subscription?</dt>
+  <dd>
+    Yes — Z.ai's coding plan for GLM models starts at $18/month and targets
+    AI-coding tools (Claude Code-compatible). The other three vendors here are
+    pay-as-you-go only.
+  </dd>
+  <dt>Which of the four is best for agents?</dt>
+  <dd>
+    Kimi K3.1 Pro for the hardest runs; GLM-5.4 as the budget agent pick;
+    DeepSeek V4 Pro when cost per token dominates; Qwen4 Max when vision is
+    part of the loop.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pulled from each vendor's official pricing page by our daily pipeline —
+    see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related comparisons</h2>
+<ul>
+  <li><a href="/compare/qwen-vs-kimi-vs-deepseek/">Qwen vs Kimi vs DeepSeek — three-way flagship showdown</a></li>
+  <li><a href="/compare/qwen-vs-kimi-vs-deepseek-coding/">Qwen vs Kimi vs DeepSeek for coding</a></li>
+  <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax — the second tier</a></li>
+  <li><a href="/models/glm-5.4/">GLM-5.4 — full specs &amp; pricing</a></li>
+</ul>
