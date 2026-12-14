@@ -9,21 +9,63 @@
   "api": {
     "endpoint": "https://api.deepseek.com/v1",
     "openaiCompatible": true,
-    "contextWindow": null,
-    "maxOutput": null
+    "contextWindow": 1048576,
+    "maxOutput": 393216
   },
   "pricing": {
     "currency": "USD",
     "unit": "1M tokens",
-    "input": null,
-    "inputCached": null,
-    "output": null,
-    "lastChecked": null,
-    "source": "https://api-docs.deepseek.com/quick_start/pricing"
+    "input": {
+      "offPeak": 0.66,
+      "peak": 1.32
+    },
+    "inputCached": {
+      "offPeak": 0.022,
+      "peak": 0.044
+    },
+    "output": {
+      "offPeak": 1.98,
+      "peak": 3.96
+    },
+    "lastChecked": "2026-12-14T11:30:57.374Z",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "variants": {
+      "deepseek-flash": {
+        "inputCached": {
+          "offPeak": 0.003,
+          "peak": 0.006
+        },
+        "input": {
+          "offPeak": 0.15,
+          "peak": 0.3
+        },
+        "output": {
+          "offPeak": 0.6,
+          "peak": 1.2
+        }
+      },
+      "deepseek-v4-pro": {
+        "inputCached": {
+          "offPeak": 0.022,
+          "peak": 0.044
+        },
+        "input": {
+          "offPeak": 0.66,
+          "peak": 1.32
+        },
+        "output": {
+          "offPeak": 1.98,
+          "peak": 3.96
+        }
+      }
+    }
   },
   "capabilities": {
-    "modalities": ["text"],
-    "vision": false,
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "vision": true,
     "functionCalling": true,
     "openWeights": false,
     "license": null
@@ -34,6 +76,12 @@
     "aime": null,
     "lmaoArena": null
   },
-  "aliases": ["deepseek v4", "deepseek-v4", "deepseek chat"],
-  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+  "aliases": [
+    "deepseek v4",
+    "deepseek-v4",
+    "deepseek-v4-pro",
+    "deepseek chat",
+    "deepseek v4 pro"
+  ],
+  "notes": "官网确认：双模型页 deepseek-flash(1M ctx, vision✓) + deepseek-v4-pro(无 vision)。v4-pro 支持原生 Anthropic Messages API（/anthropic 端点）——竞品对比页卖点。peak=01:00-04:00 & 06:00-10:00 UTC Mon-Fri（除中国节假日），其余 off-peak 半价。fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
 }

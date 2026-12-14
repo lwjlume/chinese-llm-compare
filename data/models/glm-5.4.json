@@ -1,0 +1,46 @@
+{
+  "$schema": "./model-schema.md",
+  "id": "glm-5.4",
+  "provider": "zhipu",
+  "family": "GLM",
+  "displayName": "GLM-5.4",
+  "releaseDate": null,
+  "status": "active",
+  "api": {
+    "endpoint": "https://api.z.ai/api/paas/v4",
+    "openaiCompatible": true,
+    "contextWindow": null,
+    "maxOutput": null
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit": "1M tokens",
+    "input": 1.4,
+    "inputCached": 0.26,
+    "output": 4.4,
+    "lastChecked": "2026-12-14T11:30:57.939Z",
+    "source": "https://docs.z.ai/guides/overview/pricing"
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "vision": false,
+    "functionCalling": true,
+    "openWeights": false,
+    "license": null
+  },
+  "benchmarks": {
+    "note": "official numbers only; own test results live in data/benchmarks/",
+    "swe": null,
+    "aime": null,
+    "lmaoArena": null
+  },
+  "aliases": [
+    "glm 5.4",
+    "glm-5.4",
+    "glm5",
+    "zhipu glm"
+  ],
+  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+}

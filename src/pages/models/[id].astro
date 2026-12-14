@@ -19,10 +19,17 @@ export async function getStaticPaths() {
 }
 
 const { model } = Astro.props;
-const fmt = n => (n == null ? '—' : `$${n}`);
+// pricing v2：字段可能是 number 或 {offPeak, peak}——统一渲染成两档
+const fmt = v => {
+  if (v == null) return '—';
+  if (typeof v === 'number') return `$${v}`;
+  const parts = [v.offPeak, v.peak].filter(x => x != null).map(x => `$${x}`);
+  return parts.length ? parts.join(' / ') : '—';
+};
 const priceAge = model.pricing?.lastChecked
   ? Math.round((Date.now() - new Date(model.pricing.lastChecked)) / 86400000)
   : null;
+const hasTiers = [model.pricing?.input, model.pricing?.output].some(v => v != null && typeof v === 'object');
 ---
 <Base
   title={`${model.displayName} — API Pricing, Context Window & Specs`}
@@ -34,20 +41,22 @@ const priceAge = model.pricing?.lastChecked
     {model.capabilities?.vision ? ' Vision-capable.' : ''}
   </p>
 
-  <h2>API pricing <small>(per 1M tokens, official)</small></h2>
+  <h2>API pricing <small>(per 1M tokens, official{hasTiers ? ', off-peak / peak' : ''})</small></h2>
   <table>
-    <tr><th>Input</th><th>Cached input</th><th>Output</th></tr>
+    <tr><th scope="col">Input</th><th scope="col">Cached input</th><th scope="col">Output</th></tr>
     <tr>
       <td>{fmt(model.pricing?.input)}</td>
       <td>{fmt(model.pricing?.inputCached)}</td>
       <td>{fmt(model.pricing?.output)}</td>
     </tr>
   </table>
+  {hasTiers && <p class="note">Prices shown as off-peak / peak. Peak hours: 01:00–04:00 & 06:00–10:00 UTC, Mon–Fri (excluding CN public holidays); all other hours, weekends and CN holidays are off-peak.</p>}
   {priceAge != null && <p class="freshness">Checked {priceAge} day(s) ago · <a href={model.pricing?.source} rel="nofollow">official source</a></p>}
 
   <h2>Specs</h2>
   <ul>
-    <li>Context window: {model.api?.contextWindow ?? '—'}</li>
+    <li>Context window: {model.api?.contextWindow ? model.api.contextWindow.toLocaleString('en-US') + ' tokens' : '—'}</li>
+    {model.api?.maxOutput != null && <li>Max output: {model.api.maxOutput.toLocaleString('en-US')} tokens</li>}
     <li>OpenAI-compatible endpoint: {model.api?.openaiCompatible ? 'yes' : 'no'}</li>
   </ul>
 

@@ -1,0 +1,58 @@
+{
+  "$schema": "./model-schema.md",
+  "id": "kimi-k3.1-pro",
+  "provider": "moonshot",
+  "family": "Kimi",
+  "displayName": "Kimi K3.1 Pro",
+  "releaseDate": null,
+  "status": "active",
+  "api": {
+    "endpoint": "https://api.moonshot.ai/v1",
+    "openaiCompatible": true,
+    "contextWindow": 1048576,
+    "maxOutput": null
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit": "1M tokens",
+    "input": 2,
+    "inputCached": 0.2,
+    "output": 10,
+    "lastChecked": "2026-12-14T11:30:58.924Z",
+    "source": "https://platform.kimi.ai/docs/pricing/chat",
+    "variants": {
+      "kimi-k3.1-pro": {
+        "input": 2,
+        "inputCached": 0.2,
+        "output": 10
+      },
+      "kimi-k3.1-pro-highspeed": {
+        "input": 4,
+        "inputCached": 0.2,
+        "output": 20
+      }
+    }
+  },
+  "capabilities": {
+    "modalities": [
+      "text"
+    ],
+    "vision": false,
+    "functionCalling": true,
+    "openWeights": false,
+    "license": null
+  },
+  "benchmarks": {
+    "note": "official numbers only; own test results live in data/benchmarks/",
+    "swe": null,
+    "aime": null,
+    "lmaoArena": null
+  },
+  "aliases": [
+    "kimi k3.1 pro",
+    "kimi-k3.1-pro",
+    "kimi k3",
+    "moonshot kimi"
+  ],
+  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+}

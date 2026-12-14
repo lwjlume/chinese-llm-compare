@@ -1,0 +1,60 @@
+{
+  "$schema": "./model-schema.md",
+  "id": "qwen4-max",
+  "provider": "alibaba",
+  "family": "Qwen",
+  "displayName": "Qwen4 Max",
+  "releaseDate": null,
+  "status": "active",
+  "api": {
+    "endpoint": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "openaiCompatible": true,
+    "contextWindow": null,
+    "maxOutput": null
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit": "1M tokens",
+    "input": 1.5,
+    "inputCached": null,
+    "output": 4.5,
+    "lastChecked": "2026-12-14T11:31:00.902Z",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+    "variants": {
+      "International|0Token≤1M": {
+        "input": 1.5,
+        "inputCached": null,
+        "output": 4.5
+      },
+      "Global|0Token≤1M": {
+        "input": 1.413,
+        "inputCached": null,
+        "output": 4.24
+      }
+    }
+  },
+  "capabilities": {
+    "modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "vision": true,
+    "functionCalling": true,
+    "openWeights": false,
+    "license": null
+  },
+  "benchmarks": {
+    "note": "official numbers only; own test results live in data/benchmarks/",
+    "swe": null,
+    "aime": null,
+    "lmaoArena": null
+  },
+  "aliases": [
+    "qwen4 max",
+    "qwen4-max",
+    "qwen max",
+    "qwen 4"
+  ],
+  "notes": "fields marked null are filled by scripts/fetch-pricing.mjs — never hand-edit pricing"
+}
