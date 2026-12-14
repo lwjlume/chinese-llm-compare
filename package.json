@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-links.mjs",
+    "build": "astro build && node scripts/check-links.mjs && node scripts/check-orphan-pages.mjs",
     "preview": "astro preview",
     "fetch": "node scripts/fetch-pricing.mjs",
     "check:links": "node scripts/check-links.mjs",
