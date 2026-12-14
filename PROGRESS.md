@@ -1,7 +1,7 @@
 # 进度跟踪
 
 ## 当前状态
-**阶段：M1.5 数据管道全通 ✓ — 下一步 P0 对比页 + 部署 pages.dev**
+**阶段：P0-1 样板对比页完成 ✓ — 下一步其余 3 个 P0 页（结构定稿后逐页签发）**
 
 ## 已完成
 - [x] 2026-12-14 调研与验证（需求/竞品/变现/政策四路验证，结论见 PROJECT_PLAN.md 第二节）
@@ -10,12 +10,13 @@
 - [x] 2026-12-14 M1 骨架：Astro 装依赖+构建通过（首页+deepseek-v4 hub 页），git 首次提交
 - [x] 2026-12-14 新优势入方案：英伟达轮询池（MiniMax/GLM flash 免费）→ LLM 成本归零 + 第一手实测 scorecard 护城河
 - [x] 2026-12-14 M1.5：五家抓取器全通（DeepSeek/Qwen/Kimi/GLM/MiniMax），5 模型 JSON 真实定价落盘，commit dbb79b7
+- [x] 2026-12-14 P0-1 样板页 /compare/qwen-vs-kimi-vs-deepseek/（TL;DR+数据表+分场景+FAQ），commit c650bbe
 
 ## 进行中
 （无——等下次会话继续）
 
 ## 待办（按优先级）
-1. P0 的 4 个三方混比页（选题清单 PROJECT_PLAN.md 第四节）——数据层已就绪
+1. 其余 3 个 P0 页（for-coding / 四方 / 二线三方）——样板结构已定，每页场景文案单独签发
 2. GitHub Actions 定时管道（每日抓取 + 自动构建，当前手动跑）
 3. 部署 pages.dev 验收
 4. Qwen inputCached 补抓（cache 单价在另一个页面 explicit-cache，M1 未做）
