@@ -1,7 +1,7 @@
 # 进度跟踪
 
 ## 当前状态
-**阶段：P0 全上线 + P1 五篇 + M1.5 工程底座（18 页）✓ — 等待用户拍板：GitHub 建仓 + Cloudflare Pages 部署**
+**阶段：M2 完成——正式上线 pages.dev ✓ — 下一步 GSC 提交 + scorecard 首跑**
 
 ## 已完成
 - [x] 2026-12-14 调研与验证（需求/竞品/变现/政策四路验证，结论见 PROJECT_PLAN.md 第二节）
@@ -29,8 +29,14 @@
 ## 进行中
 （无——等用户拍板后继续）
 
+## 已完成（上线批次）
+- [x] 2026-12-14 GitHub 建仓 lwjlume/chinese-llm-compare（public）+ push，build CI 全绿
+- [x] 2026-12-14 daily-pricing workflow CI 首跑成功（5 家抓取→自动提交数据），commit 1d930cd
+- [x] 2026-12-14 Cloudflare Pages 连 Git 部署成功，https://chinese-llm-compare.pages.dev 上线，18 页全 200
+- [x] 2026-12-14 site 域名切换 pages.dev（sitemap/canonical/robots 闭环），commit 7a6a06f，自动部署验证 ✓
+
 ## 待办（按优先级）
-1. **【需拍板】GitHub 建仓（public/private + 仓库名）→ push → Cloudflare Pages 连仓库部署**
+1. GSC 提交（用户操作：验证 + 提交 sitemap-index.xml，HTML 标签验证给我加进 Base.astro）
 2. scorecard 实测首跑（需轮询池配置：llm-config.json 或环境变量 SCORECARD_*）
 3. 二线 11 页（scorecard 数据到位后批量签发）
 4. leaderboard 聚合页（各家官方 benchmark 多为图片，需 OCR 或人工抄录，暂缓）

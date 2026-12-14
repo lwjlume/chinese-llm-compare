@@ -1,5 +1,12 @@
 # 变更日志
 
+## 2026-12-14 (六) 上线
+- **M2 完成：正式上线** https://chinese-llm-compare.pages.dev
+  - GitHub 建仓 + push + build CI 全绿；daily-pricing CI 首跑成功（5 家抓取→自动提交 1d930cd）
+  - Cloudflare Pages 连 Git（入口藏在 Create 页底部"Continue to Pages"链接，新版 dashboard 坑）
+  - 域名闭环：astro.config site + robots.txt 切 pages.dev，自动部署验证（7a6a06f）
+  - 全站 18 页线上全 200；基础设施终态：每日抓价管道 / 每周下拉词快照 / push 即部署 / 死链+孤儿门禁
+
 ## 2026-12-14 (五)
 - **P1 增补 + M1.5 底座 + CI 强化**（72cef0e / 1c64469 / 2af11a6 / 8b2035d）：
   - P1 三篇：/cheapest-llm-api/（JSON 排序驱动+两个隐藏折扣）· coding agents 选型（全5家+月成本）· 直连 vs OpenRouter（只讲结构事实）
