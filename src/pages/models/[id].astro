@@ -50,7 +50,21 @@ const hasTiers = [model.pricing?.input, model.pricing?.output].some(v => v != nu
       <td>{fmt(model.pricing?.output)}</td>
     </tr>
   </table>
-  {hasTiers && <p class="note">Prices shown as off-peak / peak. Peak hours: 01:00–04:00 & 06:00–10:00 UTC, Mon–Fri (excluding CN public holidays); all other hours, weekends and CN holidays are off-peak.</p>}
+  {hasTiers && (
+    <div class="note">
+      <p>Prices shown as off-peak / peak. Peak hours: 01:00–04:00 &amp; 06:00–10:00 UTC, Mon–Fri (excluding CN public holidays); all other hours, weekends and CN holidays are off-peak.</p>
+      <p>Peak hours in other time zones:</p>
+      <ul>
+        <li>US East (EST/EDT): 20:00–23:00 &amp; 01:00–05:00 (winter) / 02:00–06:00 (summer), Mon–Fri</li>
+        <li>US West (PST/PDT): 17:00–20:00 &amp; 22:00–02:00 (winter) / 23:00–03:00 (summer), Mon–Fri</li>
+        <li>Central Europe (CET/CEST): 02:00–05:00 &amp; 07:00–11:00 (winter) / 08:00–12:00 (summer), Mon–Fri</li>
+        <li>India (IST): 06:30–09:30 &amp; 11:30–15:30, Mon–Fri</li>
+        <li>Indonesia West (WIB): 08:00–11:00 &amp; 13:00–17:00, Mon–Fri</li>
+        <li>Singapore/China (SGT/CST): 09:00–12:00 &amp; 14:00–18:00, Mon–Fri</li>
+      </ul>
+      <p>Rule of thumb: avoid the two UTC peak blocks; everything else is half price.</p>
+    </div>
+  )}
 
   {model.pricing?.variants && Object.keys(model.pricing.variants).length > 1 && (
     <div class="variants">
