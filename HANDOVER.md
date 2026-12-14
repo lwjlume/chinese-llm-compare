@@ -4,9 +4,15 @@
 中国 AI 模型英文**选型决策站**（非价格表），半自动运营，目标月 $500–2000，12 个月周期。
 
 ## 当前状态（2026-12-14 会话结束）
-- 调研全部完成，立项文档齐备（见 PROJECT_PLAN.md）
-- 技术栈已定：Astro + JSON 数据 + GitHub Actions + Cloudflare Pages
-- **下一步：M1 骨架搭建**——初始化 Astro 项目、设计 models/*.json 数据结构、写 fetch-pricing 管道
+- **M1 骨架完成并已 git 提交**：Astro 构建通过（首页 + 模型 hub 页模板），数据层 schema 定型
+- 调研全部完成（PROJECT_PLAN.md 第二节），30 页选题清单就绪（第四节）
+- 新增独有优势：英伟达轮询池（免费 LLM + 第一手实测能力），已写入方案第五节
+- **下一步（按序）**：① 调通 DeepSeek 抓取器（现为桩）→ 补其余 4 家 → ② data/models 补齐 5 模型 → ③ P0 四个三方混比页 → ④ 部署 pages.dev
+
+## 工程要点（踩坑记录，必读）
+- 中文项目路径：构建期文件定位**必须** `fileURLToPath(new URL('../../data', import.meta.url))`，禁用相对 path.resolve（相对 cwd 会炸）
+- 数据纪律：`pricing.*` 字段只由管道写入（`lastChecked` 是签名），人工只写 `notes`/`aliases`
+- LLM 调用层待建：OpenAI 兼容可配置切换（轮询池为主，DeepSeek 官方 API 兜底）
 
 ## 关键决策记录
 | 决策 | 理由 |
