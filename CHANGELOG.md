@@ -1,5 +1,14 @@
 # 变更日志
 
+## 2026-12-14 (七) scorecard 首跑
+- 轮询池接入（用户拍板主力：glm-5.3-flash + minimax-m3.1-flash）
+- **scorecard 首跑成功**：2 模型 × 3 任务 × 3 轮 = 18 runs 全过
+  - GLM-5.3-flash: 100% pass，中位 26s，$0.0097/轮
+  - MiniMax M3.1-flash: 100% pass，中位 29s，$0.0049/轮（更省）
+- Scorecard.astro 组件：实测数据自动渲染进二线对比页（c142097 上线确认）
+- 修复：任务文件 .md→.json（readdir 只认 json）；思考型模型 reasoning_content 适配
+- weekly-suggest 邮件通知 CI 实测通过（16 新词邮件已发 QQ 邮箱）
+
 ## 2026-12-14 (六) 上线
 - **M2 完成：正式上线** https://chinese-llm-compare.pages.dev
   - GitHub 建仓 + push + build CI 全绿；daily-pricing CI 首跑成功（5 家抓取→自动提交 1d930cd）

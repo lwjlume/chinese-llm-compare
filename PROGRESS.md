@@ -35,10 +35,17 @@
 - [x] 2026-12-14 Cloudflare Pages 连 Git 部署成功，https://chinese-llm-compare.pages.dev 上线，18 页全 200
 - [x] 2026-12-14 site 域名切换 pages.dev（sitemap/canonical/robots 闭环），commit 7a6a06f，自动部署验证 ✓
 
+## 已上线追加
+- [x] 2026-12-14 weekly-suggest 邮件通知接通（Gmail SMTP secrets，测试触发 16 新词邮件已发）commit 84a96cb
+- [x] 2026-12-14 GSC 验证标签上线（R-VGcby81...，Base.astro 全站生效）
+- [x] 2026-12-14 轮询池接入（香港英伟达池，主力 glm-5.3-flash + minimax-m3.1-flash 用户拍板）
+- [x] 2026-12-14 scorecard 首跑：双模型 18 runs 全过（GLM 26s/$0.0097，MiniMax 29s/$0.0049）commit 2709584
+- [x] 2026-12-14 Scorecard 组件上线，二线页展示第一手实测（全网独一份开始）commit c142097
+
 ## 待办（按优先级）
 1. GSC 提交（用户操作：验证 + 提交 sitemap-index.xml，HTML 标签验证给我加进 Base.astro）
-2. scorecard 实测首跑（需轮询池配置：llm-config.json 或环境变量 SCORECARD_*）
-3. 二线 11 页（scorecard 数据到位后批量签发）
+2. 扩充任务集（3→10+ 任务，加 agent 多步任务）→ 周跑积累
+3. 二线 11 页（实测数据已有首批，任务集扩后批量签发）
 4. leaderboard 聚合页（各家官方 benchmark 多为图片，需 OCR 或人工抄录，暂缓）
 5. 海外支付指南（支付渠道需登录核实，暂缓）
 6. 域名选定（上线前买）
