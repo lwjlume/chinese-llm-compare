@@ -1,5 +1,16 @@
 # 变更日志
 
+## 2026-12-14 (三)
+- **P0 四个对比页全量上线**（commit 3611cfc）：
+  - /compare/qwen-vs-kimi-vs-deepseek/（总对比，样板）
+  - /compare/qwen-vs-kimi-vs-deepseek-coding/（场景页：agentic/缓存经济学/月成本估算）
+  - /compare/qwen-vs-kimi-vs-deepseek-vs-glm/（四方：GLM coding-plan 订阅差异化）
+  - /compare/kimi-vs-glm-vs-minimax/（二线三方：空白词，各有非价格卖点）
+  - /models/ 索引页（5 旗舰一览表）
+  - [slug] 路由清单驱动 + 正文组件化（每页文案独立签发）
+  - 全站 11 页零死链（死链检查脚本发现并修复导航 /models/ /guides/）
+- 修复 3 个构建 bug：getStaticPaths 模块级 const 不可见 / models/index 路径层数（import.meta.url 按编译产物算）/ 导航死链
+
 ## 2026-12-14 (二)
 - **M1.5 数据管道全通**（commit dbb79b7）：五家抓取器对着真实官方页面调通
   - DeepSeek（rowspan 状态机，off-peak/peak 分时价 + flash/v4-pro variants）

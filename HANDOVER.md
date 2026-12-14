@@ -4,17 +4,20 @@
 中国 AI 模型英文**选型决策站**（非价格表），半自动运营，目标月 $500–2000，12 个月周期。
 
 ## 当前状态（2026-12-14 会话结束）
-- **M1.5 数据管道全通并已 git 提交（dbb79b7）**：五家抓取器（DeepSeek/Qwen/Kimi/GLM/MiniMax）对着真实官方页面调通，5 模型 JSON 带真实定价落盘，Astro 6 页构建通过
-- pricing v2 结构：number 或 {offPeak,peak}（DeepSeek 分时）+ pricing.variants 多档存档（Qwen 区域价/MiniMax 阶梯/Kimi highspeed/DeepSeek flash）
-- 突变检测 >50% 打 flag 不落盘；502/503/504 三次重试退避
-- **下一步（按序）**：① P0 四个三方混比页 → ② GitHub Actions 定时管道 → ③ 部署 pages.dev → ④ Qwen cache 价补抓（explicit-cache 页）
+- **P0 全量上线并已 git 提交（3611cfc）**：4 个对比页（总对比/for-coding/四方/二线三方）+ /models/ 索引页，全站 11 页零死链
+- M1.5 数据管道全通（dbb79b7）：五家抓取器对真实官方页面调通，5 模型 JSON 真实定价
+- 页面架构：[slug].astro 清单驱动（PAGES + body-{slug} 正文组件映射），新增对比页三步走（清单/正文组件/挂链接）
+- **下一步（按序）**：① GitHub Actions 定时管道 → ② 部署 pages.dev → ③ scorecard 实测机制（M1.5）→ ④ Qwen cache 价补抓
 
 ## 工程要点（踩坑记录，必读）
 - 中文项目路径：构建期文件定位**必须** `fileURLToPath(new URL('../../data', import.meta.url))`，禁用相对 path.resolve（相对 cwd 会炸）
+- **Astro 的 import.meta.url 层数按编译产物位置算，不是源文件**：`models/index.astro` 会被打平为 `dist/pages/models.astro.mjs`（2 层到根，同首页），而 `[id].astro` 保持子目录（3 层）。新页面遇到 ENOTE/scandir 报错先数 dist 里的目录深度
+- Astro 的 `getStaticPaths` 被提取到独立模块执行，**函数内不能用模块级 const**——清单数据必须声明在函数体内
 - 数据纪律：`pricing.*` 字段只由管道写入（`lastChecked` 是签名），人工只写 `notes`/`aliases`/`api`/`capabilities`
 - LLM 调用层待建：OpenAI 兼容可配置切换（轮询池为主，DeepSeek 官方 API 兜底）
 - 各家页面结构差异大（DeepSeek rowspan 状态机 / Kimi React SSR 打包文本 / GLM 静态表 / MiniMax tab 双份价 / Qwen 每模型独立页）——解析器注释里都有实测结构说明，改版时对照注释排查
 - z.ai 用 Windows curl 抓要加 `--ssl-no-revoke`；Node fetch 无此问题
+- 内容红线：对比页正文是独立签发的组件（body-{slug}.astro），**禁止无脑复制改词**——scaled content abuse 防线 + 内容质量护城河
 
 ## 关键决策记录
 | 决策 | 理由 |
