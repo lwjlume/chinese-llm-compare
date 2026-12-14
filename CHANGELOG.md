@@ -1,5 +1,17 @@
 # 变更日志
 
+## 2026-12-14 (四)
+- **内部填充三轮**（fb217f7 / a9d87ad / 99a4520）：
+  - GitHub Actions 双 workflow：daily-pricing（每日 08:30 北京时间抓取，有变才提交）+ build（push/PR 构建检查）
+  - scripts/check-links.mjs 正式化，npm run build 内置死链检查
+  - Qwen cache 价补抓（implicit 读 20% × input，管道规则计算）——表格最后一个 `—` 消失
+  - GLM-5.4 ctx 1M / maxOutput 128K（官方页核实）；MiniMax M4 = 2.74T open-weights（重大卖点）
+  - hub 页 variants 部署/变体表（flash/highspeed/区域价一次展示）
+  - data/providers/：5 家供应商 JSON（注册/endpoint/计费/免费额度；未核实支付细节标 confirmed:false）
+  - /compare/ 索引页 + /guides/ 索引页 + 首篇指南 getting-started（cheat sheet 自动渲染）
+  - @astrojs/sitemap（12 URL）+ robots.txt + 导航补全
+  - 站点 14 页全绿
+
 ## 2026-12-14 (三)
 - **P0 四个对比页全量上线**（commit 3611cfc）：
   - /compare/qwen-vs-kimi-vs-deepseek/（总对比，样板）

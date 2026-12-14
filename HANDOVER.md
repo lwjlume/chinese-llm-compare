@@ -4,10 +4,11 @@
 中国 AI 模型英文**选型决策站**（非价格表），半自动运营，目标月 $500–2000，12 个月周期。
 
 ## 当前状态（2026-12-14 会话结束）
-- **P0 全量上线并已 git 提交（3611cfc）**：4 个对比页（总对比/for-coding/四方/二线三方）+ /models/ 索引页，全站 11 页零死链
-- M1.5 数据管道全通（dbb79b7）：五家抓取器对真实官方页面调通，5 模型 JSON 真实定价
-- 页面架构：[slug].astro 清单驱动（PAGES + body-{slug} 正文组件映射），新增对比页三步走（清单/正文组件/挂链接）
-- **下一步（按序）**：① GitHub Actions 定时管道 → ② 部署 pages.dev → ③ scorecard 实测机制（M1.5）→ ④ Qwen cache 价补抓
+- **内部填充完成，全站 14 页（99a4520）**：4 对比页 + /models/ 索引 + 首篇指南（getting-started）+ /compare/ /guides/ 索引 + sitemap/robots
+- M1.5 数据管道全通（dbb79b7）；CI 双 workflow 就位（daily-pricing 定时抓取 / build 构建检查）
+- 数据层：5 模型 JSON（全部真实定价+ctx）+ 5 providers JSON（注册/endpoint/计费模式）
+- Qwen cache 价已补（implicit 20% 规则计算）；GLM 1M ctx/128K out；MiniMax M4 = 2.74T 开源权重
+- **下一步（按序）**：① 部署 pages.dev（push 即部署）→ ② scorecard 实测机制（M1.5）→ ③ suggest-diff 下拉词监控 → ④ 其余 P1 页
 
 ## 工程要点（踩坑记录，必读）
 - 中文项目路径：构建期文件定位**必须** `fileURLToPath(new URL('../../data', import.meta.url))`，禁用相对 path.resolve（相对 cwd 会炸）

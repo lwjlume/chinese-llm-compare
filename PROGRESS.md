@@ -1,7 +1,7 @@
 # 进度跟踪
 
 ## 当前状态
-**阶段：P0 四页全上线 ✓ — 下一步 GitHub Actions 定时管道 + 部署 pages.dev**
+**阶段：内部填充完成（14 页）✓ — 下一步部署 pages.dev + scorecard 实测机制**
 
 ## 已完成
 - [x] 2026-12-14 调研与验证（需求/竞品/变现/政策四路验证，结论见 PROJECT_PLAN.md 第二节）
@@ -12,15 +12,18 @@
 - [x] 2026-12-14 M1.5：五家抓取器全通（DeepSeek/Qwen/Kimi/GLM/MiniMax），5 模型 JSON 真实定价落盘，commit dbb79b7
 - [x] 2026-12-14 P0-1 样板页 /compare/qwen-vs-kimi-vs-deepseek/（TL;DR+数据表+分场景+FAQ），commit c650bbe
 - [x] 2026-12-14 P0 全量：4 对比页 + /models/ 索引页，全站 11 页零死链，commit 3611cfc
+- [x] 2026-12-14 内部填充 I：GitHub Actions 双 workflow（daily-pricing/build）+ Qwen cache 价 + GLM/MiniMax ctx + hub 页 variants 表，commit fb217f7
+- [x] 2026-12-14 内部填充 II：providers 数据层（5 家）+ /compare/ 索引 + sitemap/robots，commit a9d87ad
+- [x] 2026-12-14 内部填充 III：首篇指南 /guides/getting-started/ + /guides/ 索引，commit 99a4520
 
 ## 进行中
 （无——等下次会话继续）
 
 ## 待办（按优先级）
-1. GitHub Actions 定时管道（每日抓取 + 自动构建，当前手动跑）
-2. 部署 pages.dev 验收
-3. Qwen inputCached 补抓（cache 单价在另一个页面 explicit-cache，M1 未做）
-4. M1.5 scorecard 机制（轮询池跑标准化编程任务集 → data/benchmarks/ → 填入对比页实测节）
+1. 部署 pages.dev 验收（Cloudflare Pages 连 git 仓库，push 即部署）
+2. M1.5 scorecard 机制（轮询池跑标准化编程任务集 → data/benchmarks/ → 填入对比页实测节）
+3. 下拉词监控 suggest-diff.mjs（周跑）
+4. 其余 P1 页（支付指南/性价比榜/直连 vs OpenRouter 等——providers 数据已备）
 5. 域名选定（上线前买）
 
 ## 遇到的问题（已解决）
