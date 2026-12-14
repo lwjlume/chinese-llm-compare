@@ -105,6 +105,13 @@ async function main() {
   await mkdir(path.dirname(SNAPSHOT), { recursive: true });
   await writeFile(SNAPSHOT, JSON.stringify(collected, null, 2) + '\n');
 
+  // 新词清单落盘（CI 邮件通知的数据源；本地跑也会写，方便人工查看）
+  await writeFile(
+    path.join(ROOT, 'data', 'suggest', 'new-words.txt'),
+    [...newWords.entries()].map(([w, seed]) => `[${seed}] ${w}`).join('\n') + (newWords.size ? '\n' : ''),
+    'utf-8',
+  );
+
   console.log(`\n=== 报告 ===`);
   console.log(`种子 ${seeds.length}，失败 ${failed}`);
   console.log(`总建议词 ${Object.values(collected).flat().length}，新增 ${newWords.size}`);

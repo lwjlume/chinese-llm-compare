@@ -1,5 +1,6 @@
-# 每周下拉词监控：谷歌 suggest 种子词批量拉取 → 快照 diff → 新词进 Actions 日志
+# 每周下拉词监控：谷歌 suggest 种子词批量拉取 → 快照 diff → 新词邮件通知
 # 周跑（UTC 周一 02:00 = 北京周一 10:00）；快照提交进仓库 = 选题历史可追溯
+# 新词 > 0 时发邮件（Gmail SMTP，凭据在 repo secrets，不触碰代码）
 name: weekly-suggest
 
 on:
@@ -30,14 +31,52 @@ jobs:
       - name: Pull suggestions & diff
         run: node scripts/suggest-diff.mjs
 
+      # 有新词才走后续两步（空文件 = 静默）
+      - name: Check new words exist
+        id: check
+        run: |
+          if [ -s data/suggest/new-words.txt ]; then
+            echo "has_new=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_new=false" >> "$GITHUB_OUTPUT"
+            echo "本周无新词，跳过邮件"
+          fi
+
       - name: Commit snapshot (if changed)
+        if: steps.check.outputs.has_new == 'true'
         run: |
           git config user.name "suggest-bot"
           git config user.email "actions@users.noreply.github.com"
-          if git diff --quiet data/suggest/; then
+          git add data/suggest/snapshot.json
+          if git diff --cached --quiet; then
             echo "快照无变化"
           else
-            git add data/suggest/
             git commit -m "suggest: weekly snapshot $(date -u +%F)"
             git push
           fi
+
+      - name: Email new words
+        if: steps.check.outputs.has_new == 'true'
+        uses: dawidd6/action-send-mail@v6
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: '[chinese-llm-compare] 下拉词周报：发现新选题词'
+          body: |
+            weekly-suggest 本周发现了新的下拉词（选题线索）。
+
+            完整清单：仓库 data/suggest/new-words.txt
+            运行日志（含每个新词的来源种子）：
+            https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+            下一步：把值得做的词交给 Claude 评估 → 选题签发。
+          to: ${{ secrets.NOTIFY_EMAIL }}
+          from: chinese-llm-compare bot <${{ secrets.GMAIL_USER }}>
+
+      # new-words.txt 是临时产物（数据在快照里可随时重算），不入库
+      - name: Clean up temp file
+        if: always()
+        run: rm -f data/suggest/new-words.txt
