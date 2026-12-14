@@ -1,0 +1,117 @@
+{
+  "runId": "2026-12-14",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "tasks": [
+    {
+      "taskId": "feature-001",
+      "tier": "feature",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 15,
+          "tokens": {
+            "in": 472,
+            "out": 536
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 29,
+          "tokens": {
+            "in": 472,
+            "out": 561
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 27,
+          "tokens": {
+            "in": 472,
+            "out": 444
+          },
+          "log": "...                                                                      [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "fix-001",
+      "tier": "bugfix",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 23,
+          "tokens": {
+            "in": 393,
+            "out": 101
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 33,
+          "tokens": {
+            "in": 393,
+            "out": 223
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 20,
+          "tokens": {
+            "in": 393,
+            "out": 223
+          },
+          "log": "..                                                                       [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "refactor-001",
+      "tier": "refactor",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 119,
+          "tokens": {
+            "in": 406,
+            "out": 2035
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 50,
+          "tokens": {
+            "in": 406,
+            "out": 1809
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 50,
+          "tokens": {
+            "in": 406,
+            "out": 1329
+          },
+          "log": ".                                                                        [100%]\r\n"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "passRate": 1,
+    "medianSeconds": 29,
+    "costUsd": 0.0049,
+    "totalTokens": {
+      "in": 3813,
+      "out": 7261
+    }
+  }
+}
