@@ -12,9 +12,9 @@
       "test_rate_limit.py": "from client import ApiClient\n\ndef test_burst_within_capacity():\n    # 60 req/min = 桶容量 60，突发 60 连发应全过\n    c = ApiClient(requests_per_minute=60)\n    assert all(c.call(t * 0.001) for t in range(60))\n\ndef test_sustained_rate_is_per_minute():\n    # 耗尽桶后，refill 是 1/s：0.5s 不够 1 个，2s 足够 1 个\n    c = ApiClient(requests_per_minute=60)\n    assert all(c.call(t * 0.001) for t in range(60))  # 耗尽\n    assert not c.call(0.5)   # 只回 0.5 个 token → 拒\n    assert c.call(2.0)       # 累计 1.5s 回复量 ≥1 → 过\n\ndef test_capacity_is_burst_size_not_minute_total():\n    # 桶容量 = 60（突发上限），空 100 秒也不该存到 6000\n    c = ApiClient(requests_per_minute=60)\n    got = sum(c.call(100.0) for _ in range(100))\n    assert got == 60\n"
     }
   },
-  "prompt": "The rate limiting in this project is wrong: with requests_per_minute=60 the client allows a burst of 3600 requests. Find the root cause across the files (limiter.py itself may be fine — check how it is called), fix it minimally, and make test_rate_limit.py pass WITHOUT modifying the tests. Return only the full corrected content of the file(s) you changed, each prefixed with '--- filename ---'.",
+  "prompt": "The rate limiting in this project is wrong: with requests_per_minute=60 the client allows a burst of 3600 requests. The intended semantics are: capacity = the burst size (= requests_per_minute), and refill_per_sec = requests_per_minute / 60 (a steady per-second drip). limiter.py itself may be correct — check how it is CALLED. Fix minimally and make test_rate_limit.py pass WITHOUT modifying the tests. Return only the full corrected content of the file(s) you changed, each prefixed with '--- filename ---'.",
   "verify": "python -m pytest test_rate_limit.py -q",
   "expectPass": true,
   "maxAttempts": 3,
-  "notes": "考察：跨文件定位（limiter.py 本身无 bug）、单位语义（per_minute→capacity + /60 refill）、突发 vs 持续两种测试语义。已本地验证可解（正确修复 = capacity=rpm, refill_per_sec=rpm/60）。"
+  "notes": "校准版（v2，2026-12-15）：v1 三军全败——语义线索太深（三家同款错误 got=100==60，把 capacity 当分钟总量）。v2 在 prompt 里明确容量/drip 语义，保留跨文件定位难度（limiter.py 本身无 bug 仍是要点）。预期通过率 40-80%"
 }

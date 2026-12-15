@@ -5,28 +5,32 @@
     {
       "taskId": "context-001",
       "tier": "long-context",
-      "passRate": 0.6666666666666666,
+      "passRate": 1,
       "attempts": [
         {
-          "pass": false,
-          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"03c7ad25-6ffd-4fa8-a925-8316b848251e\"}",
-          "seconds": 16
-        },
-        {
           "pass": true,
-          "seconds": 39,
+          "seconds": 22,
           "tokens": {
             "in": 14981,
-            "out": 251
+            "out": 221
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 32,
+          "seconds": 40,
           "tokens": {
             "in": 14981,
-            "out": 244
+            "out": 269
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 23,
+          "tokens": {
+            "in": 14981,
+            "out": 241
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -39,28 +43,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 31,
+          "seconds": 102,
           "tokens": {
             "in": 374,
-            "out": 576
+            "out": 660
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 28,
+          "seconds": 59,
           "tokens": {
             "in": 374,
-            "out": 362
+            "out": 461
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 33,
+          "seconds": 69,
           "tokens": {
             "in": 374,
-            "out": 645
+            "out": 612
           },
           "log": "...                                                                      [100%]\r\n"
         }
@@ -73,28 +77,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 78,
+          "seconds": 42,
           "tokens": {
             "in": 299,
-            "out": 255
+            "out": 202
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 29,
+          "seconds": 22,
           "tokens": {
             "in": 299,
-            "out": 267
+            "out": 258
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 20,
+          "seconds": 35,
           "tokens": {
             "in": 299,
-            "out": 212
+            "out": 210
           },
           "log": "..                                                                       [100%]\r\n"
         }
@@ -103,22 +107,26 @@
     {
       "taskId": "refactor-001",
       "tier": "refactor",
-      "passRate": 0,
+      "passRate": 0.3333333333333333,
       "attempts": [
         {
           "pass": false,
-          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"258f3185-fe0d-4b18-aa98-ac2e13d60d00\"}",
-          "seconds": 31
+          "error": "HTTP 503",
+          "seconds": 332
+        },
+        {
+          "pass": true,
+          "seconds": 42,
+          "tokens": {
+            "in": 313,
+            "out": 917
+          },
+          "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": false,
-          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"e4ebc46f-a40a-4707-8f7f-f1551f72702b\"}",
-          "seconds": 91
-        },
-        {
-          "pass": false,
-          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"3afa6de4-a251-4925-a3d7-7a384fe492cb\"}",
-          "seconds": 180
+          "error": "HTTP 503",
+          "seconds": 317
         }
       ]
     },
@@ -129,28 +137,28 @@
       "attempts": [
         {
           "pass": false,
-          "seconds": 75,
+          "seconds": 145,
           "tokens": {
             "in": 715,
-            "out": 1121
+            "out": 578
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 93,
+          "seconds": 67,
           "tokens": {
             "in": 715,
-            "out": 598
+            "out": 860
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 104,
+          "seconds": 66,
           "tokens": {
             "in": 715,
-            "out": 951
+            "out": 885
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         }
@@ -158,8 +166,8 @@
     }
   ],
   "summary": {
-    "passRate": 0.5333333333333333,
-    "medianSeconds": 32,
+    "passRate": 0.6666666666666667,
+    "medianSeconds": 42,
     "costUsd": null
   }
 }

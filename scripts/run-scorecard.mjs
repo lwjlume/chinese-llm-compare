@@ -37,7 +37,7 @@ if (!BASE_URL || !API_KEY || !MODELS.length) {
 }
 
 /** OpenAI 兼容 chat 调用（上行地址来自环境变量配置，非用户输入） */
-async function chat(model, messages, { retries = 3, backoffMs = 5000 } = {}) {
+async function chat(model, messages, { retries = 5, backoffMs = 10000 } = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
