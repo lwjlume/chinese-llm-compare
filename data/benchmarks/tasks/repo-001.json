@@ -1,0 +1,20 @@
+{
+  "taskId": "repo-001",
+  "tier": "repo-multistep",
+  "title": "Rate limiter unit confusion across 2 files",
+  "language": "python",
+  "difficulty": "medium",
+  "rationale": "跨文件单位混淆 bug：client 把 per-minute 值放大 60 倍传给 limiter。单看 limiter.py 完全正确——必须对照调用方和测试才能定位。预期通过率 50-80%",
+  "setup": {
+    "files": {
+      "limiter.py": "class RateLimiter:\n    def __init__(self, capacity: int, refill_per_sec: float):\n        self.capacity = capacity\n        self.refill_per_sec = refill_per_sec\n        self.tokens = float(capacity)\n        self.last = 0.0\n\n    def _refill(self, now: float) -> None:\n        elapsed = now - self.last\n        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_per_sec)\n        self.last = now\n\n    def allow(self, n: int, now: float) -> bool:\n        self._refill(now)\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        return False\n",
+      "client.py": "import limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # BUG: per-minute 值被直接当作 per-second 桶参数，速率放大 60 倍\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute * 60,\n            refill_per_sec=requests_per_minute,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)\n",
+      "test_rate_limit.py": "from client import ApiClient\n\ndef test_burst_within_capacity():\n    # 60 req/min = 桶容量 60，突发 60 连发应全过\n    c = ApiClient(requests_per_minute=60)\n    assert all(c.call(t * 0.001) for t in range(60))\n\ndef test_sustained_rate_is_per_minute():\n    # 耗尽桶后，refill 是 1/s：0.5s 不够 1 个，2s 足够 1 个\n    c = ApiClient(requests_per_minute=60)\n    assert all(c.call(t * 0.001) for t in range(60))  # 耗尽\n    assert not c.call(0.5)   # 只回 0.5 个 token → 拒\n    assert c.call(2.0)       # 累计 1.5s 回复量 ≥1 → 过\n\ndef test_capacity_is_burst_size_not_minute_total():\n    # 桶容量 = 60（突发上限），空 100 秒也不该存到 6000\n    c = ApiClient(requests_per_minute=60)\n    got = sum(c.call(100.0) for _ in range(100))\n    assert got == 60\n"
+    }
+  },
+  "prompt": "The rate limiting in this project is wrong: with requests_per_minute=60 the client allows a burst of 3600 requests. Find the root cause across the files (limiter.py itself may be fine — check how it is called), fix it minimally, and make test_rate_limit.py pass WITHOUT modifying the tests. Return only the full corrected content of the file(s) you changed, each prefixed with '--- filename ---'.",
+  "verify": "python -m pytest test_rate_limit.py -q",
+  "expectPass": true,
+  "maxAttempts": 3,
+  "notes": "考察：跨文件定位（limiter.py 本身无 bug）、单位语义（per_minute→capacity + /60 refill）、突发 vs 持续两种测试语义。已本地验证可解（正确修复 = capacity=rpm, refill_per_sec=rpm/60）。"
+}

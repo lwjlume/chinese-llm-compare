@@ -64,11 +64,15 @@ function extractCode(text) {
   return (fence ? fence[1] : text).trim() + '\n';
 }
 
-/** 在临时目录跑验收：写文件 → pytest */
+/** 在临时目录跑验收：写文件 → pytest（支持动态 needle 任务的额外验证文件） */
 async function verify(task, code) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'scorecard-'));
   try {
-    for (const [name, content] of Object.entries(task.setup.files)) {
+    for (const [name, content] of Object.entries(task.setup?.files ?? {})) {
+      await writeFile(path.join(dir, name), content, 'utf-8');
+    }
+    // 动态任务（kind: dynamic-needle）的验证文件来自 verifyFiles
+    for (const [name, content] of Object.entries(task.verifyFiles ?? {})) {
       await writeFile(path.join(dir, name), content, 'utf-8');
     }
     // 目标文件：从 prompt 约定取（如 lru.py）——任务 JSON 里 verify 对应的产出文件
@@ -85,6 +89,57 @@ async function verify(task, code) {
   }
 }
 
+/* ---------- 动态 needle 任务支持 ---------- */
+
+/** 按 seed 生成确定性 haystack + needles（跨 run 可复现） */
+function generateNeedle(task) {
+  const { haystackKB = 40, needles = 3, seed = 1 } = task.params ?? {};
+  // LCG 伪随机（确定性，不依赖 crypto 且跨平台一致）
+  let state = seed >>> 0;
+  const rand = (max) => {
+    state = (state * 1103515245 + 12345) >>> 0;
+    return state % max;
+  };
+
+  const lines = [];
+  const totalLines = Math.ceil((haystackKB * 1024) / 80); // 每行约 80 字符
+  const needlePositions = new Set(
+    Array.from({ length: needles }, (_, i) => Math.floor((totalLines * (i + 0.5)) / needles)),
+  );
+
+  const endpoints = ['/api/v1/users', '/api/v1/orders', '/api/v1/search'];
+  const verbs = ['GET', 'POST', 'GET'];
+  const rates = [100, 250, 40];
+
+  let needleIdx = 0;
+  for (let i = 0; i < totalLines; i++) {
+    if (needlePositions.has(i)) {
+      lines.push(`CONTRACT: endpoint=${endpoints[needleIdx]} method=${verbs[needleIdx]} rate=${rates[needleIdx]}`);
+      needleIdx++;
+    } else {
+      const ts = `2026-12-14T${String(6 + rand(18)).padStart(2, '0')}:${String(rand(60)).padStart(2, '0')}:${String(rand(60)).padStart(2, '0')}`;
+      const level = ['INFO', 'DEBUG', 'INFO', 'WARN'][rand(4)];
+      const svc = ['auth', 'billing', 'search', 'gateway'][rand(4)];
+      const msg = `request id=req-${rand(900000) + 100000} latency=${rand(800) + 12}ms status=${rand(2) ? 200 : 500}`;
+      lines.push(`${ts} ${level} ${svc} ${msg}`);
+    }
+  }
+  return { haystack: lines.join('\n'), expected: Object.fromEntries(endpoints.map((e, i) => [e, rates[i]])) };
+}
+
+/** 组装任务的用户 prompt（静态任务拼文件，动态任务渲染模板） */
+function buildPrompt(task) {
+  if (task.kind === 'dynamic-needle') {
+    const { haystack } = generateNeedle(task);
+    return task.prompt_template
+      .replaceAll('{needles}', String(task.params?.needles ?? 3))
+      .replaceAll('{haystack}', haystack);
+  }
+  return `${task.prompt}\n\nFiles:\n${Object.entries(task.setup.files)
+    .map(([n, c]) => `--- ${n} ---\n${c}`)
+    .join('\n')}`;
+}
+
 async function main() {
   const taskFiles = (await readdir(TASKS_DIR)).filter(f => f.endsWith('.json'));
   const tasks = await Promise.all(taskFiles.map(f => readFile(path.join(TASKS_DIR, f), 'utf-8').then(JSON.parse)));
@@ -98,7 +153,7 @@ async function main() {
         const t0 = Date.now();
         try {
           const { content, usage } = await chat(model, [
-            { role: 'user', content: `${task.prompt}\n\nFiles:\n${Object.entries(task.setup.files).map(([n, c]) => `--- ${n} ---\n${c}`).join('\n')}` },
+            { role: 'user', content: buildPrompt(task) },
           ]);
           const v = await verify(task, extractCode(content));
           attempts.push({

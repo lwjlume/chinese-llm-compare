@@ -1,0 +1,23 @@
+{
+  "taskId": "context-001",
+  "tier": "long-context",
+  "title": "Needle-in-haystack: extract API contract from a long log",
+  "language": "python",
+  "difficulty": "medium",
+  "rationale": "长上下文注意力：~40K 字符干扰内容里找 3 个分散契约行并汇总。开卷但需精确定位。预期通过率 60-90%。数据由 runner 动态生成（--seed 可复现）。",
+  "kind": "dynamic-needle",
+  "params": {
+    "haystackKB": 40,
+    "needles": 3,
+    "needleFormat": "CONTRACT: endpoint={path} method={verb} rate={rate}",
+    "seed": 20261214
+  },
+  "prompt_template": "Below is a service log. Somewhere inside it there are exactly {needles} lines starting with 'CONTRACT:'. Each has the format 'CONTRACT: endpoint=<path> method=<verb> rate=<int>'. Write a Python file contracts.py defining RATE_LIMITS = {{<endpoint>: <rate>, ...}} containing exactly the endpoints found. Return only the contracts.py content.\n\n--- LOG START ---\n{haystack}\n--- LOG END ---",
+  "verify": "python -m pytest test_contracts.py -q",
+  "verifyFiles": {
+    "test_contracts.py": "from contracts import RATE_LIMITS\n\nEXPECTED = {  # 与 runner 的 needle 生成一致（seed 固定）\n    '/api/v1/users': 100,\n    '/api/v1/orders': 250,\n    '/api/v1/search': 40,\n}\n\ndef test_all_needles_found():\n    assert RATE_LIMITS == EXPECTED\n"
+  },
+  "expectPass": true,
+  "maxAttempts": 2,
+  "notes": "runner 按 params.seed 生成 haystack：40KB 合成日志行，3 条 needle 按 10%/50%/90% 位置嵌入。验证文件期望值与 seed 硬编码一致。"
+}
