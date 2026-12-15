@@ -1,0 +1,181 @@
+{
+  "runId": "2026-12-15",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "tasks": [
+    {
+      "taskId": "context-001",
+      "tier": "long-context",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 4,
+          "tokens": {
+            "in": 15074,
+            "out": 101
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 5,
+          "tokens": {
+            "in": 15074,
+            "out": 119
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 4,
+          "tokens": {
+            "in": 15074,
+            "out": 119
+          },
+          "log": ".                                                                        [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "feature-001",
+      "tier": "feature",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 11,
+          "tokens": {
+            "in": 472,
+            "out": 529
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 41,
+          "tokens": {
+            "in": 472,
+            "out": 342
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 21,
+          "tokens": {
+            "in": 472,
+            "out": 434
+          },
+          "log": "...                                                                      [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "fix-001",
+      "tier": "bugfix",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 8,
+          "tokens": {
+            "in": 393,
+            "out": 101
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 8,
+          "tokens": {
+            "in": 393,
+            "out": 104
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 5,
+          "tokens": {
+            "in": 393,
+            "out": 184
+          },
+          "log": "..                                                                       [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "refactor-001",
+      "tier": "refactor",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 28,
+          "tokens": {
+            "in": 406,
+            "out": 1548
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 41,
+          "tokens": {
+            "in": 406,
+            "out": 1630
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 23,
+          "tokens": {
+            "in": 406,
+            "out": 1310
+          },
+          "log": ".                                                                        [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "repo-001",
+      "tier": "repo-multistep",
+      "passRate": 0,
+      "attempts": [
+        {
+          "pass": false,
+          "seconds": 16,
+          "tokens": {
+            "in": 809,
+            "out": 945
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        },
+        {
+          "pass": false,
+          "seconds": 12,
+          "tokens": {
+            "in": 809,
+            "out": 745
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        },
+        {
+          "pass": false,
+          "seconds": 10,
+          "tokens": {
+            "in": 809,
+            "out": 630
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "passRate": 0.8,
+    "medianSeconds": 11,
+    "costUsd": null
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "runId": "2026-12-15",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "tasks": [
+    {
+      "taskId": "context-001",
+      "tier": "long-context",
+      "passRate": 0.6666666666666666,
+      "attempts": [
+        {
+          "pass": false,
+          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"03c7ad25-6ffd-4fa8-a925-8316b848251e\"}",
+          "seconds": 16
+        },
+        {
+          "pass": true,
+          "seconds": 39,
+          "tokens": {
+            "in": 14981,
+            "out": 251
+          },
+          "log": ".                                                                        [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 32,
+          "tokens": {
+            "in": 14981,
+            "out": 244
+          },
+          "log": ".                                                                        [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "feature-001",
+      "tier": "feature",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 31,
+          "tokens": {
+            "in": 374,
+            "out": 576
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 28,
+          "tokens": {
+            "in": 374,
+            "out": 362
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 33,
+          "tokens": {
+            "in": 374,
+            "out": 645
+          },
+          "log": "...                                                                      [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "fix-001",
+      "tier": "bugfix",
+      "passRate": 1,
+      "attempts": [
+        {
+          "pass": true,
+          "seconds": 78,
+          "tokens": {
+            "in": 299,
+            "out": 255
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 29,
+          "tokens": {
+            "in": 299,
+            "out": 267
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 20,
+          "tokens": {
+            "in": 299,
+            "out": 212
+          },
+          "log": "..                                                                       [100%]\r\n"
+        }
+      ]
+    },
+    {
+      "taskId": "refactor-001",
+      "tier": "refactor",
+      "passRate": 0,
+      "attempts": [
+        {
+          "pass": false,
+          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"258f3185-fe0d-4b18-aa98-ac2e13d60d00\"}",
+          "seconds": 31
+        },
+        {
+          "pass": false,
+          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"e4ebc46f-a40a-4707-8f7f-f1551f72702b\"}",
+          "seconds": 91
+        },
+        {
+          "pass": false,
+          "error": "HTTP 503: {\"error\":\"all retries exhausted\",\"request_id\":\"3afa6de4-a251-4925-a3d7-7a384fe492cb\"}",
+          "seconds": 180
+        }
+      ]
+    },
+    {
+      "taskId": "repo-001",
+      "tier": "repo-multistep",
+      "passRate": 0,
+      "attempts": [
+        {
+          "pass": false,
+          "seconds": 75,
+          "tokens": {
+            "in": 715,
+            "out": 1121
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        },
+        {
+          "pass": false,
+          "seconds": 93,
+          "tokens": {
+            "in": 715,
+            "out": 598
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        },
+        {
+          "pass": false,
+          "seconds": 104,
+          "tokens": {
+            "in": 715,
+            "out": 951
+          },
+          "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "passRate": 0.5333333333333333,
+    "medianSeconds": 32,
+    "costUsd": null
+  }
+}

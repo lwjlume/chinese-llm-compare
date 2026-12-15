@@ -37,25 +37,37 @@ if (!BASE_URL || !API_KEY || !MODELS.length) {
 }
 
 /** OpenAI 兼容 chat 调用（上行地址来自环境变量配置，非用户输入） */
-async function chat(model, messages) {
-  const res = await fetch(`${BASE_URL}/chat/completions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
-    body: JSON.stringify({ model, messages, temperature: 0.2 }),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
-  const msg = data.choices?.[0]?.message ?? {};
-  // 思考型模型（glm/minimax）带 reasoning_content——content 才是正式答案
-  const content = msg.content || '';
-  if (!content && msg.reasoning_content) {
-    console.warn(`  ⚠ ${model} 只返回了思考段没有正文（可能被截断），按失败计`);
+async function chat(model, messages, { retries = 3, backoffMs = 5000 } = {}) {
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(`${BASE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_KEY}` },
+        body: JSON.stringify({ model, messages, temperature: 0.2 }),
+      });
+      // 503/504/429 = 池子瞬时限流，退避重试；4xx 语义错误不重试
+      if ([502, 503, 504, 429].includes(res.status)) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`), { noRetry: true });
+      const data = await res.json();
+      const msg = data.choices?.[0]?.message ?? {};
+      // 思考型模型（glm/minimax）带 reasoning_content——content 才是正式答案
+      const content = msg.content || '';
+      if (!content && msg.reasoning_content) {
+        console.warn(`  ⚠ ${model} 只返回了思考段没有正文（可能被截断），按失败计`);
+      }
+      return {
+        content,
+        reasoning: msg.reasoning_content || null,
+        usage: data.usage ?? { prompt_tokens: 0, completion_tokens: 0 },
+      };
+    } catch (err) {
+      lastErr = err;
+      if (err.noRetry || attempt === retries) break;
+      await new Promise(r => setTimeout(r, backoffMs * attempt));
+    }
   }
-  return {
-    content,
-    reasoning: msg.reasoning_content || null,
-    usage: data.usage ?? { prompt_tokens: 0, completion_tokens: 0 },
-  };
+  throw lastErr;
 }
 
 /** 从模型输出中提取代码块（裸代码也接受） */
