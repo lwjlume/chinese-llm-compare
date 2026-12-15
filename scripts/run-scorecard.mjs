@@ -171,6 +171,8 @@ async function main() {
           attempts.push({
             pass: v.pass, seconds: Math.round((Date.now() - t0) / 1000),
             tokens: { in: usage.prompt_tokens, out: usage.completion_tokens }, log: v.log,
+            // 存模型实际产出的代码（截断 4KB）——失败诊断和"应试行为"分析靠它
+            output: content.slice(0, 4000),
           });
         } catch (err) {
           attempts.push({ pass: false, error: err.message.slice(0, 200), seconds: Math.round((Date.now() - t0) / 1000) });

@@ -12,16 +12,16 @@
           "seconds": 4,
           "tokens": {
             "in": 15532,
-            "out": 159
+            "out": 155
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 3,
+          "seconds": 10,
           "tokens": {
             "in": 15532,
-            "out": 155
+            "out": 172
           },
           "log": ".                                                                        [100%]\r\n"
         },
@@ -43,28 +43,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 23,
+          "seconds": 35,
           "tokens": {
             "in": 306,
-            "out": 1571
+            "out": 1696
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 10,
+          "seconds": 22,
           "tokens": {
             "in": 306,
-            "out": 711
+            "out": 1301
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 26,
+          "seconds": 16,
           "tokens": {
             "in": 306,
-            "out": 1863
+            "out": 1241
           },
           "log": "...                                                                      [100%]\r\n"
         }
@@ -80,25 +80,25 @@
           "seconds": 8,
           "tokens": {
             "in": 219,
-            "out": 578
+            "out": 543
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 13,
+          "seconds": 8,
           "tokens": {
             "in": 219,
-            "out": 564
+            "out": 538
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 13,
+          "seconds": 7,
           "tokens": {
             "in": 219,
-            "out": 526
+            "out": 487
           },
           "log": "..                                                                       [100%]\r\n"
         }
@@ -111,28 +111,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 29,
+          "seconds": 50,
           "tokens": {
             "in": 237,
-            "out": 1712
+            "out": 3680
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 110,
+          "seconds": 34,
           "tokens": {
             "in": 237,
-            "out": 2468
+            "out": 2200
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 135,
+          "seconds": 87,
           "tokens": {
             "in": 237,
-            "out": 1044
+            "out": 2030
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -145,28 +145,28 @@
       "attempts": [
         {
           "pass": false,
-          "seconds": 47,
+          "seconds": 13,
           "tokens": {
-            "in": 645,
-            "out": 3030
+            "in": 669,
+            "out": 923
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 46,
+          "seconds": 18,
           "tokens": {
-            "in": 645,
-            "out": 3661
+            "in": 669,
+            "out": 1118
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 28,
+          "seconds": 19,
           "tokens": {
-            "in": 645,
-            "out": 2266
+            "in": 669,
+            "out": 1065
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         }
@@ -175,7 +175,7 @@
   ],
   "summary": {
     "passRate": 0.8,
-    "medianSeconds": 13,
+    "medianSeconds": 16,
     "costUsd": null
   }
 }

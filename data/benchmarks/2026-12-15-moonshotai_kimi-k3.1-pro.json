@@ -9,28 +9,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 75,
+          "seconds": 31,
           "tokens": {
             "in": 14981,
-            "out": 184
+            "out": 243
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 81,
+          "seconds": 45,
           "tokens": {
             "in": 14981,
-            "out": 241
+            "out": 218
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 23,
+          "seconds": 46,
           "tokens": {
             "in": 14981,
-            "out": 242
+            "out": 208
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -43,28 +43,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 44,
-          "tokens": {
-            "in": 374,
-            "out": 434
-          },
-          "log": "...                                                                      [100%]\r\n"
-        },
-        {
-          "pass": true,
           "seconds": 32,
           "tokens": {
             "in": 374,
-            "out": 417
+            "out": 428
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 97,
+          "seconds": 180,
           "tokens": {
             "in": 374,
-            "out": 533
+            "out": 712
+          },
+          "log": "...                                                                      [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 121,
+          "tokens": {
+            "in": 374,
+            "out": 718
           },
           "log": "...                                                                      [100%]\r\n"
         }
@@ -77,28 +77,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 21,
+          "seconds": 123,
           "tokens": {
             "in": 299,
-            "out": 198
+            "out": 214
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 20,
+          "seconds": 60,
           "tokens": {
             "in": 299,
-            "out": 197
+            "out": 257
           },
           "log": "..                                                                       [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 31,
+          "seconds": 23,
           "tokens": {
             "in": 299,
-            "out": 206
+            "out": 241
           },
           "log": "..                                                                       [100%]\r\n"
         }
@@ -107,32 +107,28 @@
     {
       "taskId": "refactor-001",
       "tier": "refactor",
-      "passRate": 1,
+      "passRate": 0.6666666666666666,
       "attempts": [
         {
+          "pass": false,
+          "error": "HTTP 503",
+          "seconds": 690
+        },
+        {
           "pass": true,
-          "seconds": 53,
+          "seconds": 268,
           "tokens": {
             "in": 313,
-            "out": 1101
+            "out": 1479
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 224,
+          "seconds": 166,
           "tokens": {
             "in": 313,
-            "out": 1049
-          },
-          "log": ".                                                                        [100%]\r\n"
-        },
-        {
-          "pass": true,
-          "seconds": 189,
-          "tokens": {
-            "in": 313,
-            "out": 1110
+            "out": 1073
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -145,28 +141,28 @@
       "attempts": [
         {
           "pass": false,
-          "seconds": 126,
+          "seconds": 47,
           "tokens": {
-            "in": 715,
-            "out": 784
+            "in": 741,
+            "out": 526
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 56,
+          "seconds": 30,
           "tokens": {
-            "in": 715,
-            "out": 724
+            "in": 741,
+            "out": 492
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 121,
+          "seconds": 236,
           "tokens": {
-            "in": 715,
-            "out": 968
+            "in": 741,
+            "out": 971
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         }
@@ -174,8 +170,8 @@
     }
   ],
   "summary": {
-    "passRate": 0.8,
-    "medianSeconds": 53,
+    "passRate": 0.7333333333333333,
+    "medianSeconds": 60,
     "costUsd": null
   }
 }

@@ -12,13 +12,13 @@
           "seconds": 4,
           "tokens": {
             "in": 15074,
-            "out": 101
+            "out": 119
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 5,
+          "seconds": 7,
           "tokens": {
             "in": 15074,
             "out": 119
@@ -27,10 +27,10 @@
         },
         {
           "pass": true,
-          "seconds": 4,
+          "seconds": 3,
           "tokens": {
             "in": 15074,
-            "out": 119
+            "out": 100
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -43,28 +43,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 11,
+          "seconds": 14,
           "tokens": {
             "in": 472,
-            "out": 529
+            "out": 604
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 41,
+          "seconds": 8,
           "tokens": {
             "in": 472,
-            "out": 342
+            "out": 411
           },
           "log": "...                                                                      [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 21,
+          "seconds": 23,
           "tokens": {
             "in": 472,
-            "out": 434
+            "out": 519
           },
           "log": "...                                                                      [100%]\r\n"
         }
@@ -77,19 +77,10 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 8,
+          "seconds": 5,
           "tokens": {
             "in": 393,
-            "out": 101
-          },
-          "log": "..                                                                       [100%]\r\n"
-        },
-        {
-          "pass": true,
-          "seconds": 8,
-          "tokens": {
-            "in": 393,
-            "out": 104
+            "out": 224
           },
           "log": "..                                                                       [100%]\r\n"
         },
@@ -98,7 +89,16 @@
           "seconds": 5,
           "tokens": {
             "in": 393,
-            "out": 184
+            "out": 173
+          },
+          "log": "..                                                                       [100%]\r\n"
+        },
+        {
+          "pass": true,
+          "seconds": 5,
+          "tokens": {
+            "in": 393,
+            "out": 255
           },
           "log": "..                                                                       [100%]\r\n"
         }
@@ -111,28 +111,28 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 28,
+          "seconds": 31,
           "tokens": {
             "in": 406,
-            "out": 1548
+            "out": 1567
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 41,
+          "seconds": 921,
           "tokens": {
             "in": 406,
-            "out": 1630
+            "out": 1452
           },
           "log": ".                                                                        [100%]\r\n"
         },
         {
           "pass": true,
-          "seconds": 23,
+          "seconds": 56,
           "tokens": {
             "in": 406,
-            "out": 1310
+            "out": 1190
           },
           "log": ".                                                                        [100%]\r\n"
         }
@@ -145,28 +145,28 @@
       "attempts": [
         {
           "pass": false,
-          "seconds": 16,
+          "seconds": 38,
           "tokens": {
-            "in": 809,
-            "out": 945
+            "in": 834,
+            "out": 911
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 12,
+          "seconds": 13,
           "tokens": {
-            "in": 809,
-            "out": 745
+            "in": 834,
+            "out": 915
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         },
         {
           "pass": false,
-          "seconds": 10,
+          "seconds": 15,
           "tokens": {
-            "in": 809,
-            "out": 630
+            "in": 834,
+            "out": 823
           },
           "log": "nute=60)\r\n        got = sum(c.call(100.0) for _ in range(100))\r\n>       assert got == 60\r\nE       assert 100 == 60\r\n\r\ntest_rate_limit.py:19: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED test_rate_limit.py::test_sustained_rate_is_per_minute - assert not True\r\nFAILED test_rate_limit.py::test_capacity_is_burst_size_not_minute_total - ass...\r\n"
         }
@@ -175,7 +175,7 @@
   ],
   "summary": {
     "passRate": 0.8,
-    "medianSeconds": 11,
+    "medianSeconds": 8,
     "costUsd": null
   }
 }
