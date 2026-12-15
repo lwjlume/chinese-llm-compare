@@ -70,14 +70,8 @@ async function chat(model, messages, { retries = 5, backoffMs = 10000 } = {}) {
   throw lastErr;
 }
 
-/** 从模型输出中提取代码块（裸代码也接受） */
-function extractCode(text) {
-  const fence = text.match(/```[\w]*\n([\s\S]*?)```/);
-  return (fence ? fence[1] : text).trim() + '\n';
-}
-
-/** 在临时目录跑验收：写文件 → pytest（支持动态 needle 任务的额外验证文件） */
-async function verify(task, code) {
+/** 在临时目录跑验收：写文件 → pytest（支持多文件提交 + 动态 needle 任务） */
+async function verify(task, output) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'scorecard-'));
   try {
     for (const [name, content] of Object.entries(task.setup?.files ?? {})) {
@@ -87,10 +81,18 @@ async function verify(task, code) {
     for (const [name, content] of Object.entries(task.verifyFiles ?? {})) {
       await writeFile(path.join(dir, name), content, 'utf-8');
     }
-    // 目标文件：从 prompt 约定取（如 lru.py）——任务 JSON 里 verify 对应的产出文件
-    const outFile = task.verify.match(/python -m pytest (\S+)/)?.[1]?.replace('test_', '').replace('.py', '') + '.py';
-    if (!outFile) throw new Error('无法从 verify 推断输出文件名');
-    await writeFile(path.join(dir, outFile), code, 'utf-8');
+
+    // 解析模型提交：'--- filename ---' 多文件格式 或 单代码块
+    const files = parseSubmission(output);
+    if (!files.length) throw new Error('模型输出中未找到可写入的代码');
+
+    // 单文件提交：落到 verify 推断的产出文件名（老逻辑，兼容 fix/feature/refactor 题）
+    const singleName = task.verify.match(/python -m pytest (\S+)/)?.[1]?.replace('test_', '').replace('.py', '') + '.py';
+    for (const { name, content } of files) {
+      const target = name === '__single__' ? singleName : name;
+      await writeFile(path.join(dir, target), content, 'utf-8');
+    }
+
     const { stdout } = await execFileP('python', ['-m', 'pytest', path.basename(task.verify.split(' ').pop()), '-q'], {
       cwd: dir, timeout: 30000,
     });
@@ -99,6 +101,24 @@ async function verify(task, code) {
     // pytest 非零退出 = fail
     return { pass: false, log: (err.stdout || err.message).slice(-400) };
   }
+}
+
+/**
+ * 解析模型提交：
+ *   '--- filename ---\n<code>' 格式（多文件任务约定）→ 逐文件提取
+ *   ```fenced``` 或裸代码 → 单文件（按 verify 推断的产出文件名）
+ */
+function parseSubmission(text) {
+  // 多文件格式：--- xxx.py --- 开头的分段
+  const sections = [...text.matchAll(/^---\s*([\w./-]+)\s*---\s*\n([\s\S]*?)(?=^---\s*[\w./-]+\s*---|\s*$)/gm)];
+  if (sections.length) {
+    return sections
+      .map(m => ({ name: m[1].trim(), content: m[2].trim() + '\n' }))
+      .filter(f => f.name.endsWith('.py') || f.name.includes('/'));
+  }
+  // 单文件：fenced 代码块优先，否则整段文本
+  const fence = text.match(/```[\w]*\n([\s\S]*?)```/);
+  return [{ name: '__single__', content: ((fence ? fence[1] : text).trim() + '\n') }];
 }
 
 /* ---------- 动态 needle 任务支持 ---------- */
@@ -167,7 +187,7 @@ async function main() {
           const { content, usage } = await chat(model, [
             { role: 'user', content: buildPrompt(task) },
           ]);
-          const v = await verify(task, extractCode(content));
+          const v = await verify(task, content);
           attempts.push({
             pass: v.pass, seconds: Math.round((Date.now() - t0) / 1000),
             tokens: { in: usage.prompt_tokens, out: usage.completion_tokens }, log: v.log,
