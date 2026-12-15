@@ -109,12 +109,16 @@ async function verify(task, output) {
  *   ```fenced``` 或裸代码 → 单文件（按 verify 推断的产出文件名）
  */
 function parseSubmission(text) {
-  // 多文件格式：--- xxx.py --- 开头的分段
-  const sections = [...text.matchAll(/^---\s*([\w./-]+)\s*---\s*\n([\s\S]*?)(?=^---\s*[\w./-]+\s*---|\s*$)/gm)];
-  if (sections.length) {
-    return sections
-      .map(m => ({ name: m[1].trim(), content: m[2].trim() + '\n' }))
-      .filter(f => f.name.endsWith('.py') || f.name.includes('/'));
+  // 多文件格式：按 '--- filename ---' 标记行分割（regex lookahead 会在空行提前停，故用 split）
+  const parts = text.split(/^---\s*([\w./-]+)\s*---\s*$/m);
+  if (parts.length >= 3) {
+    const files = [];
+    for (let i = 1; i < parts.length; i += 2) {
+      const name = parts[i].trim();
+      const content = (parts[i + 1] ?? '').trim() + '\n';
+      if (name.endsWith('.py') && content.length > 1) files.push({ name, content });
+    }
+    if (files.length) return files;
   }
   // 单文件：fenced 代码块优先，否则整段文本
   const fence = text.match(/```[\w]*\n([\s\S]*?)```/);
