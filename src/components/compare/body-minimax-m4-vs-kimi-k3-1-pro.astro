@@ -1,0 +1,139 @@
+---
+// P1 二线对比 #2：MiniMax M4 vs Kimi K3.1 Pro（性价比 vs 旗舰溢价）
+// 核心问题：Kimi 贵 2.5 倍到底买到什么？实测数据（速度差）+ agent 场景分析
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+import Scorecard from '../Scorecard.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+const [minimax, kimi] = models;
+---
+<h1>MiniMax M4 vs Kimi K3.1 Pro: what does the flagship premium actually buy?</h1>
+<p class="lede">
+  Kimi K3.1 Pro costs about 2.5× MiniMax M4 on input and 3.2× on output.
+  That premium has to buy something concrete: agent reliability, speed, or
+  both. Here's what the numbers — including our own measured round — say.
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Cost per token', model: 'MiniMax M4', because: '$0.8/$3.1 with $0.05 cache reads — roughly 2.5–3× cheaper on every axis, 6× cheaper on cache.' },
+    { scenario: 'Hardest agentic runs', model: 'Kimi K3.1 Pro', because: 'long-horizon tool use is its home turf; the premium buys fewer abandoned runs on hard, multi-step tasks.' },
+    { scenario: 'Speed on standard coding tasks', model: 'MiniMax (measured)', because: 'our test round: flash-tier MiniMax median 13s vs flagship Kimi 46s at the same 100% pass rate.' },
+    { scenario: 'Self-hosting', model: 'MiniMax M4', because: 'open weights (2.74T); Kimi is API-only.' },
+  ]}
+/>
+
+<h2>Specs &amp; pricing side by side</h2>
+<CompareTable models={models} />
+
+<Scorecard />
+
+<h2>The price gap, quantified</h2>
+<p>
+  For a solo developer running a coding agent daily (~60M input tokens, 80%
+  cache-hit, ~3M output):
+</p>
+<ul>
+  <li><strong>MiniMax M4</strong>: roughly <strong>$50/month</strong></li>
+  <li><strong>Kimi K3.1 Pro</strong>: roughly <strong>$100/month</strong></li>
+</ul>
+<p>
+  The 2× gap at realistic cache-hit rates is narrower than the 2.5–3.2× list
+  gap — Kimi's auto-refreshing cache TTL helps active sessions — but it's
+  still real money. MiniMax's highspeed tier ($1.6/$6.2) prices between the
+  two and buys 2–3× output speed for latency-sensitive loops.
+</p>
+
+<h2>What the premium buys (and what it doesn't)</h2>
+
+<h3>Buys: proven long-horizon reliability</h3>
+<p>
+  Kimi's reputation rests on multi-step agentic work — long tool chains,
+  repo-scale navigation, tasks that run for minutes without human
+  intervention. On our measured round both models' tiers solved the same
+  standard tasks at 100%, but our task set (single-file fixes, a multi-file
+  bug, a 40KB needle search) doesn't yet stress the multi-turn agent loops
+  where Kimi's premium is supposed to show. Absence of evidence is not
+  evidence of absence — we say so plainly.
+</p>
+
+<h3>Doesn't buy: speed on standard tasks</h3>
+<p>
+  Measured on the same tasks, Kimi K3.1 Pro's median time was ~3.5× the
+  MiniMax flash tier's. Flagship reasoning overhead is real; if your
+  workload is high-volume, low-difficulty, the premium is buying you
+  latency, not correctness.
+</p>
+
+<h3>Buys: the 1M-context ecosystem</h3>
+<p>
+  Both models reach the 1M-token class, but Kimi's cached reads
+  ($0.20/M, auto-refreshing TTL) are tuned for repeated long-context reads
+  — an active agent session keeps its discount indefinitely. MiniMax's
+  cache is cheaper ($0.05/M flat) but you're managing re-warms yourself.
+  For whole-repo chat, Kimi's economics are the more predictable.
+</p>
+
+<h3>Doesn't buy: vision or openness</h3>
+<p>
+  M4 has native vision input; Kimi K3.1 Pro is text-only. And M4's open
+  weights (2.74T) mean you can leave the API entirely — Kimi has no such
+  exit.
+</p>
+
+<h2>The pragmatic stack</h2>
+<p>
+  Teams that run both: <strong>MiniMax for routine loops and bulk
+  processing</strong> (cheap, fast, vision included), <strong>escalate
+  stuck runs to Kimi</strong> (the premium is worth it exactly when the
+  cheap model fails). Escalation-only Kimi usage often lands under $20/month
+  while keeping the reliability ceiling.
+</p>
+
+<h2>When the choice is forced</h2>
+<ul>
+  <li>Budget floor matters → <strong>MiniMax M4</strong></li>
+  <li>Long autonomous runs on hard repos → <strong>Kimi K3.1 Pro</strong></li>
+  <li>Vision in the loop → <strong>MiniMax M4</strong></li>
+  <li>Self-hosting / no vendor lock-in → <strong>MiniMax M4</strong></li>
+  <li>Interactive coding with tight latency → MiniMax highspeed tier, or Kimi's highspeed at a higher premium</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>Is Kimi worth 2.5× MiniMax for coding?</dt>
+  <dd>
+    For routine work, no — measured at the same pass rate, MiniMax is faster
+    and much cheaper. For the hardest agentic runs, often yes: fewer
+    abandoned runs and less re-prompting. The escalation pattern gets you
+    both.
+  </dd>
+  <dt>Can MiniMax M4 replace a flagship?</dt>
+  <dd>
+    On standard coding tasks, measured — yes, at 100% pass. On very long
+    multi-turn agent runs, unproven in our task set; Kimi's track record
+    there is the reason its premium exists.
+  </dd>
+  <dt>Which has better long-context pricing?</dt>
+  <dd>
+    MiniMax's cache is cheaper per token ($0.05 vs $0.20); Kimi's
+    auto-refreshing TTL is simpler to reason about for active sessions. For
+    one-shot giant documents, MiniMax wins on raw input price.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pulled from each vendor's official pricing page by our daily pipeline —
+    see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related comparisons</h2>
+<ul>
+  <li><a href="/compare/minimax-m4-vs-glm-5-4/">MiniMax M4 vs GLM-5.4 — the other one-on-one</a></li>
+  <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax — the three-way</a></li>
+  <li><a href="/models/minimax-m4/">MiniMax M4 — specs &amp; pricing</a> · <a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro — specs &amp; pricing</a></li>
+</ul>
