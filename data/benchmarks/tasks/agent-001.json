@@ -1,0 +1,22 @@
+{
+  "taskId": "agent-001",
+  "tier": "agent-multiturn",
+  "title": "Debug failing tests via multi-turn feedback loop",
+  "language": "python",
+  "difficulty": "hard",
+  "rationale": "真正的 agent 场景：模型只拿到测试失败摘要（不看到代码），必须推断修复方向、提交、再看新一轮失败输出、迭代。多轮自我修正能力——旗舰与 flash 的分水岭题。预期通过率 30-70%",
+  "kind": "agent-loop",
+  "params": {
+    "maxTurns": 4,
+    "targetFile": "processor.py"
+  },
+  "setup": {
+    "files": {
+      "processor.py": "def process_orders(orders, tax_rate=0.0):\n    \"\"\"Orders: list of dicts with 'qty' (int) and 'price' (float).\n    Returns dict with 'total' (sum qty*price*(1+tax_rate)) and 'count'.\n    Invalid orders (qty<=0 or price<0) are skipped.\n    Rounds total to 2 decimals.\n    \"\"\"\n    total = 0\n    count = 0\n    for o in orders:\n        total += o['qty'] * o['price'] * (1 + tax_rate)\n        count += 1\n    return {'total': round(total, 2), 'count': count}\n",
+      "test_processor.py": "from processor import process_orders\n\ndef test_basic():\n    r = process_orders([{'qty': 2, 'price': 10.0}, {'qty': 1, 'price': 5.0}])\n    assert r == {'total': 25.0, 'count': 2}\n\ndef test_tax():\n    r = process_orders([{'qty': 2, 'price': 10.0}], tax_rate=0.1)\n    assert r['total'] == 22.0\n\ndef test_skips_invalid():\n    r = process_orders([{'qty': 0, 'price': 10.0}, {'qty': 2, 'price': -1.0}, {'qty': 1, 'price': 3.0}])\n    assert r == {'total': 3.0, 'count': 1}\n\ndef test_empty():\n    assert process_orders([]) == {'total': 0, 'count': 0}\n\ndef test_rounding():\n    r = process_orders([{'qty': 3, 'price': 0.1}], tax_rate=0.1)\n    assert r['total'] == 0.33\n"
+    }
+  },
+  "systemPrompt": "You are fixing a Python module. You cannot see the test file. Each turn you get: (1) current pytest failure summary, (2) your last submission if any. Reply with the FULL corrected content of processor.py in a ```python code block, nothing else. You have {maxTurns} turns.",
+  "notes": "3 个 bug：无效订单没跳过、空列表 round(0,2)=0 但 count=0 应该没问题——实际 bug 是 skip 逻辑 + 税率应用到无效订单。第 1 轮失败摘要足以推断第 1 个 bug，第 2 个 bug 需要 2-3 轮。",
+  "verify": "python -m pytest test_processor.py -q"
+}

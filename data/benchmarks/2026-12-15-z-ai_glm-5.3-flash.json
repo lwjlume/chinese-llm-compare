@@ -3,36 +3,79 @@
   "model": "z-ai/glm-5.3-flash",
   "tasks": [
     {
+      "taskId": "agent-001",
+      "tier": "agent-multiturn",
+      "passRate": 0,
+      "attempts": [
+        {
+          "pass": false,
+          "error": "Cannot read properties of undefined (reading 'split')",
+          "seconds": 0
+        },
+        {
+          "pass": false,
+          "error": "Cannot read properties of undefined (reading 'split')",
+          "seconds": 0
+        },
+        {
+          "pass": false,
+          "error": "Cannot read properties of undefined (reading 'split')",
+          "seconds": 0
+        }
+      ]
+    },
+    {
       "taskId": "context-001",
       "tier": "long-context",
       "passRate": 1,
       "attempts": [
         {
           "pass": true,
-          "seconds": 3,
+          "seconds": 6,
           "tokens": {
-            "in": 15532,
-            "out": 168
+            "prompt_tokens": 15532,
+            "completion_tokens": 159,
+            "total_tokens": 15691,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 120
+            }
           },
           "log": ".                                                                        [100%]\r\n",
           "output": "```python\nRATE_LIMITS = {\n    \"/api/v1/users\": 100,\n    \"/api/v1/orders\": 250,\n    \"/api/v1/search\": 40,\n}\n```"
         },
         {
           "pass": true,
-          "seconds": 4,
+          "seconds": 13,
           "tokens": {
-            "in": 15532,
-            "out": 158
+            "prompt_tokens": 15532,
+            "completion_tokens": 159,
+            "total_tokens": 15691,
+            "prompt_tokens_details": {
+              "cached_tokens": 14976
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 118
+            }
           },
           "log": ".                                                                        [100%]\r\n",
           "output": "```python\nRATE_LIMITS = {\n    \"/api/v1/users\": 100,\n    \"/api/v1/orders\": 250,\n    \"/api/v1/search\": 40,\n}\n```"
         },
         {
           "pass": true,
-          "seconds": 3,
+          "seconds": 5,
           "tokens": {
-            "in": 15532,
-            "out": 158
+            "prompt_tokens": 15532,
+            "completion_tokens": 159,
+            "total_tokens": 15691,
+            "prompt_tokens_details": {
+              "cached_tokens": 14976
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 118
+            }
           },
           "log": ".                                                                        [100%]\r\n",
           "output": "```python\nRATE_LIMITS = {\n    \"/api/v1/users\": 100,\n    \"/api/v1/orders\": 250,\n    \"/api/v1/search\": 40,\n}\n```"
@@ -46,33 +89,54 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 18,
+          "seconds": 79,
           "tokens": {
-            "in": 306,
-            "out": 1028
+            "prompt_tokens": 306,
+            "completion_tokens": 1101,
+            "total_tokens": 1407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 938
+            }
           },
           "log": "...                                                                      [100%]\r\n",
-          "output": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache.move_to_end(key)\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n```"
+          "output": "```python\n# lru.py\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self._data = OrderedDict()  # front = least recently used\n\n    def get(self, key):\n        if key not in self._data:\n            return -1\n        self._data.move_to_end(key)  # mark as most recently used\n        return self._data[key]\n\n    def put(self, key, value) -> None:\n        if key in self._data:\n            self._data.move_to_end(key)\n        self._data[key] = value\n        if len(self._data) > self.capacity:\n            self._data.popitem(last=False)  # evict least recently used\n```"
         },
         {
           "pass": true,
-          "seconds": 26,
+          "seconds": 49,
           "tokens": {
-            "in": 306,
-            "out": 1768
+            "prompt_tokens": 306,
+            "completion_tokens": 2243,
+            "total_tokens": 2549,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2025
+            }
           },
           "log": "...                                                                      [100%]\r\n",
-          "output": "```python\nclass _Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key=None, value=None):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity = capacity\n        self._map = {}\n        self._head = _Node()  # sentinel: most-recent side\n        self._tail = _Node()  # sentinel: least-recent side\n        self._head.next = self._tail\n        self._tail.prev = self._head\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_front(self, node):\n        node.next = self._head.next\n        node.prev = self._head\n        self._head.next.prev = node\n        self._head.next = node\n\n    def get(self, key):\n        node = self._map.get(key)\n        if node is None:\n            return -1\n        self._remove(node)\n        self._add_front(node)\n        return node.value\n\n    def put(self, key, value):\n        node = self._map.get(key)\n        if node is not None:\n            node.value = value\n            self._remove(node)\n            self._add_front(node)\n            return\n        if len(self._map) >= self.capacity:\n            lru = self._tail.prev\n            self._remove(lru)\n            del self._map[lru.key]\n        node = _Node(key, value)\n        self._map[key] = node\n        self._add_front(node)\n```"
+          "output": "```python\n\"\"\"LRU cache with O(1) get and put, backed by an OrderedDict.\"\"\"\n\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n        self.capacity = capacity\n        self._data = OrderedDict()  # front = least recently used, back = most recent\n\n    def get(self, key):\n        \"\"\"Return value for key, or -1 on miss. Marks key as most recently used.\"\"\"\n        if key not in self._data:\n            return -1\n        self._data.move_to_end(key)\n        return self._data[key]\n\n    def put(self, key, value):\n        \"\"\"Insert or update key as most recently used; evict LRU entry if over capacity.\"\"\"\n        if key in self._data:\n            self._data.move_to_end(key)\n        self._data[key] = value\n        if len(self._data) > self.capacity:\n            self._data.popitem(last=False)\n```"
         },
         {
           "pass": true,
-          "seconds": 52,
+          "seconds": 60,
           "tokens": {
-            "in": 306,
-            "out": 3018
+            "prompt_tokens": 306,
+            "completion_tokens": 3328,
+            "total_tokens": 3634,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2918
+            }
           },
           "log": "...                                                                      [100%]\r\n",
-          "output": "```python\n\"\"\"LRU cache with O(1) get and put.\n\nBacked by collections.OrderedDict, which pairs a hash map with a doubly\nlinked list, so move_to_end() and popitem(last=False) are both O(1).\n\"\"\"\n\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int) -> None:\n        if capacity < 0:\n            raise ValueError(\"capacity must be non-negative\")\n        self.capacity = capacity\n        self._data: OrderedDict = OrderedDict()  # least recent -> most recent\n\n    def get(self, key):\n        \"\"\"Return the value for key, or -1 if absent. O(1).\"\"\"\n        if key not in self._data:\n            return -1\n        self._data.move_to_end(key)  # mark as most recently used\n        return self._data[key]\n\n    def put(self, key, value) -> None:\n        \"\"\"Insert or update key, evicting the LRU entry if over capacity. O(1).\"\"\"\n        if key in self._data:\n            self._data.move_to_end(key)\n        self._data[key] = value\n        if len(self._data) > self.capacity:\n            self._data.popitem(last=False)  # evict least recently used\n```"
+          "output": "```python\n\"\"\"LRU cache with O(1) get and put (hash map + doubly linked list).\"\"\"\n\n\nclass _Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key=None, value=None):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity = capacity\n        self._map = {}       # key -> _Node\n        self._head = _Node() # sentinel; head.next is most recently used\n        self._tail = _Node() # sentinel; tail.prev is least recently used\n        self._head.next = self._tail\n        self._tail.prev = self._head\n\n    def _unlink(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _link_front(self, node):\n        first = self._head.next\n        node.prev = self._head\n        node.next = first\n        self._head.next = node\n        first.prev = node\n\n    def get(self, key):\n        node = self._map.get(key)\n        if node is None:\n            return -1\n        self._unlink(node)\n        self._link_front(node)\n        return node.value\n\n    def put(self, key, value):\n        node = self._map.get(key)\n        if node is not None:\n            node.value = value\n            self._unlink(node)\n            self._link_front(node)\n            return\n        node = _Node(key, value)\n        self._map[key] = node\n        self._link_front(node)\n        if len(self._map) > self.capacity:\n            lru = self._tail.prev\n            self._unlink(lru)\n            del self._map[lru.key]\n```"
         }
       ]
     },
@@ -83,30 +147,51 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 8,
+          "seconds": 22,
           "tokens": {
-            "in": 219,
-            "out": 536
+            "prompt_tokens": 219,
+            "completion_tokens": 546,
+            "total_tokens": 765,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 470
+            }
           },
           "log": "..                                                                       [100%]\r\n",
           "output": "```python\ndef paginate(items, page, per_page=20):\n    \"\"\"Return (page_items, total_pages).\"\"\"\n    total_pages = (len(items) + per_page - 1) // per_page\n    start = (page - 1) * per_page\n    end = start + per_page\n    return items[start:end], total_pages\n```"
         },
         {
           "pass": true,
-          "seconds": 9,
+          "seconds": 16,
           "tokens": {
-            "in": 219,
-            "out": 569
+            "prompt_tokens": 219,
+            "completion_tokens": 550,
+            "total_tokens": 769,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 476
+            }
           },
           "log": "..                                                                       [100%]\r\n",
           "output": "```python\ndef paginate(items, page, per_page=20):\n    \"\"\"Return (page_items, total_pages).\"\"\"\n    total_pages = (len(items) + per_page - 1) // per_page\n    start = (page - 1) * per_page\n    end = start + per_page\n    return items[start:end], total_pages\n```"
         },
         {
           "pass": true,
-          "seconds": 8,
+          "seconds": 25,
           "tokens": {
-            "in": 219,
-            "out": 516
+            "prompt_tokens": 219,
+            "completion_tokens": 565,
+            "total_tokens": 784,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 488
+            }
           },
           "log": "..                                                                       [100%]\r\n",
           "output": "```python\ndef paginate(items, page, per_page=20):\n    \"\"\"Return (page_items, total_pages).\"\"\"\n    total_pages = (len(items) + per_page - 1) // per_page\n    start = (page - 1) * per_page\n    end = start + per_page\n    return items[start:end], total_pages\n```"
@@ -120,81 +205,119 @@
       "attempts": [
         {
           "pass": true,
-          "seconds": 23,
+          "seconds": 44,
           "tokens": {
-            "in": 237,
-            "out": 1583
+            "prompt_tokens": 237,
+            "completion_tokens": 2626,
+            "total_tokens": 2863,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2426
+            }
           },
           "log": ".                                                                        [100%]\r\n",
-          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def _fetch_one(session, semaphore, url):\n    \"\"\"Fetch a single URL and return (url, status_code); -1 on any failure.\"\"\"\n    async with semaphore:\n        try:\n            async with session.get(url) as resp:\n                await resp.read()\n                return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 at a time), return list of (url, status_code).\"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n    async with aiohttp.ClientSession(timeout=timeout) as session:\n        tasks = [asyncio.create_task(_fetch_one(session, semaphore, url)) for url in urls]\n        return await asyncio.gather(*tasks)\n```"
+          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def _fetch_one(session, semaphore, url):\n    \"\"\"Fetch a single URL; return (url, status_code), or (url, -1) on any failure.\"\"\"\n    async with semaphore:\n        try:\n            async with session.get(\n                url, timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n            ) as resp:\n                await resp.read()\n                return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 simultaneous), return list of (url, status_code).\"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    async with aiohttp.ClientSession() as session:\n        tasks = [_fetch_one(session, semaphore, url) for url in urls]\n        return await asyncio.gather(*tasks)\n```"
         },
         {
           "pass": true,
-          "seconds": 91,
+          "seconds": 40,
           "tokens": {
-            "in": 237,
-            "out": 1833
+            "prompt_tokens": 237,
+            "completion_tokens": 1826,
+            "total_tokens": 2063,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1595
+            }
           },
           "log": ".                                                                        [100%]\r\n",
-          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def _fetch_one(session, semaphore, url):\n    \"\"\"Fetch a single URL; return (url, status_code), or (url, -1) on any failure.\"\"\"\n    async with semaphore:\n        try:\n            async with session.get(url) as resp:\n                await resp.read()\n                return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 simultaneous), return list of (url, status_code).\"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n    async with aiohttp.ClientSession(timeout=timeout) as session:\n        results = await asyncio.gather(\n            *(_fetch_one(session, semaphore, url) for url in urls)\n        )\n    return results\n```"
+          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def _fetch_one(session, url, semaphore):\n    \"\"\"Fetch a single URL; return (url, status_code), or (url, -1) on any failure.\"\"\"\n    async with semaphore:\n        try:\n            async with session.get(url) as resp:\n                await resp.read()\n                return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 simultaneous requests).\n\n    Returns a list of (url, status_code) tuples in the same order as the\n    input; the status code is -1 for any URL that fails to fetch.\n    \"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n    async with aiohttp.ClientSession(timeout=timeout) as session:\n        tasks = [_fetch_one(session, url, semaphore) for url in urls]\n        return list(await asyncio.gather(*tasks))\n```"
         },
         {
           "pass": true,
-          "seconds": 27,
+          "seconds": 149,
           "tokens": {
-            "in": 237,
-            "out": 1674
+            "prompt_tokens": 237,
+            "completion_tokens": 1699,
+            "total_tokens": 1936,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1509
+            }
           },
           "log": ".                                                                        [100%]\r\n",
-          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def _fetch_one(session, semaphore, url):\n    \"\"\"Fetch one URL, returning (url, status_code), or (url, -1) on any failure.\"\"\"\n    async with semaphore:\n        try:\n            async with session.get(url) as resp:\n                await resp.read()\n                return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 at a time), return list of (url, status_code).\"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n    async with aiohttp.ClientSession(timeout=timeout) as session:\n        tasks = [_fetch_one(session, semaphore, url) for url in urls]\n        return await asyncio.gather(*tasks)\n```"
+          "output": "```python\nimport asyncio\n\nimport aiohttp\n\nMAX_CONCURRENT_REQUESTS = 10\nREQUEST_TIMEOUT_SECONDS = 5\n\n\nasync def fetch_all_async(urls):\n    \"\"\"Fetch all URLs concurrently (max 10 simultaneous requests).\n\n    Returns a list of (url, status_code) tuples in the same order as the\n    input; any failed request yields a status code of -1.\n    \"\"\"\n    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)\n    timeout = aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS)\n\n    async def fetch_one(session, url):\n        try:\n            async with semaphore:\n                async with session.get(url, timeout=timeout) as resp:\n                    return (url, resp.status)\n        except Exception:\n            return (url, -1)\n\n    async with aiohttp.ClientSession() as session:\n        return await asyncio.gather(*(fetch_one(session, url) for url in urls))\n```"
         }
       ]
     },
     {
       "taskId": "repo-001",
       "tier": "repo-multistep",
-      "passRate": 1,
+      "passRate": 0.6666666666666666,
       "attempts": [
         {
           "pass": true,
-          "seconds": 19,
+          "seconds": 22,
           "tokens": {
-            "in": 669,
-            "out": 703
+            "prompt_tokens": 669,
+            "completion_tokens": 1105,
+            "total_tokens": 1774,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1002
+            }
           },
           "log": "...                                                                      [100%]\r\n",
-          "output": "--- client.py ---\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = burst size (= requests_per_minute)\n        # refill_per_sec = steady per-second drip (requests_per_minute / 60)\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)"
+          "output": "--- client.py ---\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = burst size (per-minute allowance); refill drips at rpm/60 per second\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)"
+        },
+        {
+          "pass": false,
+          "seconds": 29,
+          "tokens": {
+            "prompt_tokens": 669,
+            "completion_tokens": 1363,
+            "total_tokens": 2032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1127
+            }
+          },
+          "log": "est_rate_limit.py:1: in <module>\r\n    from client import ApiClient\r\nE     File \"C:\\Users\\LWJ\\AppData\\Local\\Temp\\scorecard-4aJYBI\\client.py\", line 1\r\nE       ```python\r\nE       ^\r\nE   SyntaxError: invalid syntax\r\n=========================== short test summary info ===========================\r\nERROR test_rate_limit.py\r\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\r\n",
+          "output": "--- client.py ---\n```python\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = 突发上限（= requests_per_minute）；\n        # refill_per_sec = requests_per_minute / 60（每秒稳定滴流）\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)\n```\n\nlimiter.py is correct as-is (a standard token bucket), so it is unchanged. The bug was solely in how `ApiClient` constructed it: it passed `capacity=requests_per_minute * 60` and `refill_per_sec=requests_per_minute`, which with rpm=60 gave a 3600-token bucket refilling at 60/s. The fix passes `capacity=requests_per_minute` (burst of 60) and `refill_per_sec=rpm/60` (1 token/s), which satisfies all three tests without any test modifications."
         },
         {
           "pass": true,
-          "seconds": 17,
+          "seconds": 37,
           "tokens": {
-            "in": 669,
-            "out": 1154
+            "prompt_tokens": 669,
+            "completion_tokens": 1163,
+            "total_tokens": 1832,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1054
+            }
           },
           "log": "...                                                                      [100%]\r\n",
-          "output": "--- client.py ---\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = burst size = requests_per_minute\n        # refill_per_sec = requests_per_minute / 60 (steady per-second drip)\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)"
-        },
-        {
-          "pass": true,
-          "seconds": 17,
-          "tokens": {
-            "in": 669,
-            "out": 1185
-          },
-          "log": "...                                                                      [100%]\r\n",
-          "output": "--- client.py ---\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = burst size (= requests_per_minute);\n        # refill drips steadily at requests_per_minute / 60 tokens per second\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)"
+          "output": "--- client.py ---\nimport limiter\n\nclass ApiClient:\n    def __init__(self, requests_per_minute: int):\n        # capacity = burst size (= requests_per_minute);\n        # refill drips at requests_per_minute / 60 tokens per second\n        self.limiter = limiter.RateLimiter(\n            capacity=requests_per_minute,\n            refill_per_sec=requests_per_minute / 60,\n        )\n\n    def call(self, now: float) -> bool:\n        return self.limiter.allow(1, now)"
         }
       ]
     }
   ],
   "summary": {
-    "passRate": 1,
-    "medianSeconds": 17,
-    "costUsd": 0.0157,
-    "totalTokens": {
-      "in": 50889,
-      "out": 16051
-    }
+    "passRate": 0.7777777777777778,
+    "medianSeconds": 37,
+    "costUsd": null
   }
 }

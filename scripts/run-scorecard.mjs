@@ -176,6 +176,91 @@ function buildPrompt(task) {
     .join('\n')}`;
 }
 
+/**
+ * agent-loop 任务：模型看不到测试文件，只拿到 pytest 失败摘要。
+ * 循环：提交代码 → 跑测试 → 通过则结束；失败则把摘要喂回去，最多 maxTurns 轮。
+ * 返回 { pass, seconds, tokens, log, output }（output 含轮次历史，供诊断）。
+ */
+async function runAgentLoop(model, task) {
+  const t0 = Date.now();
+  const maxTurns = task.params?.maxTurns ?? 4;
+  const targetFile = task.params?.targetFile;
+  if (!targetFile) throw new Error('agent-loop 任务缺 params.targetFile');
+
+  const messages = [
+    {
+      role: 'user',
+      content: (task.systemPrompt ?? '').replaceAll('{maxTurns}', String(maxTurns)) +
+        '\n\nFirst failure summary will follow in the next message.',
+    },
+  ];
+
+  let tokensTotal = { in: 0, out: 0 };
+  let history = [];
+  let lastLog = '';
+  let pass = false;
+  let turn = 0;
+
+  // 临时目录：每轮重跑测试
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'scorecard-agent-'));
+  try {
+    for (const [name, content] of Object.entries(task.setup?.files ?? {})) {
+      await writeFile(path.join(dir, name), content, 'utf-8');
+    }
+
+    for (turn = 1; turn <= maxTurns; turn++) {
+      // 第 1 轮给初始失败摘要；后续轮给最新摘要
+      const feedback = await runPytest(dir, task);
+      if (feedback.pass) { pass = true; break; } // 当前代码已通过（第 1 轮直接过 = 无需修复？不会发生：初始代码必失败）
+
+      messages.push({ role: 'user', content: `Failure summary (turn ${turn}/${maxTurns}):\n\n${feedback.log}` });
+      const { content, usage } = await chat(model, messages);
+      tokensTotal.in += usage.prompt_tokens;
+      tokensTotal.out += usage.completion_tokens;
+      messages.push({ role: 'assistant', content });
+      history.push(`[turn ${turn}] ${content.slice(0, 500)}`);
+
+      // 提交并验证
+      const files = parseSubmission(content);
+      let wrote = false;
+      for (const { name, content: code } of files) {
+        const target = name === '__single__' ? targetFile : name;
+        if (target === targetFile || target.endsWith('.py')) {
+          await writeFile(path.join(dir, target), code, 'utf-8');
+          wrote = true;
+        }
+      }
+      if (!wrote) { lastLog = 'no valid python file in submission'; continue; }
+      lastLog = feedback.log.slice(-400);
+    }
+    // maxTurns 用尽后最后验一次（循环内 break 时已是 pass）
+    if (!pass && turn > maxTurns) {
+      const final = await runPytest(dir, task);
+      pass = final.pass;
+      lastLog = final.log.slice(-400);
+    }
+  } finally {
+    // 临时目录留给 OS 清理（避免 async 清理竞态）
+  }
+
+  return {
+    pass, seconds: Math.round((Date.now() - t0) / 1000),
+    tokens: tokensTotal, log: pass ? 'agent-loop pass' : lastLog,
+    output: `TURNS=${turn} PASS=${pass}\n${history.join('\n').slice(0, 3500)}`,
+  };
+}
+
+/** 在目录里跑任务的 pytest，返回 { pass, log } */
+async function runPytest(dir, task) {
+  const testFile = path.basename(task.verify.split(' ').pop());
+  try {
+    const { stdout } = await execFileP('python', ['-m', 'pytest', testFile, '-q'], { cwd: dir, timeout: 30000 });
+    return { pass: !stdout.includes('failed'), log: stdout.slice(-1200) };
+  } catch (err) {
+    return { pass: false, log: (err.stdout || err.message).slice(-1200) };
+  }
+}
+
 async function main() {
   const taskFiles = (await readdir(TASKS_DIR)).filter(f => f.endsWith('.json'));
   const tasks = await Promise.all(taskFiles.map(f => readFile(path.join(TASKS_DIR, f), 'utf-8').then(JSON.parse)));
@@ -188,15 +273,24 @@ async function main() {
       for (let i = 0; i < ROUNDS; i++) {
         const t0 = Date.now();
         try {
-          const { content, usage } = await chat(model, [
-            { role: 'user', content: buildPrompt(task) },
-          ]);
-          const v = await verify(task, content);
+          let result;
+          if (task.kind === 'agent-loop') {
+            result = await runAgentLoop(model, task);
+          } else {
+            const { content, usage } = await chat(model, [
+              { role: 'user', content: buildPrompt(task) },
+            ]);
+            const v = await verify(task, content);
+            result = {
+              pass: v.pass, seconds: Math.round((Date.now() - t0) / 1000),
+              tokens: usage, log: v.log, output: content.slice(0, 4000),
+            };
+          }
           attempts.push({
-            pass: v.pass, seconds: Math.round((Date.now() - t0) / 1000),
-            tokens: { in: usage.prompt_tokens, out: usage.completion_tokens }, log: v.log,
+            pass: result.pass, seconds: result.seconds,
+            tokens: result.tokens, log: result.log,
             // 存模型实际产出的代码（截断 4KB）——失败诊断和"应试行为"分析靠它
-            output: content.slice(0, 4000),
+            output: result.output,
           });
         } catch (err) {
           attempts.push({ pass: false, error: err.message.slice(0, 200), seconds: Math.round((Date.now() - t0) / 1000) });
