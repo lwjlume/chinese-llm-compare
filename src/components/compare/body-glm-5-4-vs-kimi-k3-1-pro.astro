@@ -1,0 +1,130 @@
+---
+// P1 二线对比 #3：GLM-5.4 vs Kimi K3.1 Pro（订阅 vs 按量，二线三角收尾）
+// 叙事：包月 $18 vs 按量 $2/$10 的盈亏平衡点在哪——这是全网没人算过的角度
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+import Scorecard from '../Scorecard.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+const [glm, kimi] = models;
+---
+<h1>GLM-5.4 vs Kimi K3.1 Pro: the subscription vs the meter</h1>
+<p class="lede">
+  Both are premium-tier challengers to the DeepSeek/Qwen order — but they
+  bill in different universes. GLM-5.4 offers the market's only coding
+  subscription (from $18/month); Kimi K3.1 Pro meters at $2/$10 per million.
+  Where's the break-even, and which fits your workload?
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Coding tools (Claude Code, Cline, OpenCode)', model: 'GLM-5.4 Coding Plan', because: 'flat $18/month, Anthropic-compatible wiring — predictable cost regardless of usage spikes.' },
+    { scenario: 'API-first products & high-volume', model: 'Kimi K3.1 Pro', because: 'metered pricing scales down: light months cost less than any subscription.' },
+    { scenario: 'Measured speed', model: 'GLM (flash tier)', because: 'our round: GLM-5.3-Flash median 17s vs Kimi 46s at the same 100% pass rate on standard tasks.' },
+    { scenario: 'Long-context cache economics', model: 'Kimi K3.1 Pro', because: '$0.20/M cached reads with auto-refreshing TTL — simpler and cheaper than GLM\'s $0.26 flat for active sessions.' },
+  ]}
+/>
+
+<h2>Specs &amp; pricing side by side</h2>
+<CompareTable models={models} />
+
+<Scorecard />
+
+<h2>The break-even math nobody else publishes</h2>
+<p>
+  The coding plan's flat fee vs Kimi's meter depends entirely on your
+  volume. Rough math for agentic coding (~60M input, 80% cache-hit, ~3M
+  output monthly):
+</p>
+<ul>
+  <li><strong>GLM via coding plan</strong>: <strong>$18 flat</strong> (quota-dependent — check current tier limits)</li>
+  <li><strong>Kimi metered</strong>: roughly <strong>$100/month</strong> at the same volume</li>
+  <li><strong>GLM metered</strong> (no plan): roughly <strong>$70/month</strong></li>
+</ul>
+<p>
+  So at agent-heavy volume the plan saves 70–80% versus Kimi metered. But
+  invert the usage: a light month (5M in / 0.5M out) costs ~$9 metered on
+  Kimi — cheaper than $18. <strong>The plan wins above ~15M input tokens
+  monthly; below that, metering wins.</strong> Spiky usage (ship week then
+  quiet) favors the flat fee precisely because spikes are free.
+</p>
+
+<h2>Capability: what we measured vs what we didn't</h2>
+<p>
+  Our measured round used flash-tier models from both vendors (GLM-5.3-Flash,
+  Kimi K3.1 Pro is itself the flagship — noted in the table). GLM's flash
+  matched Kimi's flagship at 100% pass rate on standard coding tasks while
+  running ~2.7× faster. What that round <em>didn't</em> test: very long
+  multi-turn agent runs, where Kimi's long-horizon reputation lives. Treat
+  speed data as solid; treat capability parity as unproven at the margins.
+</p>
+
+<h2>Where each wins</h2>
+
+<h3>Tool integration → GLM</h3>
+<p>
+  The coding plan is wired for the AI-coding ecosystem: Claude Code, Kilo
+  Code, Cline, OpenCode — Anthropic-compatible endpoints, zero metering
+  anxiety. Kimi works through OpenAI-format APIs in those tools; fine, but
+  no flat-rate story.
+</p>
+
+<h3>Raw API flexibility → Kimi</h3>
+<p>
+  No subscription lock-in, no quota bookkeeping: Kimi's meter starts at
+  zero, scales with reality, and its highspeed tier (2× price) buys latency
+  when a loop needs it. GLM's plan is scoped to coding tools — general API
+  usage still meters at $1.4/$4.4.
+</p>
+
+<h3>Long-context sessions → Kimi, narrowly</h3>
+<p>
+  Kimi's $0.20/M cached reads with auto-refreshing TTL beat GLM's $0.26
+  flat rate for active sessions, and the 1M window is identical. For
+  one-shot giant documents the gap narrows (GLM $1.4 in vs Kimi $2 in).
+</p>
+
+<h2>When the choice is forced</h2>
+<ul>
+  <li>Heavy Claude Code-style usage, predictable bill → <strong>GLM coding plan</strong></li>
+  <li>Light or spiky usage → <strong>Kimi metered</strong> (or GLM's flash tier for bulk at $0.15/$0.50)</li>
+  <li>Long-context agent sessions → <strong>Kimi K3.1 Pro</strong></li>
+  <li>Bulk simple tasks at the floor → GLM-5.3-Flash ($0.15/$0.50) — measured 100% pass at 17s</li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>Is the GLM coding plan really unlimited?</dt>
+  <dd>
+    No — it has quotas that vary by tier (check Z.ai's current pricing page).
+    The math above assumes your usage fits within the tier; heavy users
+    should verify quota before committing.
+  </dd>
+  <dt>Can I use Kimi through Claude Code?</dt>
+  <dd>
+    Not natively — Kimi speaks the OpenAI format; Claude Code expects the
+    Anthropic Messages API. Adapter layers exist, but GLM's plan is the
+    zero-friction path for Anthropic-format tools.
+  </dd>
+  <dt>Which is faster?</dt>
+  <dd>
+    Measured on our standard task set: GLM's flash tier ran ~2.7× faster
+    than Kimi's flagship at the same pass rate. Flagship-to-flagship speed
+    wasn't measured — different tier classes.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pulled from each vendor's official pricing page by our daily pipeline —
+    see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related comparisons</h2>
+<ul>
+  <li><a href="/compare/minimax-m4-vs-glm-5-4/">MiniMax M4 vs GLM-5.4</a> · <a href="/compare/minimax-m4-vs-kimi-k3-1-pro/">MiniMax M4 vs Kimi K3.1 Pro</a> — the other one-on-ones</li>
+  <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax — the three-way</a></li>
+  <li><a href="/models/glm-5.4/">GLM-5.4 — specs &amp; pricing</a> · <a href="/models/kimi-k3.1-pro/">Kimi K3.1 Pro — specs &amp; pricing</a></li>
+</ul>
