@@ -34,6 +34,11 @@ export async function getStaticPaths() {
       title: 'Kimi vs GLM vs MiniMax (2026): Beyond the Big Three',
       description: 'Kimi K3.1 Pro vs GLM-5.4 vs MiniMax M4: agent capability, coding-plan subscription, and the cheapest token rates in the Chinese model market. Updated daily.',
     },
+    'minimax-m4-vs-glm-5-4': {
+      ids: ['minimax-m4', 'glm-5.4'],
+      title: 'MiniMax M4 vs GLM-5.4 (2026): Value Disruptor vs Subscription Play',
+      description: 'MiniMax M4 vs GLM-5.4 head-to-head: open weights vs coding-plan subscription, $0.8/$3.1 vs $1.4/$4.4 pricing, our own test data, and which to pick per workload.',
+    },
   };
   const modelsDir = fileURLToPath(new URL('../../../data/models', import.meta.url));
   const files = (await readdir(modelsDir)).filter(f => f.endsWith('.json'));

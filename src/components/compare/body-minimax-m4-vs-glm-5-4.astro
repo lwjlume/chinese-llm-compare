@@ -1,0 +1,136 @@
+---
+// P1 二线对比 #1：MiniMax M4 vs GLM-5.4（一对一对决——二线里数据最全的两家）
+// 差异化叙事：开源权重 vs 包月订阅（两种"反 metering"路线的直接碰撞）
+// 实测节自动吃 Scorecard 组件（两家的 flash 兄弟都有数据）
+import CompareTable from '../CompareTable.astro';
+import Verdict from '../Verdict.astro';
+import Scorecard from '../Scorecard.astro';
+
+interface Props {
+  models: any[];
+}
+const { models } = Astro.props;
+const [minimax, glm] = models;
+---
+<h1>MiniMax M4 vs GLM-5.4: the open-weights flagship meets the subscription flagship</h1>
+<p class="lede">
+  The two most interesting challengers outside the DeepSeek/Qwen/Kimi trio, and
+  the two with the most radical answers to "I hate metered API bills":
+  MiniMax M4 lets you self-host (open weights), GLM-5.4 lets you subscribe
+  (coding plan from $18/mo). Compared on price, capability and philosophy.
+</p>
+
+<Verdict
+  picks={[
+    { scenario: 'Cheapest tokens', model: 'MiniMax M4', because: '$0.8 in / $3.1 out beats GLM-5.4\'s $1.4/$4.4 on both axes, with 6× cheaper cache reads ($0.05 vs $0.26).' },
+    { scenario: 'Flat monthly bill', model: 'GLM-5.4 Coding Plan', because: 'from $18/month for Claude Code-compatible use — M4 has no subscription option on the API side.' },
+    { scenario: 'Self-hosting / no lock-in', model: 'MiniMax M4', because: '2.74T open weights with official local-deploy guides; GLM flagship is API-only.' },
+    { scenario: 'Measured speed', model: 'MiniMax (flash tier)', because: 'our test round put M3.1-Flash at 13s median vs GLM-5.3-Flash at 17s, at the same 100% pass rate.' },
+  ]}
+/>
+
+<h2>Specs &amp; pricing side by side</h2>
+<CompareTable models={models} />
+
+<Scorecard />
+
+<h2>Two philosophies of escaping the meter</h2>
+<p>
+  Both vendors saw teams chafing at unpredictable token bills and built an
+  escape hatch — but in opposite directions:
+</p>
+<ul>
+  <li>
+    <strong>MiniMax: own the weights.</strong> M4 is a 2.74T-parameter
+    open-weights model with official self-hosting guides. Run it on your own
+    GPUs and per-token cost goes to zero (hardware and ops work aside). The
+    API remains the convenient path, and it's priced to undercut: cached
+    reads at $0.05/M are among the cheapest in the market.
+  </li>
+  <li>
+    <strong>Z.ai: own the relationship.</strong> The GLM coding plan wraps
+    GLM-5.4 in a flat monthly fee for AI-coding tools (Claude Code, Cline,
+    OpenCode and friends). No GPUs, no ops — just a predictable bill. The
+    trade: it's scoped to coding tools; raw API usage still meters.
+  </li>
+</ul>
+
+<h2>Where each one wins</h2>
+
+<h3>Raw API economics → MiniMax</h3>
+<p>
+  On pure list price M4 wins every column: input ($0.8 vs $1.4), output
+  ($3.1 vs $4.4), cache ($0.05 vs $0.26). Both offer cheaper escape tiers —
+  MiniMax's M3.1-Flash ($0.15/$0.6) vs Z.ai's GLM-5.3-Flash ($0.15/$0.50) —
+  and those two are nearly tied (our measured round had GLM's flash a hair
+  cheaper to run, MiniMax's faster). The M4-Highspeed tier (2× price for
+  2–3× output speed) has no GLM equivalent.
+</p>
+
+<h3>Coding-agent workflows → GLM (via the plan)</h3>
+<p>
+  The coding plan is the only subscription in the Chinese model market, and
+  it's wired for the tools developers actually use — Anthropic-compatible
+  endpoints for Claude Code-style clients. If your monthly agent spend is
+  $30+, the flat $18–whatever tier usually beats metering. MiniMax's answer
+  is speed (highspeed tier) and volume pricing, not a subscription.
+</p>
+
+<h3>Strategic control → MiniMax</h3>
+<p>
+  Self-hosting is the ultimate price control and privacy story: weights on
+  your hardware, no vendor that can re-price or deprecate on you. GLM-5.4's
+  model page publishes strong specs (1M context, 128K output) but the
+  flagship is API-only. If vendor risk keeps you up at night, M4 is the
+  only one of the two you can pin forever.
+</p>
+
+<h3>Vision → MiniMax</h3>
+<p>
+  M4 natively takes image input; GLM-5.4 is text-only (Z.ai sells vision as
+  separate models). UI-bug screenshots in the same conversation → M4.
+</p>
+
+<h2>When the choice is forced</h2>
+<ul>
+  <li>Lowest per-token bill → <strong>MiniMax M4</strong></li>
+  <li>Predictable monthly coding bill → <strong>GLM-5.4 Coding Plan</strong></li>
+  <li>Self-host / data never leaves your infra → <strong>MiniMax M4</strong> (open weights)</li>
+  <li>Vision in the same call → <strong>MiniMax M4</strong></li>
+  <li>Claude Code-style tooling with zero metering anxiety → <strong>GLM coding plan</strong></li>
+</ul>
+
+<h2>FAQ</h2>
+<dl class="faq">
+  <dt>Is MiniMax M4 really open weights?</dt>
+  <dd>
+    Yes — 2.74T parameters, downloadable weights with official local-deploy
+    documentation. Practical self-hosting needs serious hardware, but the
+    option is real, unlike API-only flagships.
+  </dd>
+  <dt>What does GLM's coding plan cost and include?</dt>
+  <dd>
+    From $18/month (check Z.ai's current tiers for quotas). It covers GLM
+    model usage inside AI-coding tools such as Claude Code, Kilo Code, Cline
+    and OpenCode — not general API usage.
+  </dd>
+  <dt>Which is better for coding agents?</dt>
+  <dd>
+    Depends on your bill shape: high and variable → GLM's plan flattens it;
+    spiky or low → MiniMax's metered pricing (with the flash tier for bulk)
+    usually costs less. Our measured round found both vendors' flash models
+    solve the same tasks at 100%, differing mainly in speed.
+  </dd>
+  <dt>How fresh are these numbers?</dt>
+  <dd>
+    Pulled from each vendor's official pricing page by our daily pipeline —
+    see the "checked" note under the table.
+  </dd>
+</dl>
+
+<h2>Related comparisons</h2>
+<ul>
+  <li><a href="/compare/kimi-vs-glm-vs-minimax/">Kimi vs GLM vs MiniMax</a> — the three-way including Kimi</li>
+  <li><a href="/cheapest-llm-api/">Cheapest Chinese LLM APIs, ranked</a></li>
+  <li><a href="/models/minimax-m4/">MiniMax M4 — specs &amp; pricing</a> · <a href="/models/glm-5.4/">GLM-5.4 — specs &amp; pricing</a></li>
+</ul>
