@@ -191,6 +191,10 @@
   "summary": {
     "passRate": 1,
     "medianSeconds": 17,
-    "costUsd": null
+    "costUsd": 0.0157,
+    "totalTokens": {
+      "in": 50889,
+      "out": 16051
+    }
   }
 }
