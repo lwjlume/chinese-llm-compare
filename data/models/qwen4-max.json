@@ -18,7 +18,7 @@
     "input": 1.5,
     "inputCached": 0.3,
     "output": 4.5,
-    "lastChecked": "2026-12-19T05:35:11.869Z",
+    "lastChecked": "2026-12-20T05:29:00.663Z",
     "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
     "variants": {
       "International|0Token≤1M": {
