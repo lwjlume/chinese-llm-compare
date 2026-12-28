@@ -40,15 +40,15 @@
   ],
   "deepseek vs qwen": [
     "deepseek vs qwen",
-    "deepseek vs qwen 3.8",
     "deepseek vs qwen for coding",
     "deepseek vs qwen vs kimi",
+    "deepseek vs qwen 3.8",
     "deepseek vs qwen reddit",
     "deepseek vs qwen local",
-    "deepseek vs qwen flash next",
+    "deepseek vs qwen 4",
     "deepseek vs qwen coder",
-    "deepseek vs qwen 27b",
-    "deepseek vs qwen vs claude"
+    "deepseek vs qwen flash next",
+    "deepseek vs qwen 27b"
   ],
   "deepseek vs kimi": [
     "deepseek vs kimi",
@@ -81,22 +81,22 @@
     "qwen vs deepseek for programming",
     "qwen vs deepseek vs kimi for coding",
     "qwen vs deepseek vs chatgpt for coding",
-    "qwen3 8 max vs deepseek v4 pro for coding",
     "qwen 3.8 flash vs deepseek v4 flash for coding",
     "deepseek v4 vs qwen for coding",
-    "deepseek r1 vs qwen 3 for coding"
+    "deepseek r1 vs qwen 3 for coding",
+    "deepseek-v4.1-flash vs qwen 3.8 27b for coding"
   ],
   "glm vs deepseek": [
     "glm vs deepseek",
     "glm vs deepseek vs kimi",
     "glm vs deepseek reddit",
-    "glm vs deepseek v4",
     "glm vs deepseek vs qwen",
+    "glm vs deepseek v4",
     "glm vs deepseek janitor ai",
     "glm vs deepseek price",
     "glm vs deepseek for coding",
-    "glm vs deepseek 4.1",
-    "glm vs deepseek flash"
+    "glm vs deepseek flash",
+    "glm vs deepseek vs claude"
   ],
   "glm vs kimi": [
     "glm vs kimi",
@@ -104,11 +104,11 @@
     "glm vs kimi vs qwen",
     "glm vs kimi k3",
     "glm vs kimi vs deepseek vs qwen",
-    "glm vs kimi reddit",
     "glm vs kimi vs claude",
-    "glm vs kimi pricing",
+    "glm vs kimi reddit",
+    "glm vs kimi for coding",
     "glm vs kimi subscription",
-    "glm vs kimi for coding"
+    "glm vs kimi pricing"
   ],
   "glm vs qwen": [
     "glm vs qwen",
@@ -118,9 +118,9 @@
     "glm vs qwen for coding",
     "glm vs qwen vs kimi vs deepseek",
     "glm vs qwen vs claude",
-    "glm vs qwen local",
     "glm vs qwen reddit",
-    "glm vs qwen coder"
+    "glm vs qwen coder",
+    "qwen3 vs glm"
   ],
   "minimax vs glm": [
     "minimax vs glm",
@@ -160,36 +160,36 @@
   ],
   "qwen4 max vs": [
     "qwen4 max vs opus 5.5",
-    "qwen4 max vs opus",
-    "qwen max vs opus 5.5",
     "qwen4 max vs deepseek 4.1 flash",
-    "qwen max vs claude",
+    "qwen4 max vs opus",
     "qwen4 max vs kimi k3.1 pro",
-    "qwen4 max vs deepseek v4.1 flash 1017",
     "qwen4 max vs claude",
+    "qwen max vs fable",
+    "qwen4 max vs deepseek v4.1 flash",
+    "qwen4 max vs deepseek v4.1 flash 1017",
     "qwen4 max vs glm 5.3",
-    "qwen4 max vs deepseek v4.1 flash"
+    "qwen4 max vs glm 5.4"
   ],
   "kimi k3.1 pro vs": [
     "kimi k3.1 pro vs opus 5.5",
     "kimi k3.1 pro vs kimi k3",
-    "kimi k3.1 pro vs grok 4.7",
+    "kimi k3.1 pro vs sonnet 5.5",
     "kimi k3.1 pro vs glm 5.3",
     "kimi k3.1 pro vs claude opus 5.5",
-    "kimi k3.1 pro vs deepseek v4.1 flash",
-    "kimi k3.1 pro vs sonnet 5.5",
     "kimi k3.1 pro vs gpt 6.1 sol",
-    "kimi k3.1 pro vs claude",
-    "kimi k3.1 pro vs deepseek 4.1 flash"
+    "kimi k3.1 pro vs glm 5.4",
+    "kimi k3.1 pro vs astra",
+    "kimi k3.1 pro vs fable",
+    "kimi k3.1 pro vs"
   ],
   "deepseek v4 vs": [
-    "deepseek v4 vs v4.1",
     "deepseek v4 vs v4.1 flash",
-    "deepseek v4 vs 4.1",
+    "deepseek v4 vs v4.1",
     "deepseek v4 vs claude opus 5",
+    "deepseek v4 vs 4.1",
     "deepseek v4 vs glm 5.3",
-    "deepseek v4 vs r1",
     "deepseek v4 vs opus 5.5",
+    "deepseek v4 vs r1",
     "deepseek v4 vs qwen 3.8",
     "deepseek v4 vs kimi k3",
     "deepseek v4 vs claude"
@@ -197,34 +197,35 @@
   "glm 5.4 vs": [
     "glm 5.4 vs 5.3",
     "glm 5.4 vs opus 5.5",
-    "glm 5.4 vs kimi k3",
-    "glm 5.4 vs deepseek v4.1 flash",
     "glm 5.4 vs kimi k3.1 pro",
     "glm 5.4 vs 5.3 flash",
-    "glm 5.4 vs ergo",
+    "glm 5.4 vs deepseek v4.1 flash",
     "glm 5.4 vs sonnet 5.5",
-    "glm 5.4 vs kimi k3.1",
-    "glm 5.4 vs deepseek 4.1 flash"
+    "glm 5.4 vs ergo",
+    "glm 5.4 vs kimi k3",
+    "glm 5.4 vs deepseek 4.1 flash",
+    "glm 5.4 vs kimi k3.1"
   ],
   "minimax m4 vs": [
-    "minimax m4 vs opus 5.5",
-    "minimax m4 vs amazon ergo",
-    "minimax m4 vs glm 5.4",
-    "minimax m4 vs ergo",
     "minimax m4 vs kimi k3.1 pro",
+    "minimax m4 vs opus 5.5",
+    "minimax m4 vs glm 5.4",
+    "minimax m4 vs amazon ergo",
+    "minimax m4 vs qwen 4",
     "minimax m4 vs m3",
-    "minimax m4 vs h3",
+    "minimax m4 vs ergo",
     "minimax m4 vs glm 5.3",
     "minimax m4 vs deepseek v4.1 flash",
-    "minimax m4 vs deepseek 4.1 flash"
+    "minimax m4 vs sonnet 5.5"
   ],
   "best chinese llm": [
     "best chinese llm",
     "best chinese llm models",
     "best chinese llm for coding",
-    "best chinese llm model for coding",
     "best chinese llm right now",
-    "best chinese llm reddit"
+    "best chinese llm models for coding",
+    "best chinese llm reddit",
+    "best chinese llm for writing"
   ],
   "best chinese llm for coding": [
     "best chinese llm for coding",
@@ -243,8 +244,8 @@
     "cheapest llm api provider",
     "cheapest llm api key",
     "cheapest llm api pricing",
-    "cheapest llm api for coding",
     "cheapest llm api reddit",
+    "cheapest llm api for coding",
     "cheapest llm api for openclaw",
     "cheapest llm api 2026",
     "cheapest llm api models",
@@ -256,11 +257,11 @@
   ],
   "deepseek vs claude": [
     "deepseek vs claude",
-    "deepseek vs claude code",
-    "deepseek vs claude price",
-    "deepseek vs claude vs chatgpt",
+    "deepseek vs claude for coding",
     "deepseek vs claude reddit",
+    "deepseek vs claude pricing",
     "deepseek vs claude vs chatgpt vs gemini",
+    "deepseek vs claude vs chatgpt",
     "deepseek vs claude opus 5.5",
     "deepseek vs claude cost",
     "deepseek vs claude opus",
@@ -294,13 +295,13 @@
     "deepseek api",
     "deepseek api key",
     "deepseek api pricing",
-    "deepseek api platform",
     "deepseek api cost",
     "deepseek api login",
-    "deepseek api doc",
+    "deepseek api platform",
     "deepseek api key free",
+    "deepseek api free",
     "deepseek api models",
-    "deepseek api usage"
+    "deepseek api url"
   ],
   "qwen api pricing": [
     "qwen api pricing",
@@ -328,15 +329,15 @@
   ],
   "glm api": [
     "glm api",
-    "glm api pricing",
     "glm api key",
-    "glm api platform",
+    "glm api pricing",
     "glm api key free",
+    "glm api platform",
     "glm api free",
-    "glm api docs",
     "glm api key pricing",
+    "glm api docs",
     "glm api endpoint",
-    "glm api url"
+    "glm api plan"
   ],
   "minimax api pricing": [
     "minimax api pricing",
@@ -356,16 +357,15 @@
     "deepseek off peak hours est",
     "deepseek off peak hours in ist",
     "deepseek off peak time",
-    "deepseek off peak hours wib",
     "deepseek off peak clock",
-    "what time does off peak finish",
-    "what is on peak and off peak",
-    "what times are off peak"
+    "deepseek off peak discount",
+    "deepseek off peak hours uk",
+    "deepseek off peak hours in pst",
+    "deepseek off peak hours malaysia time"
   ],
   "openrouter chinese models": [
     "openrouter chinese models",
     "openrouter chinese models usage",
-    "openrouter china models",
     "openrouter chinese ai models",
     "chinese vs models",
     "famous chinese models",
